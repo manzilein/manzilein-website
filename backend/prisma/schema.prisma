@@ -19,14 +19,94 @@ enum Role {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  firstName String?
-  lastName  String?
-  password  String   // Store the hashed password here
-  role      Role     @default(USER)
+  id          String   @id @default(uuid())
+  email       String   @unique
+  firstName   String?
+  lastName    String?
+  password    String // Store the hashed password here
+  is_verified Boolean  @default(false)
+  role        Role     @default(USER)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("users") // Maps the model to the 'users' table in MySQL
+}
+
+model EmailVerification {
+  id           String   @id @default(uuid()) // or Int @id @default(autoincrement())
+  email        String
+  otp_hash     String
+  attempts     Int      @default(0)
+  max_attempts Int      @default(5)
+  expires_at   DateTime
+  created_at   DateTime @default(now())
+
+  // Index email for fast lookups during verification and deletion
+  @@index([email])
+  @@map("email_verifications")
+}
+
+model Product {
+  id           String  @id @default(uuid())
+  title        String
+  subtitle     String?
+  description  String  @db.Text
+  heroImage    String
+  durationDays Int
+
+  // Relations
+  itineraryDays ItineraryDay[]
+  departures    DepartureDate[]
+  inclusions    Inclusion[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@map("users") // Maps the model to the 'users' table in MySQL
+  @@map("products")
+}
+
+model ItineraryDay {
+  id          String  @id @default(uuid())
+  dayNumber   Int // e.g., Day 1, Day 2
+  image       String?
+  description String  @db.Text
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("itinerary_days")
+}
+
+model DepartureDate {
+  id             String   @id @default(uuid())
+  startDate      DateTime
+  endDate        DateTime
+  packagePrice   Decimal  @db.Decimal(10, 2)
+  totalSeats     Int      @default(20)
+  availableSeats Int      @default(20)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("departure_dates")
+}
+
+model Inclusion {
+  id          String        @id @default(uuid())
+  category    InclusionType // FOOD, TRANSPORT, TAX, FEES, OTHER
+  title       String // e.g., "Food Included"
+  description String        @db.Text // e.g., "Day 1 dinner to day 8 breakfast total 18 meals"
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("inclusions")
+}
+
+enum InclusionType {
+  FOOD
+  TRANSPORT
+  TAX
+  FEES
+  OTHER
 }

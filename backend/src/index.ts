@@ -2,11 +2,13 @@ import "dotenv/config";
 import express from "express";
 import prisma from "./config/sqlConnect";
 import userAuthRouter from "./routes/userAuth";
+import cookieParser from "cookie-parser";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.use('/user', userAuthRouter);
 
