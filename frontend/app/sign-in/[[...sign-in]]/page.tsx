@@ -1,9 +1,13 @@
 "use client";
-
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Card } from "@/components/ui/card";
+import { useAppDispatch, useAppSelector } from "@/app/lib/redux/hooks";
+import { clearError, loginUser } from "@/app/lib/redux/features/auth/authSlice";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
 
 // Validation schema matching the "Email Address / Phone Number" label
 const signInSchema = z.object({
@@ -26,6 +30,12 @@ const signInSchema = z.object({
 type SignInFormValues = z.infer<typeof signInSchema>;
 
 export default function Page() {
+
+    const router = useRouter();
+    const dispatch = useAppDispatch();
+    const { loading, error: reduxError } = useAppSelector((state) => state.auth);
+    const [formError, setFormError] = useState<string | null>(null);
+
     const {
         register,
         handleSubmit,
@@ -41,17 +51,41 @@ export default function Page() {
     });
 
     const onSubmit = async (data: SignInFormValues) => {
-        // Replace with your API route or auth provider call
-        console.log("Form Submitted:", data);
-    };
 
+        console.log(data);
+        setFormError(null);
+        dispatch(clearError());
+
+        const resultAction = await dispatch(
+            loginUser({
+                email: data.identifier,
+                password: data.password,
+            })
+        );
+
+        if (loginUser.fulfilled.match(resultAction)) {
+            // If remember me is checked, you can persist user preference
+            if (data.rememberMe) {
+                localStorage.setItem("rememberedIdentifier", data.identifier);
+            } else {
+                localStorage.removeItem("rememberedIdentifier");
+            }
+
+            // Route to destination page after successful authentication
+            router.push("/");
+        } else if (loginUser.rejected.match(resultAction)) {
+            setFormError(
+                resultAction.payload || "Login failed. Please verify your credentials."
+            );
+        }
+    };
     return (
-        <div className="flex min-h-[100dvh] w-full items-center justify-center bg-[#C9704A] p-4 sm:p-6 md:p-8">
+        <div className="flex min-h-dvh w-full items-center justify-center bg-[#C9704A] p-4 sm:p-6 md:p-8">
             <Card
-                className="w-full max-w-[450px] 
-                   bg-white rounded-3xl md:rounded-[40px] 
-                   border-[#9F616A]/40 shadow-xl 
-                   flex flex-col p-6 sm:p-8 md:p-10"
+                className="w-full max-w-112.5 
+          bg-white rounded-3xl md:rounded-[40px] 
+          border-[#9F616A]/40 shadow-xl 
+          flex flex-col p-6 sm:p-8 md:p-10"
             >
                 <div className="flex flex-col gap-6">
 
@@ -89,8 +123,8 @@ export default function Page() {
                                 {...register("identifier")}
                                 aria-invalid={errors.identifier ? "true" : "false"}
                                 className={`w-full bg-gray-100 border rounded-lg p-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 transition ${errors.identifier
-                                        ? "border-red-500 focus:ring-red-400/50"
-                                        : "border-gray-200 focus:ring-[#C9704A]/50"
+                                    ? "border-red-500 focus:ring-red-400/50"
+                                    : "border-gray-200 focus:ring-[#C9704A]/50"
                                     }`}
                             />
                             {errors.identifier && (
@@ -115,8 +149,8 @@ export default function Page() {
                                 {...register("password")}
                                 aria-invalid={errors.password ? "true" : "false"}
                                 className={`w-full bg-gray-100 border rounded-lg p-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 transition ${errors.password
-                                        ? "border-red-500 focus:ring-red-400/50"
-                                        : "border-gray-200 focus:ring-[#C9704A]/50"
+                                    ? "border-red-500 focus:ring-red-400/50"
+                                    : "border-gray-200 focus:ring-[#C9704A]/50"
                                     }`}
                             />
                             {errors.password && (

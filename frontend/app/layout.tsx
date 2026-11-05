@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, Roboto } from 'next/font/google';
+import { Inter, Roboto } from "next/font/google";
 import "./globals.css";
+import StoreProvider from "./lib/redux/provider";
+import { Suspense } from "react";
 
-
-// You can customize subsets, weights, and styles
 const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
-// Or if you want a secondary font
 const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-roboto',
-  display: 'swap',
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-roboto",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -29,7 +28,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${roboto.variable} h-full antialiased`}
     >
-      <body className="font-sans min-h-full flex flex-col">{children}</body>
+      <body className="font-sans min-h-full flex flex-col">
+        <Suspense fallback={null}>
+          <StoreProvider>{children}</StoreProvider>
+        </Suspense>
+
+      </body>
     </html>
   );
 }
