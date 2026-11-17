@@ -3,3 +3,5 @@ node_modules
 .env
 
 /generated/prisma
+/public/my-uploads/*
+!/public/my-uploads/.gitkeep

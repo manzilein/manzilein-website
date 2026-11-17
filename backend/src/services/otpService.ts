@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
-import { prisma } from '../lib/prisma';
+// import { prisma } from '../lib/prisma';
+import prisma from '../config/sqlConnect.js';
 
 const OTP_SECRET = process.env.OTP_SECRET || 'fallback-secret-key-change-me';
 const OTP_EXPIRATION_MINUTES = 10;

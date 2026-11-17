@@ -1,1 +1,9 @@
-export { cn } from "cn"
+export { cn } from "cn";
+
+export function inr(amount: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}

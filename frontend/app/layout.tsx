@@ -3,6 +3,8 @@ import { Inter, Roboto } from "next/font/google";
 import "./globals.css";
 import StoreProvider from "./lib/redux/provider";
 import { Suspense } from "react";
+import Header from "@/components/home/Header";
+import Footer from "@/components/home/Footer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,15 +26,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${roboto.variable} h-full antialiased`}
-    >
-      <body className="font-sans min-h-full flex flex-col">
-        <Suspense fallback={null}>
-          <StoreProvider>{children}</StoreProvider>
+    <html lang="en">
+      <body>
+        <Suspense fallback={<div>Loading...</div>}>
+          <StoreProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </StoreProvider>
         </Suspense>
-
       </body>
     </html>
   );

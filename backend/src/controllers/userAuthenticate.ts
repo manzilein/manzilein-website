@@ -1,10 +1,10 @@
 import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import prisma from "../config/sqlConnect";
+import prisma from "../config/sqlConnect.js";
 import { randomUUID } from "crypto";
-import { requestEmailOtp, verifyEmailOtp } from "../services/otpService";
-import { sendOtpEmail } from "../lib/mail";
+import { requestEmailOtp, verifyEmailOtp } from "../services/otpService.js";
+import { sendOtpEmail } from "../lib/mail.js";
 
 // ---------------------------------------------------------
 // 1. REGISTER: Create account & trigger 6-digit OTP
@@ -235,7 +235,7 @@ export async function login(req: Request, resp: Response): Promise<void> {
         resp.status(200).json({
             message: "Login successful",
             user: {
-                id: user.id,
+                // id: user.id,
                 email: user.email,
                 firstName: user.firstName,
                 lastName: user.lastName,
@@ -245,5 +245,30 @@ export async function login(req: Request, resp: Response): Promise<void> {
     } catch (error) {
         console.error("Login Error:", error);
         resp.status(500).json({ error: "Internal server error during login." });
+    }
+}
+
+
+export async function checkAuth(req: Request, resp: Response): Promise<void> {
+    try {
+        const token = req.cookies?.token;
+        if (!token) {
+            resp.status(401).json({ error: "Not authenticated" });
+            return;
+        }
+
+        const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
+        const user = await prisma.user.findUnique({
+            where: { id: decoded.userId },
+            select: { id: true, email: true, firstName: true, lastName: true, role: true },
+        });
+        if (!user) {
+            resp.status(401).json({ error: "User not found" });
+            return;
+        }
+        console.log("check auth execution success");
+        resp.status(200).json({ user });
+    } catch {
+        resp.status(401).json({ error: "Invalid or expired token" });
     }
 }

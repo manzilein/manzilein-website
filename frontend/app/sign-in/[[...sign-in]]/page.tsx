@@ -7,7 +7,8 @@ import { useAppDispatch, useAppSelector } from "@/app/lib/redux/hooks";
 import { clearError, loginUser } from "@/app/lib/redux/features/auth/authSlice";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
 
 // Validation schema matching the "Email Address / Phone Number" label
 const signInSchema = z.object({
@@ -30,11 +31,11 @@ const signInSchema = z.object({
 type SignInFormValues = z.infer<typeof signInSchema>;
 
 export default function Page() {
-
     const router = useRouter();
     const dispatch = useAppDispatch();
     const { loading, error: reduxError } = useAppSelector((state) => state.auth);
     const [formError, setFormError] = useState<string | null>(null);
+    const [showPassword, setShowPassword] = useState(false);
 
     const {
         register,
@@ -99,9 +100,12 @@ export default function Page() {
                         <h1 className="text-2xl sm:text-3xl font-bold text-gray-950 mb-1.5">Sign In</h1>
                         <p className="text-sm text-[#9F616A] font-medium">
                             Don&apos;t have an Account?{" "}
-                            <a href="#" className="font-bold uppercase hover:underline">
+                            <Link
+                                href="/sign-up"
+                                className="font-bold uppercase hover:underline"
+                            >
                                 Sign Up.
-                            </a>
+                            </Link>
                         </p>
                     </div>
 
@@ -142,17 +146,28 @@ export default function Page() {
                             >
                                 Password*
                             </label>
-                            <input
-                                id="password"
-                                type="password"
-                                placeholder="••••••••"
-                                {...register("password")}
-                                aria-invalid={errors.password ? "true" : "false"}
-                                className={`w-full bg-gray-100 border rounded-lg p-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 transition ${errors.password
-                                    ? "border-red-500 focus:ring-red-400/50"
-                                    : "border-gray-200 focus:ring-[#C9704A]/50"
-                                    }`}
-                            />
+                            <div className="relative">
+                                <input
+                                    id="password"
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="••••••••"
+                                    {...register("password")}
+                                    aria-invalid={errors.password ? "true" : "false"}
+                                    className={`w-full bg-gray-100 border rounded-lg p-3 pr-11 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 transition ${errors.password
+                                        ? "border-red-500 focus:ring-red-400/50"
+                                        : "border-gray-200 focus:ring-[#C9704A]/50"
+                                        }`}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword((prev) => !prev)}
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                    aria-pressed={showPassword}
+                                    className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600 focus:outline-none focus-visible:text-[#C9704A] transition"
+                                >
+                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
                             {errors.password && (
                                 <span className="text-xs text-red-500 font-medium">
                                     {errors.password.message}
