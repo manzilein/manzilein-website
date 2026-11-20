@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { footerColumns } from "@/data/data";
 
-const AUTH_ROUTES = ["/sign-in", "/sign-up", "/verify-otp", "/login"];
+const HIDDEN_ROUTES = ["/admin", "/sign-in", "/sign-up", "/verify-otp", "/login"];
 
 const SOCIALS = [
   { label: "Instagram", href: "https://instagram.com", d: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm6-1.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" },
@@ -29,8 +29,8 @@ export default function Footer() {
     setYear(new Date().getFullYear());
   }, []);
 
-  const isAuthPage = AUTH_ROUTES.some((route) => pathname?.startsWith(route));
-  if (isAuthPage) {
+  const shouldHide = HIDDEN_ROUTES.some((route) => pathname?.startsWith(route));
+  if (shouldHide) {
     return null;
   }
 

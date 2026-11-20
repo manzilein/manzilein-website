@@ -36,16 +36,16 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Authentication routes
-  const AUTH_ROUTES = [
+  // Routes where public Header should be hidden (admin panel, auth pages)
+  const HIDDEN_ROUTES = [
+    "/admin",
     "/sign-in",
     "/sign-up",
     "/verify-otp",
     "/login",
   ];
 
-  // Hide header on authentication pages
-  if (AUTH_ROUTES.includes(pathname)) {
+  if (HIDDEN_ROUTES.some((route) => pathname?.startsWith(route))) {
     return null;
   }
 

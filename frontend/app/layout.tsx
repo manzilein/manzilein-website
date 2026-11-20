@@ -26,12 +26,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>
-        <Suspense fallback={<div>Loading...</div>}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${roboto.variable} h-full antialiased`}
+    >
+      <body className="font-sans min-h-full flex flex-col">
+        <Suspense fallback={null}>
           <StoreProvider>
             <Header />
-            <main>{children}</main>
+            {children}
             <Footer />
           </StoreProvider>
         </Suspense>

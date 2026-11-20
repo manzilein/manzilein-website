@@ -4,24 +4,26 @@
     // File Layout
     "rootDir": "./src",
     "outDir": "./dist",
-
     // Environment Settings — Node.js ESM backend
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "target": "ES2023",
-    "lib": ["ES2023"],
-    "types": ["node", "express", "multer"],
+    "lib": [
+      "ES2023"
+    ],
+    "types": [
+      "node",
+      "express",
+      "multer"
+    ],
     "esModuleInterop": true,
     "resolveJsonModule": true,
-
     // Outputs
     "sourceMap": true,
     "declaration": false,
-
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-
     // Recommended Options
     "strict": true,
     "verbatimModuleSyntax": true,
@@ -29,6 +31,12 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "prisma.config.ts"]
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "prisma.config.ts"
+  ]
 }

@@ -53,6 +53,8 @@ model Product {
   description  String  @db.Text
   heroImage    String
   durationDays Int
+  packagePrice Decimal @db.Decimal(10, 2)
+
 
   // Relations
   itineraryDays ItineraryDay[]
@@ -81,7 +83,6 @@ model DepartureDate {
   id             String   @id @default(uuid())
   startDate      DateTime
   endDate        DateTime
-  packagePrice   Decimal  @db.Decimal(10, 2)
   totalSeats     Int      @default(20)
   availableSeats Int      @default(20)
 
