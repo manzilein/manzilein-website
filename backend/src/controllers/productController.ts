@@ -2,7 +2,7 @@
 import type { Request, Response } from 'express';
 import prisma from '../config/sqlConnect.js';
 import crypto from 'crypto';
-import { InclusionType } from '@prisma/client';
+import { InclusionType, Prisma } from '@prisma/client';
 import {
     uploadFileToCloudinary,
     deleteFromCloudinary,
@@ -199,3 +199,43 @@ export const createProduct = async (req: Request, res: Response) => {
         return res.status(500).json({ error: 'Internal server error' });
     }
 };
+
+const productListSelect = {
+    id: true,
+    title: true,
+    subtitle: true,
+    heroImage: true,
+    durationDays: true,
+    packagePrice: true,
+} satisfies Prisma.ProductSelect;
+
+
+export async function getAllProducts(req: Request, res: Response) {
+    try {
+        const products = await prisma.product.findMany({
+            select: productListSelect,
+            orderBy: {
+                createdAt: 'desc',
+            },
+        });
+
+        // Optional: Convert Prisma Decimal to standard JS number
+        const formattedProducts = products.map((product) => ({
+            ...product,
+            packagePrice: product.packagePrice.toNumber(),
+        }));
+
+        // Send the response back to Postman
+        return res.status(200).json({
+            success: true,
+            count: formattedProducts.length,
+            data: formattedProducts,
+        });
+    } catch (error) {
+        console.error('Error fetching all products:', error);
+        return res.status(500).json({
+            success: false,
+            message: 'Failed to fetch products from the database.',
+        });
+    }
+}
