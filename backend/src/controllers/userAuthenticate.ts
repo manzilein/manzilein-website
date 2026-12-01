@@ -1,10 +1,12 @@
 import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+// import {prisma} from "../config/sqlConnect.js"
 import prisma from "../config/sqlConnect.js";
 import { randomUUID } from "crypto";
 import { requestEmailOtp, verifyEmailOtp } from "../services/otpService.js";
 import { sendOtpEmail } from "../lib/mail.js";
+import { redisClient } from "../config/redis.js";
 
 // ---------------------------------------------------------
 // 1. REGISTER: Create account & trigger 6-digit OTP
@@ -109,18 +111,8 @@ export async function verifyEmail(req: Request, resp: Response): Promise<void> {
             return;
         }
 
-        const token = jwt.sign(
-            { userId: user.id, email: user.email, role: user.role },
-            jwtSecret,
-            { expiresIn: "7d" }
-        );
-
-        resp.cookie("token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-        });
+        const token = jwt.sign({ userId: user.id, email: user.email, role: user.role }, jwtSecret, { expiresIn: 60 * 60 });
+        resp.cookie("token", token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: 60 * 60 * 1000, });
 
         resp.status(200).json({
             message: "Email verified successfully.",
@@ -222,14 +214,14 @@ export async function login(req: Request, resp: Response): Promise<void> {
         const token = jwt.sign(
             { userId: user.id, email: user.email, role: user.role },
             jwtSecret,
-            { expiresIn: "7d" }
+            { expiresIn: 60 * 60 }
         );
 
         resp.cookie("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
-            maxAge: 7 * 24 * 60 * 60 * 1000,
+            maxAge: 60 * 60 * 1000,
         });
 
         resp.status(200).json({
@@ -272,3 +264,36 @@ export async function checkAuth(req: Request, resp: Response): Promise<void> {
         resp.status(401).json({ error: "Invalid or expired token" });
     }
 }
+
+
+
+// Must match the options used when the cookie was set at login
+const cookieOptions = {
+    httpOnly: true,
+    sameSite: "lax" as const, // "none" + secure: true if frontend and API are on different domains
+    secure: process.env.NODE_ENV === "production",
+};
+
+export const logout = async (req: Request, res: Response) => {
+    try {
+        const token: string | undefined = req.cookies?.token;
+
+        if (token) {
+            try {
+                const payload = jwt.verify(token, process.env.JWT_SECRET as string) as jwt.JwtPayload;
+                if (payload.exp) {
+                    await redisClient.set(`token:${token}`, "blocked", { EXAT: payload.exp });
+                }
+            } catch (err) {
+                // Invalid or expired token: nothing to block. A Redis failure still lands in the outer catch.
+                if (!(err instanceof jwt.JsonWebTokenError)) throw err;
+            }
+        }
+
+        res.clearCookie("token", cookieOptions);
+        return res.status(200).json({ success: true, message: "Logged out successfully" });
+    } catch (err) {
+        console.error("Logout error:", err);
+        return res.status(503).json({ success: false, message: "Logout failed, please try again" });
+    }
+};

@@ -8,6 +8,11 @@ const itineraryDaySchema = z.object({
   file: z.custom<File>().optional(),
 });
 
+const gallerySlotSchema = z.object({
+  image: z.string().optional(), // existing Cloudinary URL (edit mode)
+  file: z.custom<File>().nullable().optional(), // newly picked file
+});
+
 const departureDateSchema = z.object({
   startDate: z.string().min(1, "Start date is required"),
   endDate: z.string().min(1, "End date is required"),
@@ -32,12 +37,24 @@ export const productSchema = z.object({
   // heroFile: z.instanceof(File).nullable().optional(),
   heroFile: z.custom<File>().nullable().optional(),
 
+  // 4 slider slots: photos 1-3 required, photo 4 optional
+  gallery: z.array(gallerySlotSchema).length(4),
 
   days: z.array(itineraryDaySchema).default([]),
 
   departureDates: z.array(departureDateSchema).default([]),
 
   inclusions: z.array(inclusionSchema).default([]),
+}).superRefine((data, ctx) => {
+  data.gallery.forEach((slot, i) => {
+    if (i < 3 && !slot.file && !slot.image) {
+      ctx.addIssue({
+        code: "custom",
+        message: "This photo is required",
+        path: ["gallery", i, "file"],
+      });
+    }
+  });
 });
 
 // export type ProductFormValues = z.infer<typeof productSchema>;

@@ -28,9 +28,6 @@ export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {
         ))}
         <p className="px-3 pt-4 text-xs text-muted-foreground">Edit and delete are available on each row in Manage products.</p>
       </nav>
-      <button className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
-        <LogOut className="size-4" /> Log out
-      </button>
     </div>
   );
 }

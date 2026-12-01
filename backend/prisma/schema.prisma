@@ -7,7 +7,7 @@
 
 generator client {
   provider        = "prisma-client-js"
-  // output   = "../src/generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -61,11 +61,28 @@ model Product {
   itineraryDays ItineraryDay[]
   departures    DepartureDate[]
   inclusions    Inclusion[]
+  gallery       ProductPhoto? // 3-4 photos for the auto-sliding product card
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@map("products")
+}
+
+model ProductPhoto {
+  id     String  @id @default(uuid())
+  photo1 String
+  photo2 String
+  photo3 String
+  photo4 String?   // optional, only when a product has 4 photos
+
+  productId String  @unique   // one gallery per product
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("product_photos")
 }
 
 model ItineraryDay {
@@ -112,3 +129,4 @@ enum InclusionType {
   FEES
   OTHER
 }
+

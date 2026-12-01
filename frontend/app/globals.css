@@ -64,6 +64,11 @@
   --rust-deep: #8f3207;
 }
 
+/* Add to app/globals.css */
+@theme inline {
+  --font-display: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

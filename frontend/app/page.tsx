@@ -1,17 +1,28 @@
-"use client"
 import Hero from "@/components/home/Hero";
 import CardSection from "@/components/home/CardSection";
 import DestinationExplorer from "@/components/home/DestinationExplorer";
 import TrustSection from "@/components/home/TrustSection";
-import { quickPlans, homestays } from "@/data/data";
+import { homestays } from "@/data/data";
 
 export default function Home() {
-
   return (
     <>
       <Hero />
-      <CardSection id="quick-plans" title="Quick Plans" variant="dark" items={quickPlans} />
-      <CardSection id="stays" title="We All need a Home" variant="light" items={homestays} unit="Nights" />
+      <CardSection
+        id="quick-plans"
+        title="Quick getaways"
+        subtitle="Short group departures that fit into a long weekend."
+        variant="dark"
+        source="products"
+      />
+      <CardSection
+        id="stays"
+        title="Stay with locals"
+        subtitle="Verified homestays run by hosts who live there."
+        variant="light"
+        items={homestays}
+        unit="Nights"
+      />
       <DestinationExplorer />
       <TrustSection />
     </>

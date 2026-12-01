@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { ChangeEvent } from "react";
-import { SearchIcon } from "lucide-react";
+import { ClockIcon, SearchIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,120 +42,123 @@ export default function DestinationExplorer() {
   };
 
   return (
-    <section id="explore" className="bg-white pb-16 pt-12">
+    <section id="explore" className="bg-white py-20">
       <div className="mx-auto w-[min(1240px,100%-32px)] sm:w-[min(1240px,100%-48px)]">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="relative w-65">
-            <Input
-              type="search"
-              placeholder="Search destinations"
-              value={query}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
-              aria-label="Search destinations"
-              className="h-9 rounded-full bg-neutral-100 pr-10 shadow-inner"
-            />
-            <SearchIcon className="absolute right-3 top-2.5 size-4 text-neutral-400" aria-hidden="true" />
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#10302a] sm:text-4xl">
+              Explore by destination
+            </h2>
+            <p className="mt-2 text-neutral-600">Choose a place to see its departures on the map.</p>
           </div>
 
-          <div className="flex items-center gap-3.5">
-            <Label htmlFor="intl" className="text-base font-normal text-muted-foreground">
-              {international ? "International" : "Domestic"}
-            </Label>
-            <Switch id="intl" checked={international} onCheckedChange={toggle} />
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="relative w-64">
+              <Input
+                type="search"
+                placeholder="Search destinations"
+                value={query}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
+                aria-label="Search destinations"
+                className="h-10 rounded-full border-neutral-200 bg-neutral-50 pr-10"
+              />
+              <SearchIcon className="absolute right-3.5 top-3 size-4 text-neutral-400" aria-hidden="true" />
+            </div>
+
+            <div className="flex items-center gap-3 rounded-full border border-neutral-200 bg-neutral-50 py-1.5 pl-4 pr-2">
+              <Label htmlFor="intl" className="text-sm font-medium">
+                {international ? "International" : "Domestic"}
+              </Label>
+              <Switch id="intl" checked={international} onCheckedChange={toggle} />
+            </div>
           </div>
         </div>
 
-        <div className="flex gap-3.5 overflow-x-auto px-1 pb-3.5 pt-1.5" role="tablist" aria-label="Destinations">
-          {filtered.length === 0 && (
-            <p className="py-6 text-muted-foreground">No destinations match “{query}”.</p>
-          )}
-          {filtered.map((d) => (
-            <button
-              key={d.id}
-              role="tab"
-              aria-selected={d.id === active.id}
-              onClick={() => {
-                setActiveId(d.id);
-                setShowAll(false);
-              }}
-              className="group flex shrink-0 cursor-pointer flex-col items-center gap-2 text-[15px] text-neutral-800"
-            >
-              <span
-                aria-hidden="true"
+        <div className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pb-3 [scrollbar-width:none]" role="tablist" aria-label="Destinations">
+          {filtered.length === 0 && <p className="py-3 text-neutral-500">No destinations match “{query}”.</p>}
+          {filtered.map((d) => {
+            const on = d.id === active.id;
+            return (
+              <button
+                key={d.id}
+                role="tab"
+                aria-selected={on}
+                onClick={() => {
+                  setActiveId(d.id);
+                  setShowAll(false);
+                }}
                 className={cn(
-                  "grid size-24 place-items-center rounded-xl bg-card text-5xl shadow-md ring-2 ring-transparent transition-all group-hover:-translate-y-0.5 sm:size-27",
-                  d.id === active.id && "ring-secondary shadow-lg"
+                  "flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
+                  on
+                    ? "border-[#10302a] bg-[#10302a] text-white"
+                    : "border-neutral-200 bg-white text-neutral-700 hover:border-[#1f5a4a] hover:text-[#1f5a4a]"
                 )}
               >
-                {d.emoji}
-              </span>
-              {d.name}
-            </button>
-          ))}
+                <span aria-hidden="true" className="text-xl">{d.emoji}</span>
+                {d.name}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mt-9 grid items-start gap-7 lg:grid-cols-2">
-          <div className="h-full min-h-75 overflow-hidden rounded-2xl bg-neutral-200 shadow-md lg:min-h-105">
-            <iframe
-              key={active.id}
-              title={`Map of ${active.name}`}
-              src={mapSrc}
-              loading="lazy"
-              className="block h-full min-h-75 w-full border-0 lg:min-h-105"
-            />
-          </div>
-
-          <div className="flex flex-col gap-3.5">
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.1fr_1fr]">
+          <div className="flex flex-col gap-4">
             {visible.map((p) => (
-              <Card key={p.id} className="grid min-h-37.5 grid-cols-1 gap-0 overflow-hidden rounded-lg py-0 shadow-md sm:grid-cols-[38%_1fr]">
-                <div className="relative h-40 sm:h-auto">
-                  <Image src={p.image} alt={p.title} fill sizes="(max-width: 640px) 100vw, 220px" className="object-cover" />
-                  <Badge variant="dark" className="absolute bottom-0 left-0 rounded-none rounded-tr-lg px-2.5 py-1 text-[11px]">
-                    {p.days} Days
+              <Card key={p.id} className="grid gap-0 overflow-hidden rounded-3xl border border-neutral-200 py-0 shadow-sm transition-shadow hover:shadow-lg sm:grid-cols-[40%_1fr]">
+                <div className="relative h-48 sm:h-auto sm:min-h-44">
+                  <Image src={p.image} alt={p.title} fill sizes="(max-width: 640px) 100vw, 260px" className="object-cover" />
+                  <Badge className="absolute left-3 top-3 gap-1 rounded-full border-0 bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#10302a] hover:bg-white/90">
+                    <ClockIcon className="size-3" aria-hidden="true" />
+                    {p.days} days
                   </Badge>
                 </div>
 
-                <div className="flex flex-col gap-1.5 p-3.5">
-                  <h3 className="text-[13px] font-extrabold leading-snug">{p.title}</h3>
-                  <p className="text-[10px] text-neutral-600">{p.route}</p>
+                <div className="flex flex-col gap-2 p-5">
+                  <h3 className="text-base font-bold leading-snug text-[#10302a]">{p.title}</h3>
+                  <p className="text-sm text-neutral-500">{p.route}</p>
 
-                  <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2">
-                    <p className="flex flex-wrap items-baseline gap-1.5">
-                      <small className="w-full text-[10px] text-muted-foreground">from</small>
-                      <strong className="text-sm">{inr(p.price)}</strong>
-                      <s className="text-[11px] text-red-400">{inr(p.original)}</s>
+                  <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-3">
+                    <p className="flex flex-col">
+                      <span className="text-xs text-neutral-500">From</span>
+                      <span className="flex items-baseline gap-2">
+                        <strong className="text-lg font-extrabold">{inr(p.price)}</strong>
+                        <s className="text-xs text-neutral-400">{inr(p.original)}</s>
+                      </span>
                     </p>
                     <div className="flex gap-2">
-                      {/* FIXED: Book Button */}
-                      <Button
-                        variant="olive"
-                        size="sm"
-                        nativeButton={false}
-                        className="border-2 border-olive font-extrabold"
-                        render={<Link href={`/book/${p.id}`}>Book</Link>}
-                      />
-
-                      {/* FIXED: See Dates Button */}
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        nativeButton={false}
-                        className="border-2 border-secondary bg-[#fffbe0] font-extrabold text-olive hover:bg-secondary"
-                        render={<Link href={`/plans/${p.id}/dates`}>See {p.dates} Dates</Link>}
-                      />
+                      <Link href={`/plans/${p.id}/dates`} className="rounded-full border border-[#10302a]/20 px-4 py-2 text-sm font-semibold text-[#10302a] transition-colors hover:bg-[#10302a]/5">
+                        {p.dates} dates
+                      </Link>
+                      <Link href={`/book/${p.id}`} className="rounded-full bg-[#10302a] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1f5a4a]">
+                        Book
+                      </Link>
                     </div>
                   </div>
                 </div>
               </Card>
             ))}
+
+            {hiddenCount > 0 && (
+              <Button
+                variant="outline"
+                onClick={() => setShowAll((v) => !v)}
+                className="h-12 w-full rounded-full border-[#10302a]/20 text-sm font-semibold text-[#10302a] hover:bg-[#10302a]/5"
+              >
+                {showAll ? "Show fewer plans" : `Show ${hiddenCount} more plans`}
+              </Button>
+            )}
+          </div>
+
+          <div className="h-80 overflow-hidden rounded-3xl bg-neutral-200 shadow-md lg:sticky lg:top-24 lg:h-[560px]">
+            <iframe
+              key={active.id}
+              title={`Map of ${active.name}`}
+              src={mapSrc}
+              loading="lazy"
+              className="block h-full w-full border-0"
+            />
           </div>
         </div>
-
-        {hiddenCount > 0 && (
-          <Button variant="muted" onClick={() => setShowAll((v) => !v)} className="mt-9 h-14 w-full rounded-xl text-[15px] font-normal">
-            {showAll ? "Show Fewer Plans" : `See ${hiddenCount} More Plans`}
-          </Button>
-        )}
       </div>
     </section>
   );

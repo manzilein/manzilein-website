@@ -6,16 +6,13 @@ import { PackagePlus, Boxes } from "lucide-react";
 import { DashboardStats } from "@/components/admin/DashboardStats";
 import { ProductTable } from "@/components/admin/ProductTable";
 import { ProductsState } from "@/components/admin/ProductsState";
+import { useProducts } from "@/hooks/useProducts";
 
 export default function AdminHome() {
-  // const { products, loading, error, reload } = useProducts();
+  const { products, loading, error, reload } = useProducts();
 
-  // const recent = [...products]
-  //   .sort(
-  //     (a, b) =>
-  //       +new Date(b.createdAt) - +new Date(a.createdAt)
-  //   )
-  //   .slice(0, 5);
+  // API already returns newest first (orderBy createdAt desc)
+  const recent = products.slice(0, 5);
 
   return (
     <div className="space-y-6">
@@ -44,24 +41,21 @@ export default function AdminHome() {
       </div>
 
       {/* Dashboard Statistics */}
-      <DashboardStats />
+      <DashboardStats products={products} loading={loading} />
 
       {/* Recent Products */}
       <h2 className="text-lg font-semibold">
         Recently added
       </h2>
 
-      {/* <ProductsState
-        // loading={loading}
-        // error={error}
-        // empty={!products.length}
-        // retry={reload}
+      <ProductsState
+        loading={loading}
+        error={error}
+        empty={!products.length}
+        retry={reload}
       >
-        <ProductTable
-          // products={recent}
-          // onChanged={reload}
-        />
-      </ProductsState> */}
+        <ProductTable products={recent} onChanged={reload} />
+      </ProductsState>
 
     </div>
   );

@@ -3,33 +3,49 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { HeartIcon, PlayIcon } from "lucide-react";
+import { ArrowUpRightIcon, HeartIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { cn, inr } from "@/lib/utils";
 import type { PlanItem } from "@/data/data";
 
+// Works for the static data.ts items (homestays) AND for admin products.
+// original / cta / href are optional because products have no "original price".
+export type PlanCardItem = Omit<PlanItem, "original" | "cta" | "href"> & {
+  original?: number;
+  cta?: string;
+  href?: string;
+  subtitle?: string | null;
+};
+
 type PlanCardProps = {
-  item: PlanItem;
+  item: PlanCardItem;
   unit?: string;
   tone?: "dark" | "light";
 };
 
-export default function PlanCard({ item, unit = "Days", tone = "dark" }: PlanCardProps) {
+export default function PlanCard({ item, unit = "Days" }: PlanCardProps) {
   const [idx, setIdx] = useState(0);
   const [liked, setLiked] = useState(false);
+  const off = item.original && item.original > item.price ? Math.round((1 - item.price / item.original) * 100) : 0;
 
   return (
-    <article className={cn("flex flex-col", tone === "dark" ? "text-white" : "text-foreground")}>
-      <div className="relative h-52 overflow-hidden rounded-md bg-neutral-300 sm:h-60">
+    <Card className="group h-full gap-0 overflow-hidden rounded-3xl border-0 bg-white py-0 text-[#14201c] shadow-lg shadow-black/10">
+      <div className="relative h-56 overflow-hidden bg-neutral-200">
         <Image
           src={item.images[idx]}
           alt={item.title}
           fill
-          sizes="(max-width: 640px) 70vw, 220px"
-          className="object-cover"
+          sizes="(max-width: 640px) 70vw, 288px"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent" />
+
+        <Badge className="absolute left-3 top-3 rounded-full border-0 bg-white/90 px-3 py-1 text-xs font-semibold text-[#10302a] hover:bg-white/90">
+          {item.days} {unit}
+        </Badge>
 
         <Button
           variant="ghost"
@@ -38,66 +54,63 @@ export default function PlanCard({ item, unit = "Days", tone = "dark" }: PlanCar
           aria-pressed={liked}
           onClick={() => setLiked((v) => !v)}
           className={cn(
-            "absolute right-2 top-2 size-8 rounded-full bg-black/35 text-white hover:bg-black/50 hover:text-white",
-            liked && "bg-white/90 text-rose-500 hover:bg-white hover:text-rose-500"
+            "absolute right-3 top-3 size-9 rounded-full bg-black/30 text-white backdrop-blur hover:bg-black/50 hover:text-white",
+            liked && "bg-white text-rose-500 hover:bg-white hover:text-rose-500"
           )}
         >
           <HeartIcon className={cn("size-4", liked && "fill-current")} />
         </Button>
 
-        <div className="absolute bottom-12 left-3 flex gap-1.5" role="tablist" aria-label="Photos">
-          {item.images.map((_, i) => (
-            <button
-              key={i}
-              role="tab"
-              aria-selected={i === idx}
-              aria-label={`Photo ${i + 1}`}
-              onClick={() => setIdx(i)}
-              className={cn("h-1.5 rounded-full bg-white/60 transition-all", i === idx ? "w-4 bg-white" : "w-1.5")}
-            />
-          ))}
-        </div>
-
-        {/* FIXED: Used explicit yellow hex code for the bar */}
-        <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between bg-[#ffc83d] pl-2.5">
-          <Badge variant="secondary" className="bg-transparent p-0 text-xs font-bold text-[#1d1d1f]">
-            {item.days} {unit}
-          </Badge>
-
-          {/* FIXED: Added ! (important) to force bg-[#4a4a05] and text-white */}
-          <Button
-            variant="default"
-            nativeButton={false}
-            className="h-full rounded-none rounded-tl-xl !bg-[#4a4a05] px-6 font-extrabold !text-white hover:!bg-[#4a4a05]/90"
-            render={
-              <Link href={`/book/${item.id}`}>
-                Book
-              </Link>
-            }
-          />
-        </div>
+        {item.images.length > 1 && (
+          <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5" role="tablist" aria-label="Photos">
+            {item.images.map((_, i) => (
+              <button
+                key={i}
+                role="tab"
+                aria-selected={i === idx}
+                aria-label={`Photo ${i + 1}`}
+                onClick={() => setIdx(i)}
+                className={cn("h-1.5 rounded-full transition-all", i === idx ? "w-5 bg-white" : "w-1.5 bg-white/60")}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
-      <div className="flex flex-col gap-2 pt-3">
-        <p className="flex items-baseline gap-2.5">
-          <strong className="text-lg">{inr(item.price)}</strong>
-          <s className="text-[13px] opacity-65">{inr(item.original)}</s>
-        </p>
-        <h3 className="min-h-19 text-sm font-bold leading-snug">{item.title}</h3>
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <div className="min-h-16">
+          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug">{item.title}</h3>
+          {item.subtitle && <p className="mt-1 line-clamp-2 text-xs text-neutral-500">{item.subtitle}</p>}
+        </div>
 
-        <Button
-          variant="default"
-          size="xs"
-          nativeButton={false}
-          className="self-start rounded justify-between !bg-[#1a2238] !text-white hover:!bg-[#1a2238]/90"
-          render={
-            <Link href={item.href}>
-              <span>{item.cta}</span>
-              <PlayIcon className="size-2.5 fill-current ml-2" />
-            </Link>
-          }
-        />
+        <div className="mt-auto flex items-end justify-between gap-2">
+          <p className="flex flex-col">
+            {item.original && item.original > item.price ? (
+              <s className="text-xs text-neutral-400">{inr(item.original)}</s>
+            ) : (
+              <span className="text-xs text-neutral-500">From</span>
+            )}
+            <span className="flex items-center gap-2">
+              <strong className="text-xl font-extrabold text-[#10302a]">{inr(item.price)}</strong>
+              {off > 0 && <span className="rounded-md bg-[#e4572e]/10 px-1.5 py-0.5 text-[11px] font-bold text-[#e4572e]">{off}% off</span>}
+            </span>
+          </p>
+
+          <Link
+            href={`/book/${item.id}`}
+            className="rounded-full bg-[#f5b82e] px-5 py-2 text-sm font-bold text-[#10302a] transition-colors hover:bg-[#ffc94d]"
+          >
+            Book
+          </Link>
+        </div>
+
+        {item.href && item.cta && (
+          <Link href={item.href} className="inline-flex items-center gap-1 text-sm font-semibold text-[#1f5a4a] hover:underline">
+            {item.cta}
+            <ArrowUpRightIcon className="size-4" aria-hidden="true" />
+          </Link>
+        )}
       </div>
-    </article>
+    </Card>
   );
 }

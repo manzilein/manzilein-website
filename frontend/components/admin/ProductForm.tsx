@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { isAxiosError } from "axios";
 import {
   Card,
   CardContent,
@@ -21,6 +23,10 @@ import {
 } from "@/lib/validations/productSchema";
 import apiClient from "@/app/lib/api/axios";
 import type { Product } from "@/types/product";
+
+// Gallery slider photos: 3 required + 1 optional
+const GALLERY_SLOTS = [0, 1, 2, 3];
+const MIN_GALLERY_PHOTOS = 3;
 
 // Convert database date into datetime-local input format
 const toDateTimeLocal = (date: Date | string) => {
@@ -40,33 +46,47 @@ const empty: ProductFormValues = {
   durationDays: 1,
   packagePrice: 0,
 
-  days: [
-    {
-      dayNumber: 1,
-      description: "",
-      image: "",
-    },
-  ],
+  gallery: GALLERY_SLOTS.map(() => ({ image: "" })),
 
-  departureDates: [
-    {
-      startDate: "",
-      endDate: "",
-      totalSeats: 20,
-      availableSeats: 20,
-    },
-  ],
+  days: [],
+  departureDates: [],
+  inclusions: [],
+};
 
-  inclusions: [
-    {
-      category: "FOOD",
-      title: "",
-      description: "",
-    },
-  ],
+// Turn any error into a readable message.
+// Backend (createProduct) responds with { error: "..." } on 400/500.
+const getErrorMessage = (error: unknown): string => {
+  if (isAxiosError(error)) {
+    // Server replied with an error (validation 400, server 500, ...)
+    const serverMessage = error.response?.data?.error;
+    if (serverMessage) return serverMessage;
+
+    // Request was sent but no response came back (server down / no internet)
+    if (!error.response) {
+      return "Cannot reach the server. Please check your connection.";
+    }
+
+    if (error.response.status === 413) {
+      return "Images are too large. Please upload smaller files.";
+    }
+    return "Something went wrong. Please try again.";
+  }
+
+  // Client-side errors thrown in onSubmit (missing hero image, etc.)
+  if (error instanceof Error) return error.message;
+
+  return "Something went wrong. Please try again.";
 };
 
 export function ProductForm({ product }: { product?: Product }) {
+  // Existing gallery URLs (edit mode)
+  const existingGallery = [
+    product?.gallery?.photo1,
+    product?.gallery?.photo2,
+    product?.gallery?.photo3,
+    product?.gallery?.photo4,
+  ];
+
   // Initial values for create/edit
   const initial: ProductFormValues = product
     ? {
@@ -76,6 +96,10 @@ export function ProductForm({ product }: { product?: Product }) {
       durationDays: product.durationDays,
       packagePrice: Number(product.packagePrice),
       heroUrl: product.heroImage,
+
+      gallery: GALLERY_SLOTS.map((i) => ({
+        image: existingGallery[i] ?? "",
+      })),
 
       days: product.itineraryDays.map((d) => ({
         dayNumber: d.dayNumber,
@@ -153,6 +177,15 @@ export function ProductForm({ product }: { product?: Product }) {
         throw new Error("Please upload a hero image.");
       }
 
+      // Gallery photos (3 or 4) for the auto-sliding product card
+      const galleryFiles = data.gallery
+        .map((g) => g.file)
+        .filter((f): f is File => f instanceof File);
+
+      if (galleryFiles.length < MIN_GALLERY_PHOTOS) {
+        throw new Error("Please upload at least 3 gallery photos.");
+      }
+
       formData.append("title", data.title);
       formData.append("subtitle", data.subtitle ?? "");
       formData.append("description", data.description);
@@ -161,6 +194,11 @@ export function ProductForm({ product }: { product?: Product }) {
 
       // Hero image
       formData.append("heroImage", data.heroFile);
+
+      // Gallery images (field name must match backend: galleryImages)
+      galleryFiles.forEach((file) => {
+        formData.append("galleryImages", file);
+      });
 
       // Itinerary images
       let fileCount = 0;
@@ -205,13 +243,18 @@ export function ProductForm({ product }: { product?: Product }) {
         throw new Error("Product creation failed");
       }
 
-      console.log("Product created:", response);
-
+      toast.success(product ? "Product updated" : "Product created");
     } catch (error) {
       console.error("Create product error:", error);
+      toast.error(getErrorMessage(error));
     }
 
 
+  };
+
+  // Called when zod validation fails (before any API request)
+  const onInvalid = () => {
+    toast.error("Please fix the highlighted fields.");
   };
 
   const err = (message?: string) =>
@@ -221,7 +264,7 @@ export function ProductForm({ product }: { product?: Product }) {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
       className="mx-auto max-w-4xl space-y-6"
     >
       {/* BASIC INFORMATION */}
@@ -231,13 +274,13 @@ export function ProductForm({ product }: { product?: Product }) {
         </CardHeader>
 
         <CardContent className="grid gap-4 sm:grid-cols-2">
-          <div>
+          <div className="space-y-2">
             <Label htmlFor="title">Product Title</Label>
             <Input id="title" {...register("title")} />
             {err(errors.title?.message)}
           </div>
 
-          <div>
+          <div className="space-y-2">
             <Label htmlFor="durationDays">Duration (days)</Label>
             <Input
               id="durationDays"
@@ -250,13 +293,13 @@ export function ProductForm({ product }: { product?: Product }) {
             {err(errors.durationDays?.message)}
           </div>
 
-          <div className="sm:col-span-2">
+          <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="subtitle">Subtitle</Label>
             <Input id="subtitle" {...register("subtitle")} />
             {err(errors.subtitle?.message)}
           </div>
 
-          <div className="sm:col-span-2">
+          <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="description">Description</Label>
             <Textarea
               id="description"
@@ -267,7 +310,7 @@ export function ProductForm({ product }: { product?: Product }) {
           </div>
 
           {/* PACKAGE PRICE MOVED HERE */}
-          <div>
+          <div className="space-y-2">
             <Label htmlFor="packagePrice">
               Package Price (₹)
             </Label>
@@ -309,6 +352,49 @@ export function ProductForm({ product }: { product?: Product }) {
           />
 
           {err(errors.heroFile?.message)}
+        </CardContent>
+      </Card>
+
+      {/* GALLERY PHOTOS (product card slider) */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Gallery Photos</CardTitle>
+          <p className="text-sm text-muted-foreground">
+            These slide automatically on the product card. Upload 3
+            photos (4th is optional).
+          </p>
+        </CardHeader>
+
+        <CardContent>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {GALLERY_SLOTS.map((i) => (
+              <div key={i}>
+                <Label className="mb-2 block">
+                  Photo {i + 1}
+                  {i >= MIN_GALLERY_PHOTOS ? " (optional)" : " *"}
+                </Label>
+
+                <ImageDrop
+                  className="h-40"
+                  file={watch(`gallery.${i}.file`) ?? undefined}
+                  url={watch(`gallery.${i}.image`)}
+                  onChange={(file) => {
+                    setValue(`gallery.${i}.file`, file, {
+                      shouldValidate: true,
+                    });
+
+                    if (!file) {
+                      setValue(`gallery.${i}.image`, "");
+                    }
+                  }}
+                />
+
+                {err(errors.gallery?.[i]?.file?.message)}
+              </div>
+            ))}
+          </div>
+
+          {err(errors.gallery?.message)}
         </CardContent>
       </Card>
 
@@ -439,7 +525,7 @@ export function ProductForm({ product }: { product?: Product }) {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div>
+                <div className="space-y-2">
                   <Label>Start Date</Label>
                   <Input
                     type="datetime-local"
@@ -448,7 +534,7 @@ export function ProductForm({ product }: { product?: Product }) {
                   {err(errors.departureDates?.[i]?.startDate?.message)}
                 </div>
 
-                <div>
+                <div className="space-y-2">
                   <Label>End Date</Label>
                   <Input
                     type="datetime-local"
@@ -457,7 +543,7 @@ export function ProductForm({ product }: { product?: Product }) {
                   {err(errors.departureDates?.[i]?.endDate?.message)}
                 </div>
 
-                <div>
+                <div className="space-y-2">
                   <Label>Total Seats</Label>
                   <Input
                     type="number"
@@ -470,7 +556,7 @@ export function ProductForm({ product }: { product?: Product }) {
                   {err(errors.departureDates?.[i]?.totalSeats?.message)}
                 </div>
 
-                <div>
+                <div className="space-y-2">
                   <Label>Available Seats</Label>
                   <Input
                     type="number"
@@ -539,7 +625,7 @@ export function ProductForm({ product }: { product?: Product }) {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div>
+                <div className="space-y-2">
                   <Label>Category</Label>
 
                   <select
@@ -556,7 +642,7 @@ export function ProductForm({ product }: { product?: Product }) {
                   {err(errors.inclusions?.[i]?.category?.message)}
                 </div>
 
-                <div>
+                <div className="space-y-2">
                   <Label>Title</Label>
 
                   <Input
@@ -567,7 +653,7 @@ export function ProductForm({ product }: { product?: Product }) {
                   {err(errors.inclusions?.[i]?.title?.message)}
                 </div>
 
-                <div className="sm:col-span-2">
+                <div className="space-y-2 sm:col-span-2">
                   <Label>Description</Label>
 
                   <Textarea

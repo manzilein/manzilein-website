@@ -1,8 +1,13 @@
 "use client";
-
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { MailIcon, UserIcon } from "lucide-react";
-import { useAppSelector } from "@/app/lib/redux/hooks";
+import { LayoutDashboardIcon, LogOutIcon, MailIcon, UserIcon } from "lucide-react";
+// import { useAppDispatch, useAppSelector } from "@/app/lib/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/app/lib/redux/hooks";
+import apiClient from "@/app/lib/api/axios";
+import { logoutUser } from "@/app/lib/redux/features/auth/authSlice";
+// TODO: point at the reducer that resets auth state (see the snippet in authSlice-logout.md)
 
 // 1. Add the name fields to your interface based on what your API returns
 interface User {
@@ -12,13 +17,24 @@ interface User {
     lastName?: string;
     surname?: string; // Sometimes backends use "surname" instead of "lastName"
     email?: string;
+    role?: string; // "ADMIN" | "USER" ...
 }
+
+
 
 export default function UserMenu() {
     const user = useAppSelector((s) => s.auth.user) as User | null;
 
+    console.log(user?.name);
+    console.log(user?.email);
+
+    const dispatch = useAppDispatch();
+    const router = useRouter();
     const [open, setOpen] = useState(false);
+    const [loggingOut, setLoggingOut] = useState(false);
+    const [logoutError, setLogoutError] = useState<string | null>(null);
     const ref = useRef<HTMLDivElement>(null);
+    // const user = useAppSelector((state) => state.auth.user);
 
     useEffect(() => {
         if (!open) return;
@@ -36,6 +52,23 @@ export default function UserMenu() {
 
     if (!user) return null;
 
+    const handleLogout = async () => {
+        setLoggingOut(true);
+        setLogoutError(null);
+
+        try {
+            // unwrap() throws if the thunk is rejected
+            await dispatch(logoutUser()).unwrap();
+            setOpen(false);
+            router.push("/");
+            router.refresh();
+        } catch (error) {
+            setLogoutError(typeof error === "string" ? error : "Logout failed");
+        } finally {
+            setLoggingOut(false);
+        }
+    };
+
     // 2. Extract first and last name
     const firstName = user.firstName || "";
     // Check for lastName or surname, whichever your backend uses
@@ -47,6 +80,9 @@ export default function UserMenu() {
     // For the circle avatar, use the first letter of the first name
     const initial = (firstName || displayName).charAt(0).toUpperCase();
     const email = user.email;
+    const isAdmin = user.role?.toUpperCase() === "ADMIN";
+
+
 
     return (
         <div ref={ref} className="relative">
@@ -56,7 +92,7 @@ export default function UserMenu() {
                 aria-label="Account menu"
                 aria-haspopup="menu"
                 aria-expanded={open}
-                className="flex size-9 items-center justify-center rounded-full border-2 border-secondary bg-rust-deep text-white transition-colors hover:bg-primary"
+                className="flex size-9 items-center justify-center rounded-full border-2 border-[#f5b82e] bg-[#10302a] text-white transition-colors hover:bg-[#1f5a4a]"
             >
                 <UserIcon className="size-5" />
             </button>
@@ -64,11 +100,11 @@ export default function UserMenu() {
             {open && (
                 <div
                     role="menu"
-                    className="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border bg-white text-neutral-900 shadow-xl"
+                    className="absolute right-0 mt-2 w-64 overflow-hidden rounded-2xl border bg-white text-neutral-900 shadow-2xl"
                 >
                     <div className="flex items-center gap-3 border-b px-4 py-3">
                         {/* Avatar Circle */}
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rust-deep font-bold text-white">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#10302a] font-bold text-white">
                             {initial}
                         </div>
 
@@ -88,6 +124,36 @@ export default function UserMenu() {
                                 </p>
                             )}
                         </div>
+                    </div>
+
+                    <div className="p-1.5">
+                        {isAdmin && (
+                            <Link
+                                href="/admin"
+                                role="menuitem"
+                                onClick={() => setOpen(false)}
+                                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#10302a] transition-colors hover:bg-[#10302a]/5"
+                            >
+                                <LayoutDashboardIcon className="size-4 text-[#1f5a4a]" aria-hidden="true" />
+                                Admin panel
+                            </Link>
+                        )}
+
+                        <button
+                            type="button"
+                            role="menuitem"
+                            onClick={handleLogout}
+                            disabled={loggingOut}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:opacity-60"
+                        >
+                            <LogOutIcon className="size-4" aria-hidden="true" />
+                            {loggingOut ? "Logging out..." : "Log out"}
+                        </button>
+                        {logoutError && (
+                            <p role="alert" className="px-3 py-2 text-xs text-red-600">
+                                {logoutError}
+                            </p>
+                        )}
                     </div>
                 </div>
             )}

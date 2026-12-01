@@ -1,0 +1,129 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  firstName   String?
+  lastName    String?
+  password    String // Store the hashed password here
+  is_verified Boolean  @default(false)
+  role        Role     @default(USER)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("users") // Maps the model to the 'users' table in MySQL
+}
+
+model EmailVerification {
+  id           String   @id @default(uuid()) // or Int @id @default(autoincrement())
+  email        String
+  otp_hash     String
+  attempts     Int      @default(0)
+  max_attempts Int      @default(5)
+  expires_at   DateTime
+  created_at   DateTime @default(now())
+
+  // Index email for fast lookups during verification and deletion
+  @@index([email])
+  @@map("email_verifications")
+}
+
+model Product {
+  id           String  @id @default(uuid())
+  title        String
+  subtitle     String?
+  description  String  @db.Text
+  heroImage    String
+  durationDays Int
+  packagePrice Decimal @db.Decimal(10, 2)
+
+  // Relations
+  itineraryDays ItineraryDay[]
+  departures    DepartureDate[]
+  inclusions    Inclusion[]
+  gallery       ProductPhoto? // 3-4 photos for the auto-sliding product card
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("products")
+}
+
+model ProductPhoto {
+  id     String  @id @default(uuid())
+  photo1 String
+  photo2 String
+  photo3 String
+  photo4 String? // optional, only when a product has 4 photos
+
+  productId String  @unique // one gallery per product
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("product_photos")
+}
+
+model ItineraryDay {
+  id          String  @id @default(uuid())
+  dayNumber   Int // e.g., Day 1, Day 2
+  image       String?
+  description String  @db.Text
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("itinerary_days")
+}
+
+model DepartureDate {
+  id             String   @id @default(uuid())
+  startDate      DateTime
+  endDate        DateTime
+  totalSeats     Int      @default(20)
+  availableSeats Int      @default(20)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("departure_dates")
+}
+
+model Inclusion {
+  id          String        @id @default(uuid())
+  category    InclusionType // FOOD, TRANSPORT, TAX, FEES, OTHER
+  title       String // e.g., "Food Included"
+  description String        @db.Text // e.g., "Day 1 dinner to day 8 breakfast total 18 meals"
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("inclusions")
+}
+
+enum InclusionType {
+  FOOD
+  TRANSPORT
+  TAX
+  FEES
+  OTHER
+}
