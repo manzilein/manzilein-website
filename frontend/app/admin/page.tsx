@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PackagePlus, Boxes } from "lucide-react";
+import { PackagePlus, Boxes, MapPin } from "lucide-react";
 
 import { DashboardStats } from "@/components/admin/DashboardStats";
 import { ProductTable } from "@/components/admin/ProductTable";
@@ -37,7 +37,6 @@ export default function AdminHome() {
           <Boxes className="size-4" />
           Manage products
         </Link>
-
       </div>
 
       {/* Dashboard Statistics */}

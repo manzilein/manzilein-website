@@ -8,7 +8,7 @@ export default defineConfig({
         path: "prisma/migrations",
     },
     datasource: {
-        url: env("POSTGRESQL_DB_URL"),
+        url: process.env.POSTGRESQL_DB_URL,
     },
 });
 //# sourceMappingURL=prisma.config.js.map

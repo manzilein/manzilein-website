@@ -12,7 +12,6 @@ import { cn, inr } from "@/lib/utils";
 import type { PlanItem } from "@/data/data";
 
 // Works for the static data.ts items (homestays) AND for admin products.
-// original / cta / href are optional because products have no "original price".
 export type PlanCardItem = Omit<PlanItem, "original" | "cta" | "href"> & {
   original?: number;
   cta?: string;
@@ -29,11 +28,13 @@ type PlanCardProps = {
 export default function PlanCard({ item, unit = "Days" }: PlanCardProps) {
   const [idx, setIdx] = useState(0);
   const [liked, setLiked] = useState(false);
-  const off = item.original && item.original > item.price ? Math.round((1 - item.price / item.original) * 100) : 0;
+  const hasDiscount = !!item.original && item.original > item.price;
+  const off = hasDiscount ? Math.round((1 - item.price / item.original!) * 100) : 0;
 
   return (
-    <Card className="group h-full gap-0 overflow-hidden rounded-3xl border-0 bg-white py-0 text-[#14201c] shadow-lg shadow-black/10">
-      <div className="relative h-56 overflow-hidden bg-neutral-200">
+    <Card className="group relative h-full gap-0 overflow-hidden rounded-3xl border-0 bg-white py-0 text-[#14201c] shadow-lg shadow-black/10 transition-shadow hover:shadow-xl hover:shadow-black/20">
+      {/* Image */}
+      <div className="relative h-48 overflow-hidden bg-neutral-200">
         <Image
           src={item.images[idx]}
           alt={item.title}
@@ -41,7 +42,7 @@ export default function PlanCard({ item, unit = "Days" }: PlanCardProps) {
           sizes="(max-width: 640px) 70vw, 288px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent" />
 
         <Badge className="absolute left-3 top-3 rounded-full border-0 bg-white/90 px-3 py-1 text-xs font-semibold text-[#10302a] hover:bg-white/90">
           {item.days} {unit}
@@ -54,7 +55,7 @@ export default function PlanCard({ item, unit = "Days" }: PlanCardProps) {
           aria-pressed={liked}
           onClick={() => setLiked((v) => !v)}
           className={cn(
-            "absolute right-3 top-3 size-9 rounded-full bg-black/30 text-white backdrop-blur hover:bg-black/50 hover:text-white",
+            "absolute right-3 top-3 z-10 size-9 rounded-full bg-black/30 text-white backdrop-blur hover:bg-black/50 hover:text-white",
             liked && "bg-white text-rose-500 hover:bg-white hover:text-rose-500"
           )}
         >
@@ -62,7 +63,11 @@ export default function PlanCard({ item, unit = "Days" }: PlanCardProps) {
         </Button>
 
         {item.images.length > 1 && (
-          <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5" role="tablist" aria-label="Photos">
+          <div
+            className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-1.5"
+            role="tablist"
+            aria-label="Photos"
+          >
             {item.images.map((_, i) => (
               <button
                 key={i}
@@ -77,39 +82,49 @@ export default function PlanCard({ item, unit = "Days" }: PlanCardProps) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="min-h-16">
-          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug">{item.title}</h3>
-          {item.subtitle && <p className="mt-1 line-clamp-2 text-xs text-neutral-500">{item.subtitle}</p>}
-        </div>
+      {/* Content */}
+      <div className="flex flex-1 flex-col gap-1 px-4 pb-3.5 pt-3.5">
+        <h3 className="line-clamp-2 text-[15px] font-bold leading-snug">
+          <Link
+            href={`/book/${item.id}`}
+            className="after:absolute after:inset-0 after:content-[''] hover:underline"
+          >
+            {item.title}
+          </Link>
+        </h3>
 
-        <div className="mt-auto flex items-end justify-between gap-2">
-          <p className="flex flex-col">
-            {item.original && item.original > item.price ? (
-              <s className="text-xs text-neutral-400">{inr(item.original)}</s>
+        {item.subtitle && (
+          <p className="line-clamp-1 text-xs text-neutral-500">{item.subtitle}</p>
+        )}
+
+        {/* Price + CTA on one row */}
+        <div className="mt-auto flex items-end justify-between gap-2 border-t border-neutral-100 pt-3">
+          <p className="flex flex-col leading-tight">
+            {hasDiscount ? (
+              <s className="text-xs text-neutral-400">{inr(item.original!)}</s>
             ) : (
               <span className="text-xs text-neutral-500">From</span>
             )}
             <span className="flex items-center gap-2">
-              <strong className="text-xl font-extrabold text-[#10302a]">{inr(item.price)}</strong>
-              {off > 0 && <span className="rounded-md bg-[#e4572e]/10 px-1.5 py-0.5 text-[11px] font-bold text-[#e4572e]">{off}% off</span>}
+              <strong className="text-lg font-extrabold text-[#10302a]">{inr(item.price)}</strong>
+              {off > 0 && (
+                <span className="rounded-md bg-[#e4572e]/10 px-1.5 py-0.5 text-[11px] font-bold text-[#e4572e]">
+                  {off}% off
+                </span>
+              )}
             </span>
           </p>
 
-          <Link
-            href={`/book/${item.id}`}
-            className="rounded-full bg-[#f5b82e] px-5 py-2 text-sm font-bold text-[#10302a] transition-colors hover:bg-[#ffc94d]"
-          >
-            Book
-          </Link>
+          {item.href && item.cta && (
+            <Link
+              href={item.href}
+              className="relative z-10 inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#1f5a4a] hover:underline"
+            >
+              {item.cta}
+              <ArrowUpRightIcon className="size-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
-
-        {item.href && item.cta && (
-          <Link href={item.href} className="inline-flex items-center gap-1 text-sm font-semibold text-[#1f5a4a] hover:underline">
-            {item.cta}
-            <ArrowUpRightIcon className="size-4" aria-hidden="true" />
-          </Link>
-        )}
       </div>
     </Card>
   );

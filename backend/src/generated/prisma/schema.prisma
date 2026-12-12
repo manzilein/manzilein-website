@@ -47,19 +47,24 @@ model EmailVerification {
 }
 
 model Product {
-  id           String  @id @default(uuid())
-  title        String
-  subtitle     String?
-  description  String  @db.Text
-  heroImage    String
-  durationDays Int
-  packagePrice Decimal @db.Decimal(10, 2)
+  id             String   @id @default(uuid())
+  title          String
+  subtitle       String?
+  description    String   @db.Text
+  heroImage      String
+  durationDays   Int
+  packagePrice   Decimal  @db.Decimal(10, 2) // actual (original) price
+  offerPrice     Decimal? @db.Decimal(10, 2) // discounted price, optional
+  isQuickGetaway Boolean  @default(false) // shows in the "Quick getaways" section
 
   // Relations
   itineraryDays ItineraryDay[]
   departures    DepartureDate[]
   inclusions    Inclusion[]
   gallery       ProductPhoto? // 3-4 photos for the auto-sliding product card
+  states        ProductState[]
+  cities        ProductCity[]
+  touristSpots  ProductTouristSpot[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -126,4 +131,107 @@ enum InclusionType {
   TAX
   FEES
   OTHER
+}
+
+model State {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  slug        String  @unique
+  image       String?
+  description String? @db.Text
+
+  cities   City[]
+  products ProductState[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("states")
+}
+
+model City {
+  id   String @id @default(uuid())
+  name String
+  slug String
+
+  stateId String
+  state   State  @relation(fields: [stateId], references: [id], onDelete: Restrict)
+
+  image       String?
+  description String? @db.Text
+
+  spots    TouristSpot[]
+  products ProductCity[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([stateId, slug])
+  @@index([stateId])
+  @@map("cities")
+}
+
+model TouristSpot {
+  id   String @id @default(uuid())
+  name String
+  slug String
+
+  cityId String
+  city   City   @relation(fields: [cityId], references: [id], onDelete: Restrict)
+
+  image       String?
+  description String? @db.Text
+
+  products ProductTouristSpot[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cityId, slug])
+  @@index([cityId])
+  @@map("tourist_spots")
+}
+
+model ProductState {
+  productId String
+  stateId   String
+
+  order     Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  state   State   @relation(fields: [stateId], references: [id], onDelete: Cascade)
+
+  @@id([productId, stateId])
+  @@index([stateId])
+  @@map("product_states")
+}
+
+model ProductCity {
+  productId String
+  cityId    String
+
+  order     Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  city    City    @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@id([productId, cityId])
+  @@index([cityId])
+  @@map("product_cities")
+}
+
+model ProductTouristSpot {
+  productId     String
+  touristSpotId String
+
+  order Int @default(0)
+
+  product     Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  touristSpot TouristSpot @relation(fields: [touristSpotId], references: [id], onDelete: Cascade)
+
+  @@id([productId, touristSpotId])
+  @@index([touristSpotId])
+  @@map("product_tourist_spots")
 }

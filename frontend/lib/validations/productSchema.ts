@@ -4,7 +4,6 @@ const itineraryDaySchema = z.object({
   dayNumber: z.number().min(1, "Day number is required"),
   description: z.string().min(1, "Description is required"),
   image: z.string().optional(),
-  // imageUrl: z.string().optional(),
   file: z.custom<File>().optional(),
 });
 
@@ -26,38 +25,52 @@ const inclusionSchema = z.object({
   description: z.string().min(1, "Description is required"),
 });
 
-export const productSchema = z.object({
-  title: z.string().min(1, "Title is required"),
-  subtitle: z.string().optional(),
-  description: z.string().min(1, "Description is required"),
-  durationDays: z.number().min(1, "Duration must be at least 1 day"),
-  packagePrice: z.number().min(0, "Price cannot be negative"),
-  heroUrl: z.string().optional(),
-  // Add this
-  // heroFile: z.instanceof(File).nullable().optional(),
-  heroFile: z.custom<File>().nullable().optional(),
+export const productSchema = z
+  .object({
+    title: z.string().min(1, "Title is required"),
+    subtitle: z.string().optional(),
+    description: z.string().min(1, "Description is required"),
+    durationDays: z.number().min(1, "Duration must be at least 1 day"),
+    packagePrice: z.number().min(0, "Price cannot be negative"),
 
-  // 4 slider slots: photos 1-3 required, photo 4 optional
-  gallery: z.array(gallerySlotSchema).length(4),
+    // Optional discounted price. Empty box = no offer.
+    offerPrice: z
+      .number({ message: "Enter a valid offer price" })
+      .positive("Offer price must be greater than 0")
+      .nullable()
+      .optional(),
 
-  days: z.array(itineraryDaySchema).default([]),
+    heroUrl: z.string().optional(),
+    heroFile: z.custom<File>().nullable().optional(),
 
-  departureDates: z.array(departureDateSchema).default([]),
+    // 4 slider slots: photos 1-3 required, photo 4 optional
+    gallery: z.array(gallerySlotSchema).length(4),
 
-  inclusions: z.array(inclusionSchema).default([]),
-}).superRefine((data, ctx) => {
-  data.gallery.forEach((slot, i) => {
-    if (i < 3 && !slot.file && !slot.image) {
+    days: z.array(itineraryDaySchema).default([]),
+    departureDates: z.array(departureDateSchema).default([]),
+    inclusions: z.array(inclusionSchema).default([]),
+  })
+  .superRefine((data, ctx) => {
+    // Gallery: first 3 photos are required
+    data.gallery.forEach((slot, i) => {
+      if (i < 3 && !slot.file && !slot.image) {
+        ctx.addIssue({
+          code: "custom",
+          message: "This photo is required",
+          path: ["gallery", i, "file"],
+        });
+      }
+    });
+
+    // Offer price must be lower than the package price
+    if (data.offerPrice != null && data.offerPrice >= data.packagePrice) {
       ctx.addIssue({
         code: "custom",
-        message: "This photo is required",
-        path: ["gallery", i, "file"],
+        message: "Offer price must be lower than the package price",
+        path: ["offerPrice"],
       });
     }
   });
-});
-
-// export type ProductFormValues = z.infer<typeof productSchema>;
 
 export type ProductFormInput = z.input<typeof productSchema>;
 export type ProductFormValues = z.output<typeof productSchema>;

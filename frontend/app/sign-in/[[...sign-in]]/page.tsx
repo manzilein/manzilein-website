@@ -65,14 +65,6 @@ export default function Page() {
         );
 
         if (loginUser.fulfilled.match(resultAction)) {
-            // If remember me is checked, you can persist user preference
-            if (data.rememberMe) {
-                localStorage.setItem("rememberedIdentifier", data.identifier);
-            } else {
-                localStorage.removeItem("rememberedIdentifier");
-            }
-
-            // Route to destination page after successful authentication
             router.push("/");
         } else if (loginUser.rejected.match(resultAction)) {
             setFormError(

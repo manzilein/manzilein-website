@@ -1,13 +1,9 @@
-// src/controllers/productController.ts
 import type { Request, Response } from 'express';
 import { Prisma, InclusionType } from '../generated/prisma/index.js';
-// import {prisma} from '../config/sqlConnect.js'
 import prisma from '../config/sqlConnect.js';
 import crypto from 'crypto';
-import {
-    uploadFileToCloudinary,
-    deleteFromCloudinary,
-} from '../services/cloudinary.js';
+import { uploadFileToCloudinary, deleteFromCloudinary, } from '../services/cloudinary.js';
+import { formatProduct } from '../services/formatProduct.js';
 
 // ---------- Types ----------
 interface DayInput {
@@ -51,7 +47,8 @@ export const createProduct = async (req: Request, res: Response) => {
             [fieldname: string]: Express.Multer.File[];
         };
 
-        const { title, subtitle, description, durationDays, packagePrice } = req.body;
+        const { title, subtitle, description, durationDays, packagePrice, offerPrice, isQuickGetaway } = req.body;
+        console.log(offerPrice);
 
         // ---------- Parse JSON fields ----------
         let days: DayInput[];
@@ -76,10 +73,19 @@ export const createProduct = async (req: Request, res: Response) => {
             return res.status(400).json({ error: 'durationDays must be a positive integer.' });
         }
 
-        const price = parseFloat(packagePrice);
-        if (Number.isNaN(price) || price < 0) {
-            return res.status(400).json({ error: 'packagePrice must be a valid non-negative number.' });
+
+        const price = Number(packagePrice);
+        const offer = offerPrice === '' || offerPrice == null ? null : Number(offerPrice);
+
+        if (offer !== null && (Number.isNaN(offer) || offer <= 0 || offer >= price)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Offer price must be greater than 0 and less than the package price.',
+            });
         }
+
+        // in prisma.product.create / update data:
+        // packagePrice: price, offerPrice: offer, isQuickGetaway: Boolean(isQuickGetaway)
 
         const heroFile = files.heroImage?.[0];
         if (!heroFile) {
@@ -197,6 +203,7 @@ export const createProduct = async (req: Request, res: Response) => {
                 heroImage: heroResult.secure_url,
                 durationDays: duration,
                 packagePrice: price,
+                offerPrice: offerPrice,
                 itineraryDays: { create: itineraryData },
                 departures: { create: departureData },
                 inclusions: { create: inclusionData },
@@ -239,6 +246,8 @@ const productListSelect = {
     packagePrice: true,
     createdAt: true,
     updatedAt: true,
+    offerPrice: true,
+    isQuickGetaway: true,
     gallery: {
         select: { photo1: true, photo2: true, photo3: true, photo4: true },
     },
@@ -249,33 +258,100 @@ export async function getAllProducts(req: Request, res: Response) {
     try {
         const products = await prisma.product.findMany({
             select: productListSelect,
-            orderBy: {
-                createdAt: 'desc',
+            orderBy: { createdAt: 'desc' },
+        });
+        const data = products.map(formatProduct);
+        return res.status(200).json({ success: true, count: data.length, data });
+    } catch (error) {
+        console.error('Error fetching all products:', error);
+        return res.status(500).json({ success: false, message: 'Failed to fetch products.' });
+    }
+}
+
+export async function getQuickGetaways(req: Request, res: Response) {
+    try {
+        const products = await prisma.product.findMany({
+            where: { isQuickGetaway: true },
+            select: productListSelect,
+            orderBy: { createdAt: 'desc' },
+        });
+        const data = products.map(formatProduct);
+        return res.status(200).json({ success: true, count: data.length, data });
+    } catch (error) {
+        console.error('Error fetching quick getaways:', error);
+        return res.status(500).json({ success: false, message: 'Failed to fetch quick getaways.' });
+    }
+}
+
+export async function getProductById(req: Request, res: Response) {
+    try {
+        const id = req.params.id;
+
+        if (typeof id !== 'string') {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid product id.',
+            });
+        }
+
+        const product = await prisma.product.findUnique({
+            where: { id },
+            include: {
+                gallery: true,
+                itineraryDays: { orderBy: { dayNumber: 'asc' } },
+                departures: { orderBy: { startDate: 'asc' } },
+                inclusions: true,
             },
         });
 
-        const formattedProducts = products.map(({ gallery, ...product }) => ({
-            ...product,
-            packagePrice: product.packagePrice.toNumber(),
-            // Ready-made array for the auto-slider on the product card.
-            // Falls back to the hero image for older products without a gallery.
-            images: gallery
-                ? [gallery.photo1, gallery.photo2, gallery.photo3, gallery.photo4].filter(
-                    (url): url is string => Boolean(url),
-                )
-                : [product.heroImage],
-        }));
+        if (!product) {
+            return res.status(404).json({
+                success: false,
+                message: 'Product not found.',
+            });
+        }
 
         return res.status(200).json({
             success: true,
-            count: formattedProducts.length,
-            data: formattedProducts,
+            data: formatProduct(product),
         });
     } catch (error) {
-        console.error('Error fetching all products:', error);
+        console.error('Error fetching product by id:', error);
         return res.status(500).json({
             success: false,
-            message: 'Failed to fetch products from the database.',
+            message: 'Failed to fetch the product from the database.',
         });
+    }
+}
+
+export async function setQuickGetaway(req: Request, res: Response) {
+    try {
+        const id  = req.params.id;
+        const isQuickGetaway  = req.body.isQuickGetaway;
+
+        if (typeof id !== 'string') {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid product id.',
+            });
+        }
+
+        if (typeof isQuickGetaway !== 'boolean') {
+            return res.status(400).json({ success: false, message: 'isQuickGetaway must be a boolean.' });
+        }
+
+        const product = await prisma.product.update({
+            where: { id },
+            data: { isQuickGetaway },
+            select: { id: true, isQuickGetaway: true },
+        });
+
+        return res.status(200).json({ success: true, data: product });
+    } catch (error: any) {
+        if (error?.code === 'P2025') {
+            return res.status(404).json({ success: false, message: 'Product not found.' });
+        }
+        console.error('Error updating quick getaway:', error);
+        return res.status(500).json({ success: false, message: 'Failed to update product.' });
     }
 }

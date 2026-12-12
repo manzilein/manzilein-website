@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, Mountain, PackagePlus, Boxes } from "lucide-react";
+import { LayoutDashboard, LogOut, Mountain, PackagePlus, Boxes, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/products/create", label: "Create product", icon: PackagePlus },
-  { href: "/admin/products", label: "Manage products", icon: Boxes },
+  { href: "/admin/products", label: "Manage products", icon: Boxes }
 ];
 
 export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {

@@ -45,6 +45,7 @@ const empty: ProductFormValues = {
   description: "",
   durationDays: 1,
   packagePrice: 0,
+  offerPrice: undefined,   // add
 
   gallery: GALLERY_SLOTS.map(() => ({ image: "" })),
 
@@ -95,6 +96,7 @@ export function ProductForm({ product }: { product?: Product }) {
       description: product.description,
       durationDays: product.durationDays,
       packagePrice: Number(product.packagePrice),
+      offerPrice: product.offerPrice != null ? Number(product.offerPrice) : undefined,  // add
       heroUrl: product.heroImage,
 
       gallery: GALLERY_SLOTS.map((i) => ({
@@ -191,6 +193,9 @@ export function ProductForm({ product }: { product?: Product }) {
       formData.append("description", data.description);
       formData.append("durationDays", String(data.durationDays));
       formData.append("packagePrice", String(data.packagePrice));
+      if (data.offerPrice != null) {
+        formData.append("offerPrice", String(data.offerPrice));
+      }
 
       // Hero image
       formData.append("heroImage", data.heroFile);
@@ -325,6 +330,34 @@ export function ProductForm({ product }: { product?: Product }) {
                 valueAsNumber: true,
               })}
             />
+            {/* OFFER PRICE */}
+            <div className="space-y-2">
+              <Label htmlFor="offerPrice">Offer Price (₹) — optional</Label>
+
+              <Input
+                id="offerPrice"
+                type="number"
+                min={0}
+                step="0.01"
+                placeholder="Discounted price"
+                {...register("offerPrice", {
+                  // empty box = no offer (instead of NaN)
+                  setValueAs: (v) => (v === "" || v == null ? undefined : Number(v)),
+                })}
+              />
+
+              {watch("offerPrice") != null &&
+                Number(watch("packagePrice")) > Number(watch("offerPrice")) && (
+                  <p className="text-xs text-muted-foreground">
+                    {Math.round(
+                      (1 - Number(watch("offerPrice")) / Number(watch("packagePrice"))) * 100
+                    )}
+                    % off
+                  </p>
+                )}
+
+              {err(errors.offerPrice?.message)}
+            </div>
 
             {err(errors.packagePrice?.message)}
           </div>

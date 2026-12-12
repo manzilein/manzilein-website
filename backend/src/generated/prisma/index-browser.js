@@ -150,6 +150,8 @@ exports.Prisma.ProductScalarFieldEnum = {
   heroImage: 'heroImage',
   durationDays: 'durationDays',
   packagePrice: 'packagePrice',
+  offerPrice: 'offerPrice',
+  isQuickGetaway: 'isQuickGetaway',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -190,6 +192,58 @@ exports.Prisma.InclusionScalarFieldEnum = {
   productId: 'productId'
 };
 
+exports.Prisma.StateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  image: 'image',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CityScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  stateId: 'stateId',
+  image: 'image',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TouristSpotScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  cityId: 'cityId',
+  image: 'image',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProductStateScalarFieldEnum = {
+  productId: 'productId',
+  stateId: 'stateId',
+  order: 'order',
+  isPrimary: 'isPrimary'
+};
+
+exports.Prisma.ProductCityScalarFieldEnum = {
+  productId: 'productId',
+  cityId: 'cityId',
+  order: 'order',
+  isPrimary: 'isPrimary'
+};
+
+exports.Prisma.ProductTouristSpotScalarFieldEnum = {
+  productId: 'productId',
+  touristSpotId: 'touristSpotId',
+  order: 'order'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -224,7 +278,13 @@ exports.Prisma.ModelName = {
   ProductPhoto: 'ProductPhoto',
   ItineraryDay: 'ItineraryDay',
   DepartureDate: 'DepartureDate',
-  Inclusion: 'Inclusion'
+  Inclusion: 'Inclusion',
+  State: 'State',
+  City: 'City',
+  TouristSpot: 'TouristSpot',
+  ProductState: 'ProductState',
+  ProductCity: 'ProductCity',
+  ProductTouristSpot: 'ProductTouristSpot'
 };
 
 /**

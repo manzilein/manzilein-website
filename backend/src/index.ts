@@ -6,6 +6,12 @@ import userAuthRouter from "./routes/userAuth.js";
 import cookieParser from "cookie-parser";
 import productRouter from "./routes/productRoute.js";
 import { redisClient } from "./config/redis.js";
+import locationRouter from "./routes/locationRouter.js";
+
+import  { type Request, type Response, type NextFunction } from "express";
+// import cors from "cors";
+import multer from "multer";
+
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -20,6 +26,17 @@ app.use(cookieParser());
 
 app.use("/user", userAuthRouter);
 app.use("/product", productRouter);
+app.use("/location", locationRouter);
+
+// 4. NEW: multer error handler, placed AFTER all routes
+app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof multer.MulterError || err?.message?.startsWith("Only JPEG")) {
+        const message =
+            err.code === "LIMIT_FILE_SIZE" ? "Image must be 5 MB or smaller" : err.message;
+        return res.status(400).json({ success: false, message });
+    }
+    next(err);
+});
 
 // Without an "error" listener, a Redis connection error would crash the process
 redisClient.on("error", (error) => {

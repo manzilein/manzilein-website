@@ -3,25 +3,11 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Bell, LogOut, Menu } from "lucide-react";
-// import { signOut } from "next-auth/react"; // swap for your auth library
 import { useAppSelector } from "@/app/lib/redux/hooks";
-
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger, } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, } from "@/components/ui/dropdown-menu";
 import { AdminSidebar } from "./AdminSidebar";
 
 const titles: Record<string, string> = {
@@ -60,12 +46,17 @@ export function AdminHeader() {
     return () => clearInterval(id);
   }, []);
 
+  // "create" means a different thing on the locations pages
+  const isLocation = pathname.includes("/locations");
+  const labelFor = (s: string) =>
+    s === "create" && isLocation ? "Create location" : titles[s];
+
   const parts = pathname
     .split("/")
     .filter(Boolean)
     .filter((s) => titles[s]);
 
-  const title = titles[parts[parts.length - 1]] ?? "Dashboard";
+  const title = labelFor(parts[parts.length - 1]) ?? "Dashboard";
 
   const handleSignOut = () => {
     // signOut({ callbackUrl: "/login" });
@@ -96,7 +87,7 @@ export function AdminHeader() {
           <Link href="/admin" className="hover:underline">
             Admin
           </Link>
-          {parts.slice(1).map((p) => ` / ${titles[p]}`)}
+          {parts.slice(1).map((p) => ` / ${labelFor(p)}`)}
         </nav>
 
         <h1 className="truncate text-lg font-semibold">{title}</h1>

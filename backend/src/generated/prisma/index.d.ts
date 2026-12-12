@@ -48,6 +48,36 @@ export type DepartureDate = $Result.DefaultSelection<Prisma.$DepartureDatePayloa
  * 
  */
 export type Inclusion = $Result.DefaultSelection<Prisma.$InclusionPayload>
+/**
+ * Model State
+ * 
+ */
+export type State = $Result.DefaultSelection<Prisma.$StatePayload>
+/**
+ * Model City
+ * 
+ */
+export type City = $Result.DefaultSelection<Prisma.$CityPayload>
+/**
+ * Model TouristSpot
+ * 
+ */
+export type TouristSpot = $Result.DefaultSelection<Prisma.$TouristSpotPayload>
+/**
+ * Model ProductState
+ * 
+ */
+export type ProductState = $Result.DefaultSelection<Prisma.$ProductStatePayload>
+/**
+ * Model ProductCity
+ * 
+ */
+export type ProductCity = $Result.DefaultSelection<Prisma.$ProductCityPayload>
+/**
+ * Model ProductTouristSpot
+ * 
+ */
+export type ProductTouristSpot = $Result.DefaultSelection<Prisma.$ProductTouristSpotPayload>
 
 /**
  * Enums
@@ -271,6 +301,66 @@ export class PrismaClient<
     * ```
     */
   get inclusion(): Prisma.InclusionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.state`: Exposes CRUD operations for the **State** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more States
+    * const states = await prisma.state.findMany()
+    * ```
+    */
+  get state(): Prisma.StateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.city`: Exposes CRUD operations for the **City** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Cities
+    * const cities = await prisma.city.findMany()
+    * ```
+    */
+  get city(): Prisma.CityDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.touristSpot`: Exposes CRUD operations for the **TouristSpot** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TouristSpots
+    * const touristSpots = await prisma.touristSpot.findMany()
+    * ```
+    */
+  get touristSpot(): Prisma.TouristSpotDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productState`: Exposes CRUD operations for the **ProductState** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductStates
+    * const productStates = await prisma.productState.findMany()
+    * ```
+    */
+  get productState(): Prisma.ProductStateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productCity`: Exposes CRUD operations for the **ProductCity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductCities
+    * const productCities = await prisma.productCity.findMany()
+    * ```
+    */
+  get productCity(): Prisma.ProductCityDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productTouristSpot`: Exposes CRUD operations for the **ProductTouristSpot** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductTouristSpots
+    * const productTouristSpots = await prisma.productTouristSpot.findMany()
+    * ```
+    */
+  get productTouristSpot(): Prisma.ProductTouristSpotDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -724,7 +814,13 @@ export namespace Prisma {
     ProductPhoto: 'ProductPhoto',
     ItineraryDay: 'ItineraryDay',
     DepartureDate: 'DepartureDate',
-    Inclusion: 'Inclusion'
+    Inclusion: 'Inclusion',
+    State: 'State',
+    City: 'City',
+    TouristSpot: 'TouristSpot',
+    ProductState: 'ProductState',
+    ProductCity: 'ProductCity',
+    ProductTouristSpot: 'ProductTouristSpot'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -740,7 +836,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "emailVerification" | "product" | "productPhoto" | "itineraryDay" | "departureDate" | "inclusion"
+      modelProps: "user" | "emailVerification" | "product" | "productPhoto" | "itineraryDay" | "departureDate" | "inclusion" | "state" | "city" | "touristSpot" | "productState" | "productCity" | "productTouristSpot"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1262,6 +1358,450 @@ export namespace Prisma {
           }
         }
       }
+      State: {
+        payload: Prisma.$StatePayload<ExtArgs>
+        fields: Prisma.StateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>
+          }
+          findFirst: {
+            args: Prisma.StateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>
+          }
+          findMany: {
+            args: Prisma.StateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>[]
+          }
+          create: {
+            args: Prisma.StateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>
+          }
+          createMany: {
+            args: Prisma.StateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>[]
+          }
+          delete: {
+            args: Prisma.StateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>
+          }
+          update: {
+            args: Prisma.StateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>
+          }
+          deleteMany: {
+            args: Prisma.StateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>[]
+          }
+          upsert: {
+            args: Prisma.StateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StatePayload>
+          }
+          aggregate: {
+            args: Prisma.StateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateState>
+          }
+          groupBy: {
+            args: Prisma.StateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StateCountArgs<ExtArgs>
+            result: $Utils.Optional<StateCountAggregateOutputType> | number
+          }
+        }
+      }
+      City: {
+        payload: Prisma.$CityPayload<ExtArgs>
+        fields: Prisma.CityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>
+          }
+          findFirst: {
+            args: Prisma.CityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>
+          }
+          findMany: {
+            args: Prisma.CityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>[]
+          }
+          create: {
+            args: Prisma.CityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>
+          }
+          createMany: {
+            args: Prisma.CityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>[]
+          }
+          delete: {
+            args: Prisma.CityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>
+          }
+          update: {
+            args: Prisma.CityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>
+          }
+          deleteMany: {
+            args: Prisma.CityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CityUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>[]
+          }
+          upsert: {
+            args: Prisma.CityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CityPayload>
+          }
+          aggregate: {
+            args: Prisma.CityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCity>
+          }
+          groupBy: {
+            args: Prisma.CityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CityCountArgs<ExtArgs>
+            result: $Utils.Optional<CityCountAggregateOutputType> | number
+          }
+        }
+      }
+      TouristSpot: {
+        payload: Prisma.$TouristSpotPayload<ExtArgs>
+        fields: Prisma.TouristSpotFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TouristSpotFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TouristSpotFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>
+          }
+          findFirst: {
+            args: Prisma.TouristSpotFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TouristSpotFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>
+          }
+          findMany: {
+            args: Prisma.TouristSpotFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>[]
+          }
+          create: {
+            args: Prisma.TouristSpotCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>
+          }
+          createMany: {
+            args: Prisma.TouristSpotCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TouristSpotCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>[]
+          }
+          delete: {
+            args: Prisma.TouristSpotDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>
+          }
+          update: {
+            args: Prisma.TouristSpotUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>
+          }
+          deleteMany: {
+            args: Prisma.TouristSpotDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TouristSpotUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TouristSpotUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>[]
+          }
+          upsert: {
+            args: Prisma.TouristSpotUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TouristSpotPayload>
+          }
+          aggregate: {
+            args: Prisma.TouristSpotAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTouristSpot>
+          }
+          groupBy: {
+            args: Prisma.TouristSpotGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TouristSpotGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TouristSpotCountArgs<ExtArgs>
+            result: $Utils.Optional<TouristSpotCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductState: {
+        payload: Prisma.$ProductStatePayload<ExtArgs>
+        fields: Prisma.ProductStateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductStateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductStateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>
+          }
+          findFirst: {
+            args: Prisma.ProductStateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductStateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>
+          }
+          findMany: {
+            args: Prisma.ProductStateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>[]
+          }
+          create: {
+            args: Prisma.ProductStateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>
+          }
+          createMany: {
+            args: Prisma.ProductStateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductStateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>[]
+          }
+          delete: {
+            args: Prisma.ProductStateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>
+          }
+          update: {
+            args: Prisma.ProductStateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductStateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductStateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductStateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductStateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStatePayload>
+          }
+          aggregate: {
+            args: Prisma.ProductStateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductState>
+          }
+          groupBy: {
+            args: Prisma.ProductStateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductStateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductStateCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductStateCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductCity: {
+        payload: Prisma.$ProductCityPayload<ExtArgs>
+        fields: Prisma.ProductCityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductCityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductCityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductCityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductCityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>
+          }
+          findMany: {
+            args: Prisma.ProductCityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>[]
+          }
+          create: {
+            args: Prisma.ProductCityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>
+          }
+          createMany: {
+            args: Prisma.ProductCityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductCityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductCityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>
+          }
+          update: {
+            args: Prisma.ProductCityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductCityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductCityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductCityUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductCityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductCityPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductCityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductCity>
+          }
+          groupBy: {
+            args: Prisma.ProductCityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductCityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductCityCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductCityCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductTouristSpot: {
+        payload: Prisma.$ProductTouristSpotPayload<ExtArgs>
+        fields: Prisma.ProductTouristSpotFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductTouristSpotFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductTouristSpotFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductTouristSpotFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductTouristSpotFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>
+          }
+          findMany: {
+            args: Prisma.ProductTouristSpotFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>[]
+          }
+          create: {
+            args: Prisma.ProductTouristSpotCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>
+          }
+          createMany: {
+            args: Prisma.ProductTouristSpotCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductTouristSpotCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductTouristSpotDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>
+          }
+          update: {
+            args: Prisma.ProductTouristSpotUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductTouristSpotDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductTouristSpotUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductTouristSpotUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductTouristSpotUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductTouristSpotPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductTouristSpotAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductTouristSpot>
+          }
+          groupBy: {
+            args: Prisma.ProductTouristSpotGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductTouristSpotGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductTouristSpotCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductTouristSpotCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1392,6 +1932,12 @@ export namespace Prisma {
     itineraryDay?: ItineraryDayOmit
     departureDate?: DepartureDateOmit
     inclusion?: InclusionOmit
+    state?: StateOmit
+    city?: CityOmit
+    touristSpot?: TouristSpotOmit
+    productState?: ProductStateOmit
+    productCity?: ProductCityOmit
+    productTouristSpot?: ProductTouristSpotOmit
   }
 
   /* Types for Logging */
@@ -1475,12 +2021,18 @@ export namespace Prisma {
     itineraryDays: number
     departures: number
     inclusions: number
+    states: number
+    cities: number
+    touristSpots: number
   }
 
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     itineraryDays?: boolean | ProductCountOutputTypeCountItineraryDaysArgs
     departures?: boolean | ProductCountOutputTypeCountDeparturesArgs
     inclusions?: boolean | ProductCountOutputTypeCountInclusionsArgs
+    states?: boolean | ProductCountOutputTypeCountStatesArgs
+    cities?: boolean | ProductCountOutputTypeCountCitiesArgs
+    touristSpots?: boolean | ProductCountOutputTypeCountTouristSpotsArgs
   }
 
   // Custom InputTypes
@@ -1513,6 +2065,138 @@ export namespace Prisma {
    */
   export type ProductCountOutputTypeCountInclusionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InclusionWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountStatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductStateWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountCitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductCityWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountTouristSpotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductTouristSpotWhereInput
+  }
+
+
+  /**
+   * Count Type StateCountOutputType
+   */
+
+  export type StateCountOutputType = {
+    cities: number
+    products: number
+  }
+
+  export type StateCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cities?: boolean | StateCountOutputTypeCountCitiesArgs
+    products?: boolean | StateCountOutputTypeCountProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * StateCountOutputType without action
+   */
+  export type StateCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StateCountOutputType
+     */
+    select?: StateCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * StateCountOutputType without action
+   */
+  export type StateCountOutputTypeCountCitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CityWhereInput
+  }
+
+  /**
+   * StateCountOutputType without action
+   */
+  export type StateCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductStateWhereInput
+  }
+
+
+  /**
+   * Count Type CityCountOutputType
+   */
+
+  export type CityCountOutputType = {
+    spots: number
+    products: number
+  }
+
+  export type CityCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    spots?: boolean | CityCountOutputTypeCountSpotsArgs
+    products?: boolean | CityCountOutputTypeCountProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CityCountOutputType without action
+   */
+  export type CityCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CityCountOutputType
+     */
+    select?: CityCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CityCountOutputType without action
+   */
+  export type CityCountOutputTypeCountSpotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TouristSpotWhereInput
+  }
+
+  /**
+   * CityCountOutputType without action
+   */
+  export type CityCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductCityWhereInput
+  }
+
+
+  /**
+   * Count Type TouristSpotCountOutputType
+   */
+
+  export type TouristSpotCountOutputType = {
+    products: number
+  }
+
+  export type TouristSpotCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    products?: boolean | TouristSpotCountOutputTypeCountProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TouristSpotCountOutputType without action
+   */
+  export type TouristSpotCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpotCountOutputType
+     */
+    select?: TouristSpotCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TouristSpotCountOutputType without action
+   */
+  export type TouristSpotCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductTouristSpotWhereInput
   }
 
 
@@ -3651,11 +4335,13 @@ export namespace Prisma {
   export type ProductAvgAggregateOutputType = {
     durationDays: number | null
     packagePrice: Decimal | null
+    offerPrice: Decimal | null
   }
 
   export type ProductSumAggregateOutputType = {
     durationDays: number | null
     packagePrice: Decimal | null
+    offerPrice: Decimal | null
   }
 
   export type ProductMinAggregateOutputType = {
@@ -3666,6 +4352,8 @@ export namespace Prisma {
     heroImage: string | null
     durationDays: number | null
     packagePrice: Decimal | null
+    offerPrice: Decimal | null
+    isQuickGetaway: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3678,6 +4366,8 @@ export namespace Prisma {
     heroImage: string | null
     durationDays: number | null
     packagePrice: Decimal | null
+    offerPrice: Decimal | null
+    isQuickGetaway: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3690,6 +4380,8 @@ export namespace Prisma {
     heroImage: number
     durationDays: number
     packagePrice: number
+    offerPrice: number
+    isQuickGetaway: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3699,11 +4391,13 @@ export namespace Prisma {
   export type ProductAvgAggregateInputType = {
     durationDays?: true
     packagePrice?: true
+    offerPrice?: true
   }
 
   export type ProductSumAggregateInputType = {
     durationDays?: true
     packagePrice?: true
+    offerPrice?: true
   }
 
   export type ProductMinAggregateInputType = {
@@ -3714,6 +4408,8 @@ export namespace Prisma {
     heroImage?: true
     durationDays?: true
     packagePrice?: true
+    offerPrice?: true
+    isQuickGetaway?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3726,6 +4422,8 @@ export namespace Prisma {
     heroImage?: true
     durationDays?: true
     packagePrice?: true
+    offerPrice?: true
+    isQuickGetaway?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3738,6 +4436,8 @@ export namespace Prisma {
     heroImage?: true
     durationDays?: true
     packagePrice?: true
+    offerPrice?: true
+    isQuickGetaway?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3837,6 +4537,8 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal
+    offerPrice: Decimal | null
+    isQuickGetaway: boolean
     createdAt: Date
     updatedAt: Date
     _count: ProductCountAggregateOutputType | null
@@ -3868,12 +4570,17 @@ export namespace Prisma {
     heroImage?: boolean
     durationDays?: boolean
     packagePrice?: boolean
+    offerPrice?: boolean
+    isQuickGetaway?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     itineraryDays?: boolean | Product$itineraryDaysArgs<ExtArgs>
     departures?: boolean | Product$departuresArgs<ExtArgs>
     inclusions?: boolean | Product$inclusionsArgs<ExtArgs>
     gallery?: boolean | Product$galleryArgs<ExtArgs>
+    states?: boolean | Product$statesArgs<ExtArgs>
+    cities?: boolean | Product$citiesArgs<ExtArgs>
+    touristSpots?: boolean | Product$touristSpotsArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
@@ -3885,6 +4592,8 @@ export namespace Prisma {
     heroImage?: boolean
     durationDays?: boolean
     packagePrice?: boolean
+    offerPrice?: boolean
+    isQuickGetaway?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["product"]>
@@ -3897,6 +4606,8 @@ export namespace Prisma {
     heroImage?: boolean
     durationDays?: boolean
     packagePrice?: boolean
+    offerPrice?: boolean
+    isQuickGetaway?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["product"]>
@@ -3909,16 +4620,21 @@ export namespace Prisma {
     heroImage?: boolean
     durationDays?: boolean
     packagePrice?: boolean
+    offerPrice?: boolean
+    isQuickGetaway?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "subtitle" | "description" | "heroImage" | "durationDays" | "packagePrice" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "subtitle" | "description" | "heroImage" | "durationDays" | "packagePrice" | "offerPrice" | "isQuickGetaway" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     itineraryDays?: boolean | Product$itineraryDaysArgs<ExtArgs>
     departures?: boolean | Product$departuresArgs<ExtArgs>
     inclusions?: boolean | Product$inclusionsArgs<ExtArgs>
     gallery?: boolean | Product$galleryArgs<ExtArgs>
+    states?: boolean | Product$statesArgs<ExtArgs>
+    cities?: boolean | Product$citiesArgs<ExtArgs>
+    touristSpots?: boolean | Product$touristSpotsArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3931,6 +4647,9 @@ export namespace Prisma {
       departures: Prisma.$DepartureDatePayload<ExtArgs>[]
       inclusions: Prisma.$InclusionPayload<ExtArgs>[]
       gallery: Prisma.$ProductPhotoPayload<ExtArgs> | null
+      states: Prisma.$ProductStatePayload<ExtArgs>[]
+      cities: Prisma.$ProductCityPayload<ExtArgs>[]
+      touristSpots: Prisma.$ProductTouristSpotPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3940,6 +4659,8 @@ export namespace Prisma {
       heroImage: string
       durationDays: number
       packagePrice: Prisma.Decimal
+      offerPrice: Prisma.Decimal | null
+      isQuickGetaway: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["product"]>
@@ -4340,6 +5061,9 @@ export namespace Prisma {
     departures<T extends Product$departuresArgs<ExtArgs> = {}>(args?: Subset<T, Product$departuresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DepartureDatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     inclusions<T extends Product$inclusionsArgs<ExtArgs> = {}>(args?: Subset<T, Product$inclusionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InclusionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     gallery<T extends Product$galleryArgs<ExtArgs> = {}>(args?: Subset<T, Product$galleryArgs<ExtArgs>>): Prisma__ProductPhotoClient<$Result.GetResult<Prisma.$ProductPhotoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    states<T extends Product$statesArgs<ExtArgs> = {}>(args?: Subset<T, Product$statesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    cities<T extends Product$citiesArgs<ExtArgs> = {}>(args?: Subset<T, Product$citiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    touristSpots<T extends Product$touristSpotsArgs<ExtArgs> = {}>(args?: Subset<T, Product$touristSpotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4376,6 +5100,8 @@ export namespace Prisma {
     readonly heroImage: FieldRef<"Product", 'String'>
     readonly durationDays: FieldRef<"Product", 'Int'>
     readonly packagePrice: FieldRef<"Product", 'Decimal'>
+    readonly offerPrice: FieldRef<"Product", 'Decimal'>
+    readonly isQuickGetaway: FieldRef<"Product", 'Boolean'>
     readonly createdAt: FieldRef<"Product", 'DateTime'>
     readonly updatedAt: FieldRef<"Product", 'DateTime'>
   }
@@ -4859,6 +5585,78 @@ export namespace Prisma {
      */
     include?: ProductPhotoInclude<ExtArgs> | null
     where?: ProductPhotoWhereInput
+  }
+
+  /**
+   * Product.states
+   */
+  export type Product$statesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    where?: ProductStateWhereInput
+    orderBy?: ProductStateOrderByWithRelationInput | ProductStateOrderByWithRelationInput[]
+    cursor?: ProductStateWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductStateScalarFieldEnum | ProductStateScalarFieldEnum[]
+  }
+
+  /**
+   * Product.cities
+   */
+  export type Product$citiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    where?: ProductCityWhereInput
+    orderBy?: ProductCityOrderByWithRelationInput | ProductCityOrderByWithRelationInput[]
+    cursor?: ProductCityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductCityScalarFieldEnum | ProductCityScalarFieldEnum[]
+  }
+
+  /**
+   * Product.touristSpots
+   */
+  export type Product$touristSpotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    where?: ProductTouristSpotWhereInput
+    orderBy?: ProductTouristSpotOrderByWithRelationInput | ProductTouristSpotOrderByWithRelationInput[]
+    cursor?: ProductTouristSpotWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductTouristSpotScalarFieldEnum | ProductTouristSpotScalarFieldEnum[]
   }
 
   /**
@@ -9257,6 +10055,6690 @@ export namespace Prisma {
 
 
   /**
+   * Model State
+   */
+
+  export type AggregateState = {
+    _count: StateCountAggregateOutputType | null
+    _min: StateMinAggregateOutputType | null
+    _max: StateMaxAggregateOutputType | null
+  }
+
+  export type StateMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    slug: string | null
+    image: string | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type StateMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    slug: string | null
+    image: string | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type StateCountAggregateOutputType = {
+    id: number
+    name: number
+    slug: number
+    image: number
+    description: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type StateMinAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type StateMaxAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type StateCountAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type StateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which State to aggregate.
+     */
+    where?: StateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of States to fetch.
+     */
+    orderBy?: StateOrderByWithRelationInput | StateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` States from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` States.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned States
+    **/
+    _count?: true | StateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StateMaxAggregateInputType
+  }
+
+  export type GetStateAggregateType<T extends StateAggregateArgs> = {
+        [P in keyof T & keyof AggregateState]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateState[P]>
+      : GetScalarType<T[P], AggregateState[P]>
+  }
+
+
+
+
+  export type StateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StateWhereInput
+    orderBy?: StateOrderByWithAggregationInput | StateOrderByWithAggregationInput[]
+    by: StateScalarFieldEnum[] | StateScalarFieldEnum
+    having?: StateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StateCountAggregateInputType | true
+    _min?: StateMinAggregateInputType
+    _max?: StateMaxAggregateInputType
+  }
+
+  export type StateGroupByOutputType = {
+    id: string
+    name: string
+    slug: string
+    image: string | null
+    description: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: StateCountAggregateOutputType | null
+    _min: StateMinAggregateOutputType | null
+    _max: StateMaxAggregateOutputType | null
+  }
+
+  type GetStateGroupByPayload<T extends StateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StateGroupByOutputType[P]>
+            : GetScalarType<T[P], StateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    cities?: boolean | State$citiesArgs<ExtArgs>
+    products?: boolean | State$productsArgs<ExtArgs>
+    _count?: boolean | StateCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["state"]>
+
+  export type StateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["state"]>
+
+  export type StateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["state"]>
+
+  export type StateSelectScalar = {
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type StateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "image" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["state"]>
+  export type StateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cities?: boolean | State$citiesArgs<ExtArgs>
+    products?: boolean | State$productsArgs<ExtArgs>
+    _count?: boolean | StateCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type StateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type StateIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $StatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "State"
+    objects: {
+      cities: Prisma.$CityPayload<ExtArgs>[]
+      products: Prisma.$ProductStatePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      slug: string
+      image: string | null
+      description: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["state"]>
+    composites: {}
+  }
+
+  type StateGetPayload<S extends boolean | null | undefined | StateDefaultArgs> = $Result.GetResult<Prisma.$StatePayload, S>
+
+  type StateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StateCountAggregateInputType | true
+    }
+
+  export interface StateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['State'], meta: { name: 'State' } }
+    /**
+     * Find zero or one State that matches the filter.
+     * @param {StateFindUniqueArgs} args - Arguments to find a State
+     * @example
+     * // Get one State
+     * const state = await prisma.state.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StateFindUniqueArgs>(args: SelectSubset<T, StateFindUniqueArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one State that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StateFindUniqueOrThrowArgs} args - Arguments to find a State
+     * @example
+     * // Get one State
+     * const state = await prisma.state.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StateFindUniqueOrThrowArgs>(args: SelectSubset<T, StateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first State that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StateFindFirstArgs} args - Arguments to find a State
+     * @example
+     * // Get one State
+     * const state = await prisma.state.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StateFindFirstArgs>(args?: SelectSubset<T, StateFindFirstArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first State that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StateFindFirstOrThrowArgs} args - Arguments to find a State
+     * @example
+     * // Get one State
+     * const state = await prisma.state.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StateFindFirstOrThrowArgs>(args?: SelectSubset<T, StateFindFirstOrThrowArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more States that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all States
+     * const states = await prisma.state.findMany()
+     * 
+     * // Get first 10 States
+     * const states = await prisma.state.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stateWithIdOnly = await prisma.state.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StateFindManyArgs>(args?: SelectSubset<T, StateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a State.
+     * @param {StateCreateArgs} args - Arguments to create a State.
+     * @example
+     * // Create one State
+     * const State = await prisma.state.create({
+     *   data: {
+     *     // ... data to create a State
+     *   }
+     * })
+     * 
+     */
+    create<T extends StateCreateArgs>(args: SelectSubset<T, StateCreateArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many States.
+     * @param {StateCreateManyArgs} args - Arguments to create many States.
+     * @example
+     * // Create many States
+     * const state = await prisma.state.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StateCreateManyArgs>(args?: SelectSubset<T, StateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many States and returns the data saved in the database.
+     * @param {StateCreateManyAndReturnArgs} args - Arguments to create many States.
+     * @example
+     * // Create many States
+     * const state = await prisma.state.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many States and only return the `id`
+     * const stateWithIdOnly = await prisma.state.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StateCreateManyAndReturnArgs>(args?: SelectSubset<T, StateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a State.
+     * @param {StateDeleteArgs} args - Arguments to delete one State.
+     * @example
+     * // Delete one State
+     * const State = await prisma.state.delete({
+     *   where: {
+     *     // ... filter to delete one State
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StateDeleteArgs>(args: SelectSubset<T, StateDeleteArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one State.
+     * @param {StateUpdateArgs} args - Arguments to update one State.
+     * @example
+     * // Update one State
+     * const state = await prisma.state.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StateUpdateArgs>(args: SelectSubset<T, StateUpdateArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more States.
+     * @param {StateDeleteManyArgs} args - Arguments to filter States to delete.
+     * @example
+     * // Delete a few States
+     * const { count } = await prisma.state.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StateDeleteManyArgs>(args?: SelectSubset<T, StateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more States.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many States
+     * const state = await prisma.state.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StateUpdateManyArgs>(args: SelectSubset<T, StateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more States and returns the data updated in the database.
+     * @param {StateUpdateManyAndReturnArgs} args - Arguments to update many States.
+     * @example
+     * // Update many States
+     * const state = await prisma.state.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more States and only return the `id`
+     * const stateWithIdOnly = await prisma.state.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StateUpdateManyAndReturnArgs>(args: SelectSubset<T, StateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one State.
+     * @param {StateUpsertArgs} args - Arguments to update or create a State.
+     * @example
+     * // Update or create a State
+     * const state = await prisma.state.upsert({
+     *   create: {
+     *     // ... data to create a State
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the State we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StateUpsertArgs>(args: SelectSubset<T, StateUpsertArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of States.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StateCountArgs} args - Arguments to filter States to count.
+     * @example
+     * // Count the number of States
+     * const count = await prisma.state.count({
+     *   where: {
+     *     // ... the filter for the States we want to count
+     *   }
+     * })
+    **/
+    count<T extends StateCountArgs>(
+      args?: Subset<T, StateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a State.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StateAggregateArgs>(args: Subset<T, StateAggregateArgs>): Prisma.PrismaPromise<GetStateAggregateType<T>>
+
+    /**
+     * Group by State.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StateGroupByArgs['orderBy'] }
+        : { orderBy?: StateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the State model
+   */
+  readonly fields: StateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for State.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    cities<T extends State$citiesArgs<ExtArgs> = {}>(args?: Subset<T, State$citiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    products<T extends State$productsArgs<ExtArgs> = {}>(args?: Subset<T, State$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the State model
+   */
+  interface StateFieldRefs {
+    readonly id: FieldRef<"State", 'String'>
+    readonly name: FieldRef<"State", 'String'>
+    readonly slug: FieldRef<"State", 'String'>
+    readonly image: FieldRef<"State", 'String'>
+    readonly description: FieldRef<"State", 'String'>
+    readonly createdAt: FieldRef<"State", 'DateTime'>
+    readonly updatedAt: FieldRef<"State", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * State findUnique
+   */
+  export type StateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * Filter, which State to fetch.
+     */
+    where: StateWhereUniqueInput
+  }
+
+  /**
+   * State findUniqueOrThrow
+   */
+  export type StateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * Filter, which State to fetch.
+     */
+    where: StateWhereUniqueInput
+  }
+
+  /**
+   * State findFirst
+   */
+  export type StateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * Filter, which State to fetch.
+     */
+    where?: StateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of States to fetch.
+     */
+    orderBy?: StateOrderByWithRelationInput | StateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for States.
+     */
+    cursor?: StateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` States from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` States.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of States.
+     */
+    distinct?: StateScalarFieldEnum | StateScalarFieldEnum[]
+  }
+
+  /**
+   * State findFirstOrThrow
+   */
+  export type StateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * Filter, which State to fetch.
+     */
+    where?: StateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of States to fetch.
+     */
+    orderBy?: StateOrderByWithRelationInput | StateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for States.
+     */
+    cursor?: StateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` States from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` States.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of States.
+     */
+    distinct?: StateScalarFieldEnum | StateScalarFieldEnum[]
+  }
+
+  /**
+   * State findMany
+   */
+  export type StateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * Filter, which States to fetch.
+     */
+    where?: StateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of States to fetch.
+     */
+    orderBy?: StateOrderByWithRelationInput | StateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing States.
+     */
+    cursor?: StateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` States from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` States.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of States.
+     */
+    distinct?: StateScalarFieldEnum | StateScalarFieldEnum[]
+  }
+
+  /**
+   * State create
+   */
+  export type StateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * The data needed to create a State.
+     */
+    data: XOR<StateCreateInput, StateUncheckedCreateInput>
+  }
+
+  /**
+   * State createMany
+   */
+  export type StateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many States.
+     */
+    data: StateCreateManyInput | StateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * State createManyAndReturn
+   */
+  export type StateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * The data used to create many States.
+     */
+    data: StateCreateManyInput | StateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * State update
+   */
+  export type StateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * The data needed to update a State.
+     */
+    data: XOR<StateUpdateInput, StateUncheckedUpdateInput>
+    /**
+     * Choose, which State to update.
+     */
+    where: StateWhereUniqueInput
+  }
+
+  /**
+   * State updateMany
+   */
+  export type StateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update States.
+     */
+    data: XOR<StateUpdateManyMutationInput, StateUncheckedUpdateManyInput>
+    /**
+     * Filter which States to update
+     */
+    where?: StateWhereInput
+    /**
+     * Limit how many States to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * State updateManyAndReturn
+   */
+  export type StateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * The data used to update States.
+     */
+    data: XOR<StateUpdateManyMutationInput, StateUncheckedUpdateManyInput>
+    /**
+     * Filter which States to update
+     */
+    where?: StateWhereInput
+    /**
+     * Limit how many States to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * State upsert
+   */
+  export type StateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * The filter to search for the State to update in case it exists.
+     */
+    where: StateWhereUniqueInput
+    /**
+     * In case the State found by the `where` argument doesn't exist, create a new State with this data.
+     */
+    create: XOR<StateCreateInput, StateUncheckedCreateInput>
+    /**
+     * In case the State was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StateUpdateInput, StateUncheckedUpdateInput>
+  }
+
+  /**
+   * State delete
+   */
+  export type StateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+    /**
+     * Filter which State to delete.
+     */
+    where: StateWhereUniqueInput
+  }
+
+  /**
+   * State deleteMany
+   */
+  export type StateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which States to delete
+     */
+    where?: StateWhereInput
+    /**
+     * Limit how many States to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * State.cities
+   */
+  export type State$citiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    where?: CityWhereInput
+    orderBy?: CityOrderByWithRelationInput | CityOrderByWithRelationInput[]
+    cursor?: CityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CityScalarFieldEnum | CityScalarFieldEnum[]
+  }
+
+  /**
+   * State.products
+   */
+  export type State$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    where?: ProductStateWhereInput
+    orderBy?: ProductStateOrderByWithRelationInput | ProductStateOrderByWithRelationInput[]
+    cursor?: ProductStateWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductStateScalarFieldEnum | ProductStateScalarFieldEnum[]
+  }
+
+  /**
+   * State without action
+   */
+  export type StateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the State
+     */
+    select?: StateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the State
+     */
+    omit?: StateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StateInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model City
+   */
+
+  export type AggregateCity = {
+    _count: CityCountAggregateOutputType | null
+    _min: CityMinAggregateOutputType | null
+    _max: CityMaxAggregateOutputType | null
+  }
+
+  export type CityMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    slug: string | null
+    stateId: string | null
+    image: string | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CityMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    slug: string | null
+    stateId: string | null
+    image: string | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CityCountAggregateOutputType = {
+    id: number
+    name: number
+    slug: number
+    stateId: number
+    image: number
+    description: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CityMinAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    stateId?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CityMaxAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    stateId?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CityCountAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    stateId?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which City to aggregate.
+     */
+    where?: CityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Cities to fetch.
+     */
+    orderBy?: CityOrderByWithRelationInput | CityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Cities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Cities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Cities
+    **/
+    _count?: true | CityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CityMaxAggregateInputType
+  }
+
+  export type GetCityAggregateType<T extends CityAggregateArgs> = {
+        [P in keyof T & keyof AggregateCity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCity[P]>
+      : GetScalarType<T[P], AggregateCity[P]>
+  }
+
+
+
+
+  export type CityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CityWhereInput
+    orderBy?: CityOrderByWithAggregationInput | CityOrderByWithAggregationInput[]
+    by: CityScalarFieldEnum[] | CityScalarFieldEnum
+    having?: CityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CityCountAggregateInputType | true
+    _min?: CityMinAggregateInputType
+    _max?: CityMaxAggregateInputType
+  }
+
+  export type CityGroupByOutputType = {
+    id: string
+    name: string
+    slug: string
+    stateId: string
+    image: string | null
+    description: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CityCountAggregateOutputType | null
+    _min: CityMinAggregateOutputType | null
+    _max: CityMaxAggregateOutputType | null
+  }
+
+  type GetCityGroupByPayload<T extends CityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CityGroupByOutputType[P]>
+            : GetScalarType<T[P], CityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    stateId?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    state?: boolean | StateDefaultArgs<ExtArgs>
+    spots?: boolean | City$spotsArgs<ExtArgs>
+    products?: boolean | City$productsArgs<ExtArgs>
+    _count?: boolean | CityCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["city"]>
+
+  export type CitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    stateId?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["city"]>
+
+  export type CitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    stateId?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["city"]>
+
+  export type CitySelectScalar = {
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    stateId?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "stateId" | "image" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["city"]>
+  export type CityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    state?: boolean | StateDefaultArgs<ExtArgs>
+    spots?: boolean | City$spotsArgs<ExtArgs>
+    products?: boolean | City$productsArgs<ExtArgs>
+    _count?: boolean | CityCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }
+  export type CityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }
+
+  export type $CityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "City"
+    objects: {
+      state: Prisma.$StatePayload<ExtArgs>
+      spots: Prisma.$TouristSpotPayload<ExtArgs>[]
+      products: Prisma.$ProductCityPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      slug: string
+      stateId: string
+      image: string | null
+      description: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["city"]>
+    composites: {}
+  }
+
+  type CityGetPayload<S extends boolean | null | undefined | CityDefaultArgs> = $Result.GetResult<Prisma.$CityPayload, S>
+
+  type CityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CityFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CityCountAggregateInputType | true
+    }
+
+  export interface CityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['City'], meta: { name: 'City' } }
+    /**
+     * Find zero or one City that matches the filter.
+     * @param {CityFindUniqueArgs} args - Arguments to find a City
+     * @example
+     * // Get one City
+     * const city = await prisma.city.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CityFindUniqueArgs>(args: SelectSubset<T, CityFindUniqueArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one City that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CityFindUniqueOrThrowArgs} args - Arguments to find a City
+     * @example
+     * // Get one City
+     * const city = await prisma.city.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CityFindUniqueOrThrowArgs>(args: SelectSubset<T, CityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first City that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CityFindFirstArgs} args - Arguments to find a City
+     * @example
+     * // Get one City
+     * const city = await prisma.city.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CityFindFirstArgs>(args?: SelectSubset<T, CityFindFirstArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first City that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CityFindFirstOrThrowArgs} args - Arguments to find a City
+     * @example
+     * // Get one City
+     * const city = await prisma.city.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CityFindFirstOrThrowArgs>(args?: SelectSubset<T, CityFindFirstOrThrowArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Cities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Cities
+     * const cities = await prisma.city.findMany()
+     * 
+     * // Get first 10 Cities
+     * const cities = await prisma.city.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cityWithIdOnly = await prisma.city.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CityFindManyArgs>(args?: SelectSubset<T, CityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a City.
+     * @param {CityCreateArgs} args - Arguments to create a City.
+     * @example
+     * // Create one City
+     * const City = await prisma.city.create({
+     *   data: {
+     *     // ... data to create a City
+     *   }
+     * })
+     * 
+     */
+    create<T extends CityCreateArgs>(args: SelectSubset<T, CityCreateArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Cities.
+     * @param {CityCreateManyArgs} args - Arguments to create many Cities.
+     * @example
+     * // Create many Cities
+     * const city = await prisma.city.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CityCreateManyArgs>(args?: SelectSubset<T, CityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Cities and returns the data saved in the database.
+     * @param {CityCreateManyAndReturnArgs} args - Arguments to create many Cities.
+     * @example
+     * // Create many Cities
+     * const city = await prisma.city.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Cities and only return the `id`
+     * const cityWithIdOnly = await prisma.city.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CityCreateManyAndReturnArgs>(args?: SelectSubset<T, CityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a City.
+     * @param {CityDeleteArgs} args - Arguments to delete one City.
+     * @example
+     * // Delete one City
+     * const City = await prisma.city.delete({
+     *   where: {
+     *     // ... filter to delete one City
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CityDeleteArgs>(args: SelectSubset<T, CityDeleteArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one City.
+     * @param {CityUpdateArgs} args - Arguments to update one City.
+     * @example
+     * // Update one City
+     * const city = await prisma.city.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CityUpdateArgs>(args: SelectSubset<T, CityUpdateArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Cities.
+     * @param {CityDeleteManyArgs} args - Arguments to filter Cities to delete.
+     * @example
+     * // Delete a few Cities
+     * const { count } = await prisma.city.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CityDeleteManyArgs>(args?: SelectSubset<T, CityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Cities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Cities
+     * const city = await prisma.city.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CityUpdateManyArgs>(args: SelectSubset<T, CityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Cities and returns the data updated in the database.
+     * @param {CityUpdateManyAndReturnArgs} args - Arguments to update many Cities.
+     * @example
+     * // Update many Cities
+     * const city = await prisma.city.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Cities and only return the `id`
+     * const cityWithIdOnly = await prisma.city.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CityUpdateManyAndReturnArgs>(args: SelectSubset<T, CityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one City.
+     * @param {CityUpsertArgs} args - Arguments to update or create a City.
+     * @example
+     * // Update or create a City
+     * const city = await prisma.city.upsert({
+     *   create: {
+     *     // ... data to create a City
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the City we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CityUpsertArgs>(args: SelectSubset<T, CityUpsertArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Cities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CityCountArgs} args - Arguments to filter Cities to count.
+     * @example
+     * // Count the number of Cities
+     * const count = await prisma.city.count({
+     *   where: {
+     *     // ... the filter for the Cities we want to count
+     *   }
+     * })
+    **/
+    count<T extends CityCountArgs>(
+      args?: Subset<T, CityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a City.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CityAggregateArgs>(args: Subset<T, CityAggregateArgs>): Prisma.PrismaPromise<GetCityAggregateType<T>>
+
+    /**
+     * Group by City.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CityGroupByArgs['orderBy'] }
+        : { orderBy?: CityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the City model
+   */
+  readonly fields: CityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for City.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    state<T extends StateDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StateDefaultArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    spots<T extends City$spotsArgs<ExtArgs> = {}>(args?: Subset<T, City$spotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    products<T extends City$productsArgs<ExtArgs> = {}>(args?: Subset<T, City$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the City model
+   */
+  interface CityFieldRefs {
+    readonly id: FieldRef<"City", 'String'>
+    readonly name: FieldRef<"City", 'String'>
+    readonly slug: FieldRef<"City", 'String'>
+    readonly stateId: FieldRef<"City", 'String'>
+    readonly image: FieldRef<"City", 'String'>
+    readonly description: FieldRef<"City", 'String'>
+    readonly createdAt: FieldRef<"City", 'DateTime'>
+    readonly updatedAt: FieldRef<"City", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * City findUnique
+   */
+  export type CityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * Filter, which City to fetch.
+     */
+    where: CityWhereUniqueInput
+  }
+
+  /**
+   * City findUniqueOrThrow
+   */
+  export type CityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * Filter, which City to fetch.
+     */
+    where: CityWhereUniqueInput
+  }
+
+  /**
+   * City findFirst
+   */
+  export type CityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * Filter, which City to fetch.
+     */
+    where?: CityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Cities to fetch.
+     */
+    orderBy?: CityOrderByWithRelationInput | CityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Cities.
+     */
+    cursor?: CityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Cities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Cities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Cities.
+     */
+    distinct?: CityScalarFieldEnum | CityScalarFieldEnum[]
+  }
+
+  /**
+   * City findFirstOrThrow
+   */
+  export type CityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * Filter, which City to fetch.
+     */
+    where?: CityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Cities to fetch.
+     */
+    orderBy?: CityOrderByWithRelationInput | CityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Cities.
+     */
+    cursor?: CityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Cities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Cities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Cities.
+     */
+    distinct?: CityScalarFieldEnum | CityScalarFieldEnum[]
+  }
+
+  /**
+   * City findMany
+   */
+  export type CityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * Filter, which Cities to fetch.
+     */
+    where?: CityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Cities to fetch.
+     */
+    orderBy?: CityOrderByWithRelationInput | CityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Cities.
+     */
+    cursor?: CityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Cities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Cities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Cities.
+     */
+    distinct?: CityScalarFieldEnum | CityScalarFieldEnum[]
+  }
+
+  /**
+   * City create
+   */
+  export type CityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a City.
+     */
+    data: XOR<CityCreateInput, CityUncheckedCreateInput>
+  }
+
+  /**
+   * City createMany
+   */
+  export type CityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Cities.
+     */
+    data: CityCreateManyInput | CityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * City createManyAndReturn
+   */
+  export type CityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * The data used to create many Cities.
+     */
+    data: CityCreateManyInput | CityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * City update
+   */
+  export type CityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a City.
+     */
+    data: XOR<CityUpdateInput, CityUncheckedUpdateInput>
+    /**
+     * Choose, which City to update.
+     */
+    where: CityWhereUniqueInput
+  }
+
+  /**
+   * City updateMany
+   */
+  export type CityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Cities.
+     */
+    data: XOR<CityUpdateManyMutationInput, CityUncheckedUpdateManyInput>
+    /**
+     * Filter which Cities to update
+     */
+    where?: CityWhereInput
+    /**
+     * Limit how many Cities to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * City updateManyAndReturn
+   */
+  export type CityUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * The data used to update Cities.
+     */
+    data: XOR<CityUpdateManyMutationInput, CityUncheckedUpdateManyInput>
+    /**
+     * Filter which Cities to update
+     */
+    where?: CityWhereInput
+    /**
+     * Limit how many Cities to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * City upsert
+   */
+  export type CityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the City to update in case it exists.
+     */
+    where: CityWhereUniqueInput
+    /**
+     * In case the City found by the `where` argument doesn't exist, create a new City with this data.
+     */
+    create: XOR<CityCreateInput, CityUncheckedCreateInput>
+    /**
+     * In case the City was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CityUpdateInput, CityUncheckedUpdateInput>
+  }
+
+  /**
+   * City delete
+   */
+  export type CityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+    /**
+     * Filter which City to delete.
+     */
+    where: CityWhereUniqueInput
+  }
+
+  /**
+   * City deleteMany
+   */
+  export type CityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Cities to delete
+     */
+    where?: CityWhereInput
+    /**
+     * Limit how many Cities to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * City.spots
+   */
+  export type City$spotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    where?: TouristSpotWhereInput
+    orderBy?: TouristSpotOrderByWithRelationInput | TouristSpotOrderByWithRelationInput[]
+    cursor?: TouristSpotWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TouristSpotScalarFieldEnum | TouristSpotScalarFieldEnum[]
+  }
+
+  /**
+   * City.products
+   */
+  export type City$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    where?: ProductCityWhereInput
+    orderBy?: ProductCityOrderByWithRelationInput | ProductCityOrderByWithRelationInput[]
+    cursor?: ProductCityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductCityScalarFieldEnum | ProductCityScalarFieldEnum[]
+  }
+
+  /**
+   * City without action
+   */
+  export type CityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the City
+     */
+    select?: CitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the City
+     */
+    omit?: CityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CityInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TouristSpot
+   */
+
+  export type AggregateTouristSpot = {
+    _count: TouristSpotCountAggregateOutputType | null
+    _min: TouristSpotMinAggregateOutputType | null
+    _max: TouristSpotMaxAggregateOutputType | null
+  }
+
+  export type TouristSpotMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    slug: string | null
+    cityId: string | null
+    image: string | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TouristSpotMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    slug: string | null
+    cityId: string | null
+    image: string | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TouristSpotCountAggregateOutputType = {
+    id: number
+    name: number
+    slug: number
+    cityId: number
+    image: number
+    description: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TouristSpotMinAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    cityId?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TouristSpotMaxAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    cityId?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TouristSpotCountAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    cityId?: true
+    image?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TouristSpotAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TouristSpot to aggregate.
+     */
+    where?: TouristSpotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TouristSpots to fetch.
+     */
+    orderBy?: TouristSpotOrderByWithRelationInput | TouristSpotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TouristSpotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TouristSpots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TouristSpots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TouristSpots
+    **/
+    _count?: true | TouristSpotCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TouristSpotMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TouristSpotMaxAggregateInputType
+  }
+
+  export type GetTouristSpotAggregateType<T extends TouristSpotAggregateArgs> = {
+        [P in keyof T & keyof AggregateTouristSpot]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTouristSpot[P]>
+      : GetScalarType<T[P], AggregateTouristSpot[P]>
+  }
+
+
+
+
+  export type TouristSpotGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TouristSpotWhereInput
+    orderBy?: TouristSpotOrderByWithAggregationInput | TouristSpotOrderByWithAggregationInput[]
+    by: TouristSpotScalarFieldEnum[] | TouristSpotScalarFieldEnum
+    having?: TouristSpotScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TouristSpotCountAggregateInputType | true
+    _min?: TouristSpotMinAggregateInputType
+    _max?: TouristSpotMaxAggregateInputType
+  }
+
+  export type TouristSpotGroupByOutputType = {
+    id: string
+    name: string
+    slug: string
+    cityId: string
+    image: string | null
+    description: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: TouristSpotCountAggregateOutputType | null
+    _min: TouristSpotMinAggregateOutputType | null
+    _max: TouristSpotMaxAggregateOutputType | null
+  }
+
+  type GetTouristSpotGroupByPayload<T extends TouristSpotGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TouristSpotGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TouristSpotGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TouristSpotGroupByOutputType[P]>
+            : GetScalarType<T[P], TouristSpotGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TouristSpotSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    cityId?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    city?: boolean | CityDefaultArgs<ExtArgs>
+    products?: boolean | TouristSpot$productsArgs<ExtArgs>
+    _count?: boolean | TouristSpotCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["touristSpot"]>
+
+  export type TouristSpotSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    cityId?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["touristSpot"]>
+
+  export type TouristSpotSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    cityId?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["touristSpot"]>
+
+  export type TouristSpotSelectScalar = {
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    cityId?: boolean
+    image?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TouristSpotOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "cityId" | "image" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["touristSpot"]>
+  export type TouristSpotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    city?: boolean | CityDefaultArgs<ExtArgs>
+    products?: boolean | TouristSpot$productsArgs<ExtArgs>
+    _count?: boolean | TouristSpotCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TouristSpotIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }
+  export type TouristSpotIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }
+
+  export type $TouristSpotPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TouristSpot"
+    objects: {
+      city: Prisma.$CityPayload<ExtArgs>
+      products: Prisma.$ProductTouristSpotPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      slug: string
+      cityId: string
+      image: string | null
+      description: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["touristSpot"]>
+    composites: {}
+  }
+
+  type TouristSpotGetPayload<S extends boolean | null | undefined | TouristSpotDefaultArgs> = $Result.GetResult<Prisma.$TouristSpotPayload, S>
+
+  type TouristSpotCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TouristSpotFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TouristSpotCountAggregateInputType | true
+    }
+
+  export interface TouristSpotDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TouristSpot'], meta: { name: 'TouristSpot' } }
+    /**
+     * Find zero or one TouristSpot that matches the filter.
+     * @param {TouristSpotFindUniqueArgs} args - Arguments to find a TouristSpot
+     * @example
+     * // Get one TouristSpot
+     * const touristSpot = await prisma.touristSpot.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TouristSpotFindUniqueArgs>(args: SelectSubset<T, TouristSpotFindUniqueArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TouristSpot that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TouristSpotFindUniqueOrThrowArgs} args - Arguments to find a TouristSpot
+     * @example
+     * // Get one TouristSpot
+     * const touristSpot = await prisma.touristSpot.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TouristSpotFindUniqueOrThrowArgs>(args: SelectSubset<T, TouristSpotFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TouristSpot that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TouristSpotFindFirstArgs} args - Arguments to find a TouristSpot
+     * @example
+     * // Get one TouristSpot
+     * const touristSpot = await prisma.touristSpot.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TouristSpotFindFirstArgs>(args?: SelectSubset<T, TouristSpotFindFirstArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TouristSpot that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TouristSpotFindFirstOrThrowArgs} args - Arguments to find a TouristSpot
+     * @example
+     * // Get one TouristSpot
+     * const touristSpot = await prisma.touristSpot.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TouristSpotFindFirstOrThrowArgs>(args?: SelectSubset<T, TouristSpotFindFirstOrThrowArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TouristSpots that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TouristSpotFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TouristSpots
+     * const touristSpots = await prisma.touristSpot.findMany()
+     * 
+     * // Get first 10 TouristSpots
+     * const touristSpots = await prisma.touristSpot.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const touristSpotWithIdOnly = await prisma.touristSpot.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TouristSpotFindManyArgs>(args?: SelectSubset<T, TouristSpotFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TouristSpot.
+     * @param {TouristSpotCreateArgs} args - Arguments to create a TouristSpot.
+     * @example
+     * // Create one TouristSpot
+     * const TouristSpot = await prisma.touristSpot.create({
+     *   data: {
+     *     // ... data to create a TouristSpot
+     *   }
+     * })
+     * 
+     */
+    create<T extends TouristSpotCreateArgs>(args: SelectSubset<T, TouristSpotCreateArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TouristSpots.
+     * @param {TouristSpotCreateManyArgs} args - Arguments to create many TouristSpots.
+     * @example
+     * // Create many TouristSpots
+     * const touristSpot = await prisma.touristSpot.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TouristSpotCreateManyArgs>(args?: SelectSubset<T, TouristSpotCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TouristSpots and returns the data saved in the database.
+     * @param {TouristSpotCreateManyAndReturnArgs} args - Arguments to create many TouristSpots.
+     * @example
+     * // Create many TouristSpots
+     * const touristSpot = await prisma.touristSpot.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TouristSpots and only return the `id`
+     * const touristSpotWithIdOnly = await prisma.touristSpot.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TouristSpotCreateManyAndReturnArgs>(args?: SelectSubset<T, TouristSpotCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TouristSpot.
+     * @param {TouristSpotDeleteArgs} args - Arguments to delete one TouristSpot.
+     * @example
+     * // Delete one TouristSpot
+     * const TouristSpot = await prisma.touristSpot.delete({
+     *   where: {
+     *     // ... filter to delete one TouristSpot
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TouristSpotDeleteArgs>(args: SelectSubset<T, TouristSpotDeleteArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TouristSpot.
+     * @param {TouristSpotUpdateArgs} args - Arguments to update one TouristSpot.
+     * @example
+     * // Update one TouristSpot
+     * const touristSpot = await prisma.touristSpot.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TouristSpotUpdateArgs>(args: SelectSubset<T, TouristSpotUpdateArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TouristSpots.
+     * @param {TouristSpotDeleteManyArgs} args - Arguments to filter TouristSpots to delete.
+     * @example
+     * // Delete a few TouristSpots
+     * const { count } = await prisma.touristSpot.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TouristSpotDeleteManyArgs>(args?: SelectSubset<T, TouristSpotDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TouristSpots.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TouristSpotUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TouristSpots
+     * const touristSpot = await prisma.touristSpot.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TouristSpotUpdateManyArgs>(args: SelectSubset<T, TouristSpotUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TouristSpots and returns the data updated in the database.
+     * @param {TouristSpotUpdateManyAndReturnArgs} args - Arguments to update many TouristSpots.
+     * @example
+     * // Update many TouristSpots
+     * const touristSpot = await prisma.touristSpot.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TouristSpots and only return the `id`
+     * const touristSpotWithIdOnly = await prisma.touristSpot.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TouristSpotUpdateManyAndReturnArgs>(args: SelectSubset<T, TouristSpotUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TouristSpot.
+     * @param {TouristSpotUpsertArgs} args - Arguments to update or create a TouristSpot.
+     * @example
+     * // Update or create a TouristSpot
+     * const touristSpot = await prisma.touristSpot.upsert({
+     *   create: {
+     *     // ... data to create a TouristSpot
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TouristSpot we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TouristSpotUpsertArgs>(args: SelectSubset<T, TouristSpotUpsertArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TouristSpots.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TouristSpotCountArgs} args - Arguments to filter TouristSpots to count.
+     * @example
+     * // Count the number of TouristSpots
+     * const count = await prisma.touristSpot.count({
+     *   where: {
+     *     // ... the filter for the TouristSpots we want to count
+     *   }
+     * })
+    **/
+    count<T extends TouristSpotCountArgs>(
+      args?: Subset<T, TouristSpotCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TouristSpotCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TouristSpot.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TouristSpotAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TouristSpotAggregateArgs>(args: Subset<T, TouristSpotAggregateArgs>): Prisma.PrismaPromise<GetTouristSpotAggregateType<T>>
+
+    /**
+     * Group by TouristSpot.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TouristSpotGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TouristSpotGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TouristSpotGroupByArgs['orderBy'] }
+        : { orderBy?: TouristSpotGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TouristSpotGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTouristSpotGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TouristSpot model
+   */
+  readonly fields: TouristSpotFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TouristSpot.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TouristSpotClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    city<T extends CityDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CityDefaultArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    products<T extends TouristSpot$productsArgs<ExtArgs> = {}>(args?: Subset<T, TouristSpot$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TouristSpot model
+   */
+  interface TouristSpotFieldRefs {
+    readonly id: FieldRef<"TouristSpot", 'String'>
+    readonly name: FieldRef<"TouristSpot", 'String'>
+    readonly slug: FieldRef<"TouristSpot", 'String'>
+    readonly cityId: FieldRef<"TouristSpot", 'String'>
+    readonly image: FieldRef<"TouristSpot", 'String'>
+    readonly description: FieldRef<"TouristSpot", 'String'>
+    readonly createdAt: FieldRef<"TouristSpot", 'DateTime'>
+    readonly updatedAt: FieldRef<"TouristSpot", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TouristSpot findUnique
+   */
+  export type TouristSpotFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which TouristSpot to fetch.
+     */
+    where: TouristSpotWhereUniqueInput
+  }
+
+  /**
+   * TouristSpot findUniqueOrThrow
+   */
+  export type TouristSpotFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which TouristSpot to fetch.
+     */
+    where: TouristSpotWhereUniqueInput
+  }
+
+  /**
+   * TouristSpot findFirst
+   */
+  export type TouristSpotFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which TouristSpot to fetch.
+     */
+    where?: TouristSpotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TouristSpots to fetch.
+     */
+    orderBy?: TouristSpotOrderByWithRelationInput | TouristSpotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TouristSpots.
+     */
+    cursor?: TouristSpotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TouristSpots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TouristSpots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TouristSpots.
+     */
+    distinct?: TouristSpotScalarFieldEnum | TouristSpotScalarFieldEnum[]
+  }
+
+  /**
+   * TouristSpot findFirstOrThrow
+   */
+  export type TouristSpotFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which TouristSpot to fetch.
+     */
+    where?: TouristSpotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TouristSpots to fetch.
+     */
+    orderBy?: TouristSpotOrderByWithRelationInput | TouristSpotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TouristSpots.
+     */
+    cursor?: TouristSpotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TouristSpots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TouristSpots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TouristSpots.
+     */
+    distinct?: TouristSpotScalarFieldEnum | TouristSpotScalarFieldEnum[]
+  }
+
+  /**
+   * TouristSpot findMany
+   */
+  export type TouristSpotFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which TouristSpots to fetch.
+     */
+    where?: TouristSpotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TouristSpots to fetch.
+     */
+    orderBy?: TouristSpotOrderByWithRelationInput | TouristSpotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TouristSpots.
+     */
+    cursor?: TouristSpotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TouristSpots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TouristSpots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TouristSpots.
+     */
+    distinct?: TouristSpotScalarFieldEnum | TouristSpotScalarFieldEnum[]
+  }
+
+  /**
+   * TouristSpot create
+   */
+  export type TouristSpotCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TouristSpot.
+     */
+    data: XOR<TouristSpotCreateInput, TouristSpotUncheckedCreateInput>
+  }
+
+  /**
+   * TouristSpot createMany
+   */
+  export type TouristSpotCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TouristSpots.
+     */
+    data: TouristSpotCreateManyInput | TouristSpotCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TouristSpot createManyAndReturn
+   */
+  export type TouristSpotCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * The data used to create many TouristSpots.
+     */
+    data: TouristSpotCreateManyInput | TouristSpotCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TouristSpot update
+   */
+  export type TouristSpotUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TouristSpot.
+     */
+    data: XOR<TouristSpotUpdateInput, TouristSpotUncheckedUpdateInput>
+    /**
+     * Choose, which TouristSpot to update.
+     */
+    where: TouristSpotWhereUniqueInput
+  }
+
+  /**
+   * TouristSpot updateMany
+   */
+  export type TouristSpotUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TouristSpots.
+     */
+    data: XOR<TouristSpotUpdateManyMutationInput, TouristSpotUncheckedUpdateManyInput>
+    /**
+     * Filter which TouristSpots to update
+     */
+    where?: TouristSpotWhereInput
+    /**
+     * Limit how many TouristSpots to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TouristSpot updateManyAndReturn
+   */
+  export type TouristSpotUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * The data used to update TouristSpots.
+     */
+    data: XOR<TouristSpotUpdateManyMutationInput, TouristSpotUncheckedUpdateManyInput>
+    /**
+     * Filter which TouristSpots to update
+     */
+    where?: TouristSpotWhereInput
+    /**
+     * Limit how many TouristSpots to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TouristSpot upsert
+   */
+  export type TouristSpotUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TouristSpot to update in case it exists.
+     */
+    where: TouristSpotWhereUniqueInput
+    /**
+     * In case the TouristSpot found by the `where` argument doesn't exist, create a new TouristSpot with this data.
+     */
+    create: XOR<TouristSpotCreateInput, TouristSpotUncheckedCreateInput>
+    /**
+     * In case the TouristSpot was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TouristSpotUpdateInput, TouristSpotUncheckedUpdateInput>
+  }
+
+  /**
+   * TouristSpot delete
+   */
+  export type TouristSpotDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter which TouristSpot to delete.
+     */
+    where: TouristSpotWhereUniqueInput
+  }
+
+  /**
+   * TouristSpot deleteMany
+   */
+  export type TouristSpotDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TouristSpots to delete
+     */
+    where?: TouristSpotWhereInput
+    /**
+     * Limit how many TouristSpots to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TouristSpot.products
+   */
+  export type TouristSpot$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    where?: ProductTouristSpotWhereInput
+    orderBy?: ProductTouristSpotOrderByWithRelationInput | ProductTouristSpotOrderByWithRelationInput[]
+    cursor?: ProductTouristSpotWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductTouristSpotScalarFieldEnum | ProductTouristSpotScalarFieldEnum[]
+  }
+
+  /**
+   * TouristSpot without action
+   */
+  export type TouristSpotDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TouristSpot
+     */
+    select?: TouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TouristSpot
+     */
+    omit?: TouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TouristSpotInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductState
+   */
+
+  export type AggregateProductState = {
+    _count: ProductStateCountAggregateOutputType | null
+    _avg: ProductStateAvgAggregateOutputType | null
+    _sum: ProductStateSumAggregateOutputType | null
+    _min: ProductStateMinAggregateOutputType | null
+    _max: ProductStateMaxAggregateOutputType | null
+  }
+
+  export type ProductStateAvgAggregateOutputType = {
+    order: number | null
+  }
+
+  export type ProductStateSumAggregateOutputType = {
+    order: number | null
+  }
+
+  export type ProductStateMinAggregateOutputType = {
+    productId: string | null
+    stateId: string | null
+    order: number | null
+    isPrimary: boolean | null
+  }
+
+  export type ProductStateMaxAggregateOutputType = {
+    productId: string | null
+    stateId: string | null
+    order: number | null
+    isPrimary: boolean | null
+  }
+
+  export type ProductStateCountAggregateOutputType = {
+    productId: number
+    stateId: number
+    order: number
+    isPrimary: number
+    _all: number
+  }
+
+
+  export type ProductStateAvgAggregateInputType = {
+    order?: true
+  }
+
+  export type ProductStateSumAggregateInputType = {
+    order?: true
+  }
+
+  export type ProductStateMinAggregateInputType = {
+    productId?: true
+    stateId?: true
+    order?: true
+    isPrimary?: true
+  }
+
+  export type ProductStateMaxAggregateInputType = {
+    productId?: true
+    stateId?: true
+    order?: true
+    isPrimary?: true
+  }
+
+  export type ProductStateCountAggregateInputType = {
+    productId?: true
+    stateId?: true
+    order?: true
+    isPrimary?: true
+    _all?: true
+  }
+
+  export type ProductStateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductState to aggregate.
+     */
+    where?: ProductStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStates to fetch.
+     */
+    orderBy?: ProductStateOrderByWithRelationInput | ProductStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductStates
+    **/
+    _count?: true | ProductStateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductStateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductStateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductStateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductStateMaxAggregateInputType
+  }
+
+  export type GetProductStateAggregateType<T extends ProductStateAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductState]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductState[P]>
+      : GetScalarType<T[P], AggregateProductState[P]>
+  }
+
+
+
+
+  export type ProductStateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductStateWhereInput
+    orderBy?: ProductStateOrderByWithAggregationInput | ProductStateOrderByWithAggregationInput[]
+    by: ProductStateScalarFieldEnum[] | ProductStateScalarFieldEnum
+    having?: ProductStateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductStateCountAggregateInputType | true
+    _avg?: ProductStateAvgAggregateInputType
+    _sum?: ProductStateSumAggregateInputType
+    _min?: ProductStateMinAggregateInputType
+    _max?: ProductStateMaxAggregateInputType
+  }
+
+  export type ProductStateGroupByOutputType = {
+    productId: string
+    stateId: string
+    order: number
+    isPrimary: boolean
+    _count: ProductStateCountAggregateOutputType | null
+    _avg: ProductStateAvgAggregateOutputType | null
+    _sum: ProductStateSumAggregateOutputType | null
+    _min: ProductStateMinAggregateOutputType | null
+    _max: ProductStateMaxAggregateOutputType | null
+  }
+
+  type GetProductStateGroupByPayload<T extends ProductStateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductStateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductStateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductStateGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductStateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductStateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    stateId?: boolean
+    order?: boolean
+    isPrimary?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productState"]>
+
+  export type ProductStateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    stateId?: boolean
+    order?: boolean
+    isPrimary?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productState"]>
+
+  export type ProductStateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    stateId?: boolean
+    order?: boolean
+    isPrimary?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productState"]>
+
+  export type ProductStateSelectScalar = {
+    productId?: boolean
+    stateId?: boolean
+    order?: boolean
+    isPrimary?: boolean
+  }
+
+  export type ProductStateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"productId" | "stateId" | "order" | "isPrimary", ExtArgs["result"]["productState"]>
+  export type ProductStateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }
+  export type ProductStateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }
+  export type ProductStateIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    state?: boolean | StateDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductStatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductState"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+      state: Prisma.$StatePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      productId: string
+      stateId: string
+      order: number
+      isPrimary: boolean
+    }, ExtArgs["result"]["productState"]>
+    composites: {}
+  }
+
+  type ProductStateGetPayload<S extends boolean | null | undefined | ProductStateDefaultArgs> = $Result.GetResult<Prisma.$ProductStatePayload, S>
+
+  type ProductStateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductStateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductStateCountAggregateInputType | true
+    }
+
+  export interface ProductStateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductState'], meta: { name: 'ProductState' } }
+    /**
+     * Find zero or one ProductState that matches the filter.
+     * @param {ProductStateFindUniqueArgs} args - Arguments to find a ProductState
+     * @example
+     * // Get one ProductState
+     * const productState = await prisma.productState.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductStateFindUniqueArgs>(args: SelectSubset<T, ProductStateFindUniqueArgs<ExtArgs>>): Prisma__ProductStateClient<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductState that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductStateFindUniqueOrThrowArgs} args - Arguments to find a ProductState
+     * @example
+     * // Get one ProductState
+     * const productState = await prisma.productState.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductStateFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductStateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductStateClient<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductState that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStateFindFirstArgs} args - Arguments to find a ProductState
+     * @example
+     * // Get one ProductState
+     * const productState = await prisma.productState.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductStateFindFirstArgs>(args?: SelectSubset<T, ProductStateFindFirstArgs<ExtArgs>>): Prisma__ProductStateClient<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductState that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStateFindFirstOrThrowArgs} args - Arguments to find a ProductState
+     * @example
+     * // Get one ProductState
+     * const productState = await prisma.productState.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductStateFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductStateFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductStateClient<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductStates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductStates
+     * const productStates = await prisma.productState.findMany()
+     * 
+     * // Get first 10 ProductStates
+     * const productStates = await prisma.productState.findMany({ take: 10 })
+     * 
+     * // Only select the `productId`
+     * const productStateWithProductIdOnly = await prisma.productState.findMany({ select: { productId: true } })
+     * 
+     */
+    findMany<T extends ProductStateFindManyArgs>(args?: SelectSubset<T, ProductStateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductState.
+     * @param {ProductStateCreateArgs} args - Arguments to create a ProductState.
+     * @example
+     * // Create one ProductState
+     * const ProductState = await prisma.productState.create({
+     *   data: {
+     *     // ... data to create a ProductState
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductStateCreateArgs>(args: SelectSubset<T, ProductStateCreateArgs<ExtArgs>>): Prisma__ProductStateClient<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductStates.
+     * @param {ProductStateCreateManyArgs} args - Arguments to create many ProductStates.
+     * @example
+     * // Create many ProductStates
+     * const productState = await prisma.productState.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductStateCreateManyArgs>(args?: SelectSubset<T, ProductStateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductStates and returns the data saved in the database.
+     * @param {ProductStateCreateManyAndReturnArgs} args - Arguments to create many ProductStates.
+     * @example
+     * // Create many ProductStates
+     * const productState = await prisma.productState.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductStates and only return the `productId`
+     * const productStateWithProductIdOnly = await prisma.productState.createManyAndReturn({
+     *   select: { productId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductStateCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductStateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductState.
+     * @param {ProductStateDeleteArgs} args - Arguments to delete one ProductState.
+     * @example
+     * // Delete one ProductState
+     * const ProductState = await prisma.productState.delete({
+     *   where: {
+     *     // ... filter to delete one ProductState
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductStateDeleteArgs>(args: SelectSubset<T, ProductStateDeleteArgs<ExtArgs>>): Prisma__ProductStateClient<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductState.
+     * @param {ProductStateUpdateArgs} args - Arguments to update one ProductState.
+     * @example
+     * // Update one ProductState
+     * const productState = await prisma.productState.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductStateUpdateArgs>(args: SelectSubset<T, ProductStateUpdateArgs<ExtArgs>>): Prisma__ProductStateClient<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductStates.
+     * @param {ProductStateDeleteManyArgs} args - Arguments to filter ProductStates to delete.
+     * @example
+     * // Delete a few ProductStates
+     * const { count } = await prisma.productState.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductStateDeleteManyArgs>(args?: SelectSubset<T, ProductStateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductStates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductStates
+     * const productState = await prisma.productState.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductStateUpdateManyArgs>(args: SelectSubset<T, ProductStateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductStates and returns the data updated in the database.
+     * @param {ProductStateUpdateManyAndReturnArgs} args - Arguments to update many ProductStates.
+     * @example
+     * // Update many ProductStates
+     * const productState = await prisma.productState.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductStates and only return the `productId`
+     * const productStateWithProductIdOnly = await prisma.productState.updateManyAndReturn({
+     *   select: { productId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductStateUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductStateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductState.
+     * @param {ProductStateUpsertArgs} args - Arguments to update or create a ProductState.
+     * @example
+     * // Update or create a ProductState
+     * const productState = await prisma.productState.upsert({
+     *   create: {
+     *     // ... data to create a ProductState
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductState we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductStateUpsertArgs>(args: SelectSubset<T, ProductStateUpsertArgs<ExtArgs>>): Prisma__ProductStateClient<$Result.GetResult<Prisma.$ProductStatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductStates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStateCountArgs} args - Arguments to filter ProductStates to count.
+     * @example
+     * // Count the number of ProductStates
+     * const count = await prisma.productState.count({
+     *   where: {
+     *     // ... the filter for the ProductStates we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductStateCountArgs>(
+      args?: Subset<T, ProductStateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductStateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductState.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductStateAggregateArgs>(args: Subset<T, ProductStateAggregateArgs>): Prisma.PrismaPromise<GetProductStateAggregateType<T>>
+
+    /**
+     * Group by ProductState.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductStateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductStateGroupByArgs['orderBy'] }
+        : { orderBy?: ProductStateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductStateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductStateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductState model
+   */
+  readonly fields: ProductStateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductState.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductStateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    state<T extends StateDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StateDefaultArgs<ExtArgs>>): Prisma__StateClient<$Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductState model
+   */
+  interface ProductStateFieldRefs {
+    readonly productId: FieldRef<"ProductState", 'String'>
+    readonly stateId: FieldRef<"ProductState", 'String'>
+    readonly order: FieldRef<"ProductState", 'Int'>
+    readonly isPrimary: FieldRef<"ProductState", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductState findUnique
+   */
+  export type ProductStateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductState to fetch.
+     */
+    where: ProductStateWhereUniqueInput
+  }
+
+  /**
+   * ProductState findUniqueOrThrow
+   */
+  export type ProductStateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductState to fetch.
+     */
+    where: ProductStateWhereUniqueInput
+  }
+
+  /**
+   * ProductState findFirst
+   */
+  export type ProductStateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductState to fetch.
+     */
+    where?: ProductStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStates to fetch.
+     */
+    orderBy?: ProductStateOrderByWithRelationInput | ProductStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductStates.
+     */
+    cursor?: ProductStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStates.
+     */
+    distinct?: ProductStateScalarFieldEnum | ProductStateScalarFieldEnum[]
+  }
+
+  /**
+   * ProductState findFirstOrThrow
+   */
+  export type ProductStateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductState to fetch.
+     */
+    where?: ProductStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStates to fetch.
+     */
+    orderBy?: ProductStateOrderByWithRelationInput | ProductStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductStates.
+     */
+    cursor?: ProductStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStates.
+     */
+    distinct?: ProductStateScalarFieldEnum | ProductStateScalarFieldEnum[]
+  }
+
+  /**
+   * ProductState findMany
+   */
+  export type ProductStateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStates to fetch.
+     */
+    where?: ProductStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStates to fetch.
+     */
+    orderBy?: ProductStateOrderByWithRelationInput | ProductStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductStates.
+     */
+    cursor?: ProductStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStates.
+     */
+    distinct?: ProductStateScalarFieldEnum | ProductStateScalarFieldEnum[]
+  }
+
+  /**
+   * ProductState create
+   */
+  export type ProductStateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductState.
+     */
+    data: XOR<ProductStateCreateInput, ProductStateUncheckedCreateInput>
+  }
+
+  /**
+   * ProductState createMany
+   */
+  export type ProductStateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductStates.
+     */
+    data: ProductStateCreateManyInput | ProductStateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductState createManyAndReturn
+   */
+  export type ProductStateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductStates.
+     */
+    data: ProductStateCreateManyInput | ProductStateCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductState update
+   */
+  export type ProductStateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductState.
+     */
+    data: XOR<ProductStateUpdateInput, ProductStateUncheckedUpdateInput>
+    /**
+     * Choose, which ProductState to update.
+     */
+    where: ProductStateWhereUniqueInput
+  }
+
+  /**
+   * ProductState updateMany
+   */
+  export type ProductStateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductStates.
+     */
+    data: XOR<ProductStateUpdateManyMutationInput, ProductStateUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductStates to update
+     */
+    where?: ProductStateWhereInput
+    /**
+     * Limit how many ProductStates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductState updateManyAndReturn
+   */
+  export type ProductStateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductStates.
+     */
+    data: XOR<ProductStateUpdateManyMutationInput, ProductStateUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductStates to update
+     */
+    where?: ProductStateWhereInput
+    /**
+     * Limit how many ProductStates to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductState upsert
+   */
+  export type ProductStateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductState to update in case it exists.
+     */
+    where: ProductStateWhereUniqueInput
+    /**
+     * In case the ProductState found by the `where` argument doesn't exist, create a new ProductState with this data.
+     */
+    create: XOR<ProductStateCreateInput, ProductStateUncheckedCreateInput>
+    /**
+     * In case the ProductState was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductStateUpdateInput, ProductStateUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductState delete
+   */
+  export type ProductStateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+    /**
+     * Filter which ProductState to delete.
+     */
+    where: ProductStateWhereUniqueInput
+  }
+
+  /**
+   * ProductState deleteMany
+   */
+  export type ProductStateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductStates to delete
+     */
+    where?: ProductStateWhereInput
+    /**
+     * Limit how many ProductStates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductState without action
+   */
+  export type ProductStateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductState
+     */
+    select?: ProductStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductState
+     */
+    omit?: ProductStateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStateInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductCity
+   */
+
+  export type AggregateProductCity = {
+    _count: ProductCityCountAggregateOutputType | null
+    _avg: ProductCityAvgAggregateOutputType | null
+    _sum: ProductCitySumAggregateOutputType | null
+    _min: ProductCityMinAggregateOutputType | null
+    _max: ProductCityMaxAggregateOutputType | null
+  }
+
+  export type ProductCityAvgAggregateOutputType = {
+    order: number | null
+  }
+
+  export type ProductCitySumAggregateOutputType = {
+    order: number | null
+  }
+
+  export type ProductCityMinAggregateOutputType = {
+    productId: string | null
+    cityId: string | null
+    order: number | null
+    isPrimary: boolean | null
+  }
+
+  export type ProductCityMaxAggregateOutputType = {
+    productId: string | null
+    cityId: string | null
+    order: number | null
+    isPrimary: boolean | null
+  }
+
+  export type ProductCityCountAggregateOutputType = {
+    productId: number
+    cityId: number
+    order: number
+    isPrimary: number
+    _all: number
+  }
+
+
+  export type ProductCityAvgAggregateInputType = {
+    order?: true
+  }
+
+  export type ProductCitySumAggregateInputType = {
+    order?: true
+  }
+
+  export type ProductCityMinAggregateInputType = {
+    productId?: true
+    cityId?: true
+    order?: true
+    isPrimary?: true
+  }
+
+  export type ProductCityMaxAggregateInputType = {
+    productId?: true
+    cityId?: true
+    order?: true
+    isPrimary?: true
+  }
+
+  export type ProductCityCountAggregateInputType = {
+    productId?: true
+    cityId?: true
+    order?: true
+    isPrimary?: true
+    _all?: true
+  }
+
+  export type ProductCityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductCity to aggregate.
+     */
+    where?: ProductCityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductCities to fetch.
+     */
+    orderBy?: ProductCityOrderByWithRelationInput | ProductCityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductCityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductCities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductCities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductCities
+    **/
+    _count?: true | ProductCityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductCityAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductCitySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductCityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductCityMaxAggregateInputType
+  }
+
+  export type GetProductCityAggregateType<T extends ProductCityAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductCity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductCity[P]>
+      : GetScalarType<T[P], AggregateProductCity[P]>
+  }
+
+
+
+
+  export type ProductCityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductCityWhereInput
+    orderBy?: ProductCityOrderByWithAggregationInput | ProductCityOrderByWithAggregationInput[]
+    by: ProductCityScalarFieldEnum[] | ProductCityScalarFieldEnum
+    having?: ProductCityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductCityCountAggregateInputType | true
+    _avg?: ProductCityAvgAggregateInputType
+    _sum?: ProductCitySumAggregateInputType
+    _min?: ProductCityMinAggregateInputType
+    _max?: ProductCityMaxAggregateInputType
+  }
+
+  export type ProductCityGroupByOutputType = {
+    productId: string
+    cityId: string
+    order: number
+    isPrimary: boolean
+    _count: ProductCityCountAggregateOutputType | null
+    _avg: ProductCityAvgAggregateOutputType | null
+    _sum: ProductCitySumAggregateOutputType | null
+    _min: ProductCityMinAggregateOutputType | null
+    _max: ProductCityMaxAggregateOutputType | null
+  }
+
+  type GetProductCityGroupByPayload<T extends ProductCityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductCityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductCityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductCityGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductCityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductCitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    cityId?: boolean
+    order?: boolean
+    isPrimary?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productCity"]>
+
+  export type ProductCitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    cityId?: boolean
+    order?: boolean
+    isPrimary?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productCity"]>
+
+  export type ProductCitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    cityId?: boolean
+    order?: boolean
+    isPrimary?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productCity"]>
+
+  export type ProductCitySelectScalar = {
+    productId?: boolean
+    cityId?: boolean
+    order?: boolean
+    isPrimary?: boolean
+  }
+
+  export type ProductCityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"productId" | "cityId" | "order" | "isPrimary", ExtArgs["result"]["productCity"]>
+  export type ProductCityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }
+  export type ProductCityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }
+  export type ProductCityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    city?: boolean | CityDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductCityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductCity"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+      city: Prisma.$CityPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      productId: string
+      cityId: string
+      order: number
+      isPrimary: boolean
+    }, ExtArgs["result"]["productCity"]>
+    composites: {}
+  }
+
+  type ProductCityGetPayload<S extends boolean | null | undefined | ProductCityDefaultArgs> = $Result.GetResult<Prisma.$ProductCityPayload, S>
+
+  type ProductCityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductCityFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductCityCountAggregateInputType | true
+    }
+
+  export interface ProductCityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductCity'], meta: { name: 'ProductCity' } }
+    /**
+     * Find zero or one ProductCity that matches the filter.
+     * @param {ProductCityFindUniqueArgs} args - Arguments to find a ProductCity
+     * @example
+     * // Get one ProductCity
+     * const productCity = await prisma.productCity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductCityFindUniqueArgs>(args: SelectSubset<T, ProductCityFindUniqueArgs<ExtArgs>>): Prisma__ProductCityClient<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductCity that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductCityFindUniqueOrThrowArgs} args - Arguments to find a ProductCity
+     * @example
+     * // Get one ProductCity
+     * const productCity = await prisma.productCity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductCityFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductCityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductCityClient<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductCity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductCityFindFirstArgs} args - Arguments to find a ProductCity
+     * @example
+     * // Get one ProductCity
+     * const productCity = await prisma.productCity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductCityFindFirstArgs>(args?: SelectSubset<T, ProductCityFindFirstArgs<ExtArgs>>): Prisma__ProductCityClient<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductCity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductCityFindFirstOrThrowArgs} args - Arguments to find a ProductCity
+     * @example
+     * // Get one ProductCity
+     * const productCity = await prisma.productCity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductCityFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductCityFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductCityClient<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductCities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductCityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductCities
+     * const productCities = await prisma.productCity.findMany()
+     * 
+     * // Get first 10 ProductCities
+     * const productCities = await prisma.productCity.findMany({ take: 10 })
+     * 
+     * // Only select the `productId`
+     * const productCityWithProductIdOnly = await prisma.productCity.findMany({ select: { productId: true } })
+     * 
+     */
+    findMany<T extends ProductCityFindManyArgs>(args?: SelectSubset<T, ProductCityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductCity.
+     * @param {ProductCityCreateArgs} args - Arguments to create a ProductCity.
+     * @example
+     * // Create one ProductCity
+     * const ProductCity = await prisma.productCity.create({
+     *   data: {
+     *     // ... data to create a ProductCity
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductCityCreateArgs>(args: SelectSubset<T, ProductCityCreateArgs<ExtArgs>>): Prisma__ProductCityClient<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductCities.
+     * @param {ProductCityCreateManyArgs} args - Arguments to create many ProductCities.
+     * @example
+     * // Create many ProductCities
+     * const productCity = await prisma.productCity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductCityCreateManyArgs>(args?: SelectSubset<T, ProductCityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductCities and returns the data saved in the database.
+     * @param {ProductCityCreateManyAndReturnArgs} args - Arguments to create many ProductCities.
+     * @example
+     * // Create many ProductCities
+     * const productCity = await prisma.productCity.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductCities and only return the `productId`
+     * const productCityWithProductIdOnly = await prisma.productCity.createManyAndReturn({
+     *   select: { productId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductCityCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductCityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductCity.
+     * @param {ProductCityDeleteArgs} args - Arguments to delete one ProductCity.
+     * @example
+     * // Delete one ProductCity
+     * const ProductCity = await prisma.productCity.delete({
+     *   where: {
+     *     // ... filter to delete one ProductCity
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductCityDeleteArgs>(args: SelectSubset<T, ProductCityDeleteArgs<ExtArgs>>): Prisma__ProductCityClient<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductCity.
+     * @param {ProductCityUpdateArgs} args - Arguments to update one ProductCity.
+     * @example
+     * // Update one ProductCity
+     * const productCity = await prisma.productCity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductCityUpdateArgs>(args: SelectSubset<T, ProductCityUpdateArgs<ExtArgs>>): Prisma__ProductCityClient<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductCities.
+     * @param {ProductCityDeleteManyArgs} args - Arguments to filter ProductCities to delete.
+     * @example
+     * // Delete a few ProductCities
+     * const { count } = await prisma.productCity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductCityDeleteManyArgs>(args?: SelectSubset<T, ProductCityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductCities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductCityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductCities
+     * const productCity = await prisma.productCity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductCityUpdateManyArgs>(args: SelectSubset<T, ProductCityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductCities and returns the data updated in the database.
+     * @param {ProductCityUpdateManyAndReturnArgs} args - Arguments to update many ProductCities.
+     * @example
+     * // Update many ProductCities
+     * const productCity = await prisma.productCity.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductCities and only return the `productId`
+     * const productCityWithProductIdOnly = await prisma.productCity.updateManyAndReturn({
+     *   select: { productId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductCityUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductCityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductCity.
+     * @param {ProductCityUpsertArgs} args - Arguments to update or create a ProductCity.
+     * @example
+     * // Update or create a ProductCity
+     * const productCity = await prisma.productCity.upsert({
+     *   create: {
+     *     // ... data to create a ProductCity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductCity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductCityUpsertArgs>(args: SelectSubset<T, ProductCityUpsertArgs<ExtArgs>>): Prisma__ProductCityClient<$Result.GetResult<Prisma.$ProductCityPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductCities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductCityCountArgs} args - Arguments to filter ProductCities to count.
+     * @example
+     * // Count the number of ProductCities
+     * const count = await prisma.productCity.count({
+     *   where: {
+     *     // ... the filter for the ProductCities we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductCityCountArgs>(
+      args?: Subset<T, ProductCityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductCityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductCity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductCityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductCityAggregateArgs>(args: Subset<T, ProductCityAggregateArgs>): Prisma.PrismaPromise<GetProductCityAggregateType<T>>
+
+    /**
+     * Group by ProductCity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductCityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductCityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductCityGroupByArgs['orderBy'] }
+        : { orderBy?: ProductCityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductCityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductCityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductCity model
+   */
+  readonly fields: ProductCityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductCity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductCityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    city<T extends CityDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CityDefaultArgs<ExtArgs>>): Prisma__CityClient<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductCity model
+   */
+  interface ProductCityFieldRefs {
+    readonly productId: FieldRef<"ProductCity", 'String'>
+    readonly cityId: FieldRef<"ProductCity", 'String'>
+    readonly order: FieldRef<"ProductCity", 'Int'>
+    readonly isPrimary: FieldRef<"ProductCity", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductCity findUnique
+   */
+  export type ProductCityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductCity to fetch.
+     */
+    where: ProductCityWhereUniqueInput
+  }
+
+  /**
+   * ProductCity findUniqueOrThrow
+   */
+  export type ProductCityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductCity to fetch.
+     */
+    where: ProductCityWhereUniqueInput
+  }
+
+  /**
+   * ProductCity findFirst
+   */
+  export type ProductCityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductCity to fetch.
+     */
+    where?: ProductCityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductCities to fetch.
+     */
+    orderBy?: ProductCityOrderByWithRelationInput | ProductCityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductCities.
+     */
+    cursor?: ProductCityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductCities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductCities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductCities.
+     */
+    distinct?: ProductCityScalarFieldEnum | ProductCityScalarFieldEnum[]
+  }
+
+  /**
+   * ProductCity findFirstOrThrow
+   */
+  export type ProductCityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductCity to fetch.
+     */
+    where?: ProductCityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductCities to fetch.
+     */
+    orderBy?: ProductCityOrderByWithRelationInput | ProductCityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductCities.
+     */
+    cursor?: ProductCityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductCities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductCities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductCities.
+     */
+    distinct?: ProductCityScalarFieldEnum | ProductCityScalarFieldEnum[]
+  }
+
+  /**
+   * ProductCity findMany
+   */
+  export type ProductCityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductCities to fetch.
+     */
+    where?: ProductCityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductCities to fetch.
+     */
+    orderBy?: ProductCityOrderByWithRelationInput | ProductCityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductCities.
+     */
+    cursor?: ProductCityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductCities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductCities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductCities.
+     */
+    distinct?: ProductCityScalarFieldEnum | ProductCityScalarFieldEnum[]
+  }
+
+  /**
+   * ProductCity create
+   */
+  export type ProductCityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductCity.
+     */
+    data: XOR<ProductCityCreateInput, ProductCityUncheckedCreateInput>
+  }
+
+  /**
+   * ProductCity createMany
+   */
+  export type ProductCityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductCities.
+     */
+    data: ProductCityCreateManyInput | ProductCityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductCity createManyAndReturn
+   */
+  export type ProductCityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductCities.
+     */
+    data: ProductCityCreateManyInput | ProductCityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductCity update
+   */
+  export type ProductCityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductCity.
+     */
+    data: XOR<ProductCityUpdateInput, ProductCityUncheckedUpdateInput>
+    /**
+     * Choose, which ProductCity to update.
+     */
+    where: ProductCityWhereUniqueInput
+  }
+
+  /**
+   * ProductCity updateMany
+   */
+  export type ProductCityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductCities.
+     */
+    data: XOR<ProductCityUpdateManyMutationInput, ProductCityUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductCities to update
+     */
+    where?: ProductCityWhereInput
+    /**
+     * Limit how many ProductCities to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductCity updateManyAndReturn
+   */
+  export type ProductCityUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductCities.
+     */
+    data: XOR<ProductCityUpdateManyMutationInput, ProductCityUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductCities to update
+     */
+    where?: ProductCityWhereInput
+    /**
+     * Limit how many ProductCities to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductCity upsert
+   */
+  export type ProductCityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductCity to update in case it exists.
+     */
+    where: ProductCityWhereUniqueInput
+    /**
+     * In case the ProductCity found by the `where` argument doesn't exist, create a new ProductCity with this data.
+     */
+    create: XOR<ProductCityCreateInput, ProductCityUncheckedCreateInput>
+    /**
+     * In case the ProductCity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductCityUpdateInput, ProductCityUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductCity delete
+   */
+  export type ProductCityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+    /**
+     * Filter which ProductCity to delete.
+     */
+    where: ProductCityWhereUniqueInput
+  }
+
+  /**
+   * ProductCity deleteMany
+   */
+  export type ProductCityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductCities to delete
+     */
+    where?: ProductCityWhereInput
+    /**
+     * Limit how many ProductCities to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductCity without action
+   */
+  export type ProductCityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCity
+     */
+    select?: ProductCitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductCity
+     */
+    omit?: ProductCityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductCityInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductTouristSpot
+   */
+
+  export type AggregateProductTouristSpot = {
+    _count: ProductTouristSpotCountAggregateOutputType | null
+    _avg: ProductTouristSpotAvgAggregateOutputType | null
+    _sum: ProductTouristSpotSumAggregateOutputType | null
+    _min: ProductTouristSpotMinAggregateOutputType | null
+    _max: ProductTouristSpotMaxAggregateOutputType | null
+  }
+
+  export type ProductTouristSpotAvgAggregateOutputType = {
+    order: number | null
+  }
+
+  export type ProductTouristSpotSumAggregateOutputType = {
+    order: number | null
+  }
+
+  export type ProductTouristSpotMinAggregateOutputType = {
+    productId: string | null
+    touristSpotId: string | null
+    order: number | null
+  }
+
+  export type ProductTouristSpotMaxAggregateOutputType = {
+    productId: string | null
+    touristSpotId: string | null
+    order: number | null
+  }
+
+  export type ProductTouristSpotCountAggregateOutputType = {
+    productId: number
+    touristSpotId: number
+    order: number
+    _all: number
+  }
+
+
+  export type ProductTouristSpotAvgAggregateInputType = {
+    order?: true
+  }
+
+  export type ProductTouristSpotSumAggregateInputType = {
+    order?: true
+  }
+
+  export type ProductTouristSpotMinAggregateInputType = {
+    productId?: true
+    touristSpotId?: true
+    order?: true
+  }
+
+  export type ProductTouristSpotMaxAggregateInputType = {
+    productId?: true
+    touristSpotId?: true
+    order?: true
+  }
+
+  export type ProductTouristSpotCountAggregateInputType = {
+    productId?: true
+    touristSpotId?: true
+    order?: true
+    _all?: true
+  }
+
+  export type ProductTouristSpotAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductTouristSpot to aggregate.
+     */
+    where?: ProductTouristSpotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductTouristSpots to fetch.
+     */
+    orderBy?: ProductTouristSpotOrderByWithRelationInput | ProductTouristSpotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductTouristSpotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductTouristSpots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductTouristSpots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductTouristSpots
+    **/
+    _count?: true | ProductTouristSpotCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductTouristSpotAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductTouristSpotSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductTouristSpotMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductTouristSpotMaxAggregateInputType
+  }
+
+  export type GetProductTouristSpotAggregateType<T extends ProductTouristSpotAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductTouristSpot]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductTouristSpot[P]>
+      : GetScalarType<T[P], AggregateProductTouristSpot[P]>
+  }
+
+
+
+
+  export type ProductTouristSpotGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductTouristSpotWhereInput
+    orderBy?: ProductTouristSpotOrderByWithAggregationInput | ProductTouristSpotOrderByWithAggregationInput[]
+    by: ProductTouristSpotScalarFieldEnum[] | ProductTouristSpotScalarFieldEnum
+    having?: ProductTouristSpotScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductTouristSpotCountAggregateInputType | true
+    _avg?: ProductTouristSpotAvgAggregateInputType
+    _sum?: ProductTouristSpotSumAggregateInputType
+    _min?: ProductTouristSpotMinAggregateInputType
+    _max?: ProductTouristSpotMaxAggregateInputType
+  }
+
+  export type ProductTouristSpotGroupByOutputType = {
+    productId: string
+    touristSpotId: string
+    order: number
+    _count: ProductTouristSpotCountAggregateOutputType | null
+    _avg: ProductTouristSpotAvgAggregateOutputType | null
+    _sum: ProductTouristSpotSumAggregateOutputType | null
+    _min: ProductTouristSpotMinAggregateOutputType | null
+    _max: ProductTouristSpotMaxAggregateOutputType | null
+  }
+
+  type GetProductTouristSpotGroupByPayload<T extends ProductTouristSpotGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductTouristSpotGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductTouristSpotGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductTouristSpotGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductTouristSpotGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductTouristSpotSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    touristSpotId?: boolean
+    order?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    touristSpot?: boolean | TouristSpotDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productTouristSpot"]>
+
+  export type ProductTouristSpotSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    touristSpotId?: boolean
+    order?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    touristSpot?: boolean | TouristSpotDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productTouristSpot"]>
+
+  export type ProductTouristSpotSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    touristSpotId?: boolean
+    order?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    touristSpot?: boolean | TouristSpotDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productTouristSpot"]>
+
+  export type ProductTouristSpotSelectScalar = {
+    productId?: boolean
+    touristSpotId?: boolean
+    order?: boolean
+  }
+
+  export type ProductTouristSpotOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"productId" | "touristSpotId" | "order", ExtArgs["result"]["productTouristSpot"]>
+  export type ProductTouristSpotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    touristSpot?: boolean | TouristSpotDefaultArgs<ExtArgs>
+  }
+  export type ProductTouristSpotIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    touristSpot?: boolean | TouristSpotDefaultArgs<ExtArgs>
+  }
+  export type ProductTouristSpotIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    touristSpot?: boolean | TouristSpotDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductTouristSpotPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductTouristSpot"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+      touristSpot: Prisma.$TouristSpotPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      productId: string
+      touristSpotId: string
+      order: number
+    }, ExtArgs["result"]["productTouristSpot"]>
+    composites: {}
+  }
+
+  type ProductTouristSpotGetPayload<S extends boolean | null | undefined | ProductTouristSpotDefaultArgs> = $Result.GetResult<Prisma.$ProductTouristSpotPayload, S>
+
+  type ProductTouristSpotCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductTouristSpotFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductTouristSpotCountAggregateInputType | true
+    }
+
+  export interface ProductTouristSpotDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductTouristSpot'], meta: { name: 'ProductTouristSpot' } }
+    /**
+     * Find zero or one ProductTouristSpot that matches the filter.
+     * @param {ProductTouristSpotFindUniqueArgs} args - Arguments to find a ProductTouristSpot
+     * @example
+     * // Get one ProductTouristSpot
+     * const productTouristSpot = await prisma.productTouristSpot.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductTouristSpotFindUniqueArgs>(args: SelectSubset<T, ProductTouristSpotFindUniqueArgs<ExtArgs>>): Prisma__ProductTouristSpotClient<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductTouristSpot that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductTouristSpotFindUniqueOrThrowArgs} args - Arguments to find a ProductTouristSpot
+     * @example
+     * // Get one ProductTouristSpot
+     * const productTouristSpot = await prisma.productTouristSpot.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductTouristSpotFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductTouristSpotFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductTouristSpotClient<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductTouristSpot that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductTouristSpotFindFirstArgs} args - Arguments to find a ProductTouristSpot
+     * @example
+     * // Get one ProductTouristSpot
+     * const productTouristSpot = await prisma.productTouristSpot.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductTouristSpotFindFirstArgs>(args?: SelectSubset<T, ProductTouristSpotFindFirstArgs<ExtArgs>>): Prisma__ProductTouristSpotClient<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductTouristSpot that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductTouristSpotFindFirstOrThrowArgs} args - Arguments to find a ProductTouristSpot
+     * @example
+     * // Get one ProductTouristSpot
+     * const productTouristSpot = await prisma.productTouristSpot.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductTouristSpotFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductTouristSpotFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductTouristSpotClient<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductTouristSpots that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductTouristSpotFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductTouristSpots
+     * const productTouristSpots = await prisma.productTouristSpot.findMany()
+     * 
+     * // Get first 10 ProductTouristSpots
+     * const productTouristSpots = await prisma.productTouristSpot.findMany({ take: 10 })
+     * 
+     * // Only select the `productId`
+     * const productTouristSpotWithProductIdOnly = await prisma.productTouristSpot.findMany({ select: { productId: true } })
+     * 
+     */
+    findMany<T extends ProductTouristSpotFindManyArgs>(args?: SelectSubset<T, ProductTouristSpotFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductTouristSpot.
+     * @param {ProductTouristSpotCreateArgs} args - Arguments to create a ProductTouristSpot.
+     * @example
+     * // Create one ProductTouristSpot
+     * const ProductTouristSpot = await prisma.productTouristSpot.create({
+     *   data: {
+     *     // ... data to create a ProductTouristSpot
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductTouristSpotCreateArgs>(args: SelectSubset<T, ProductTouristSpotCreateArgs<ExtArgs>>): Prisma__ProductTouristSpotClient<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductTouristSpots.
+     * @param {ProductTouristSpotCreateManyArgs} args - Arguments to create many ProductTouristSpots.
+     * @example
+     * // Create many ProductTouristSpots
+     * const productTouristSpot = await prisma.productTouristSpot.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductTouristSpotCreateManyArgs>(args?: SelectSubset<T, ProductTouristSpotCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductTouristSpots and returns the data saved in the database.
+     * @param {ProductTouristSpotCreateManyAndReturnArgs} args - Arguments to create many ProductTouristSpots.
+     * @example
+     * // Create many ProductTouristSpots
+     * const productTouristSpot = await prisma.productTouristSpot.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductTouristSpots and only return the `productId`
+     * const productTouristSpotWithProductIdOnly = await prisma.productTouristSpot.createManyAndReturn({
+     *   select: { productId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductTouristSpotCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductTouristSpotCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductTouristSpot.
+     * @param {ProductTouristSpotDeleteArgs} args - Arguments to delete one ProductTouristSpot.
+     * @example
+     * // Delete one ProductTouristSpot
+     * const ProductTouristSpot = await prisma.productTouristSpot.delete({
+     *   where: {
+     *     // ... filter to delete one ProductTouristSpot
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductTouristSpotDeleteArgs>(args: SelectSubset<T, ProductTouristSpotDeleteArgs<ExtArgs>>): Prisma__ProductTouristSpotClient<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductTouristSpot.
+     * @param {ProductTouristSpotUpdateArgs} args - Arguments to update one ProductTouristSpot.
+     * @example
+     * // Update one ProductTouristSpot
+     * const productTouristSpot = await prisma.productTouristSpot.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductTouristSpotUpdateArgs>(args: SelectSubset<T, ProductTouristSpotUpdateArgs<ExtArgs>>): Prisma__ProductTouristSpotClient<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductTouristSpots.
+     * @param {ProductTouristSpotDeleteManyArgs} args - Arguments to filter ProductTouristSpots to delete.
+     * @example
+     * // Delete a few ProductTouristSpots
+     * const { count } = await prisma.productTouristSpot.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductTouristSpotDeleteManyArgs>(args?: SelectSubset<T, ProductTouristSpotDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductTouristSpots.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductTouristSpotUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductTouristSpots
+     * const productTouristSpot = await prisma.productTouristSpot.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductTouristSpotUpdateManyArgs>(args: SelectSubset<T, ProductTouristSpotUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductTouristSpots and returns the data updated in the database.
+     * @param {ProductTouristSpotUpdateManyAndReturnArgs} args - Arguments to update many ProductTouristSpots.
+     * @example
+     * // Update many ProductTouristSpots
+     * const productTouristSpot = await prisma.productTouristSpot.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductTouristSpots and only return the `productId`
+     * const productTouristSpotWithProductIdOnly = await prisma.productTouristSpot.updateManyAndReturn({
+     *   select: { productId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductTouristSpotUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductTouristSpotUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductTouristSpot.
+     * @param {ProductTouristSpotUpsertArgs} args - Arguments to update or create a ProductTouristSpot.
+     * @example
+     * // Update or create a ProductTouristSpot
+     * const productTouristSpot = await prisma.productTouristSpot.upsert({
+     *   create: {
+     *     // ... data to create a ProductTouristSpot
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductTouristSpot we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductTouristSpotUpsertArgs>(args: SelectSubset<T, ProductTouristSpotUpsertArgs<ExtArgs>>): Prisma__ProductTouristSpotClient<$Result.GetResult<Prisma.$ProductTouristSpotPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductTouristSpots.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductTouristSpotCountArgs} args - Arguments to filter ProductTouristSpots to count.
+     * @example
+     * // Count the number of ProductTouristSpots
+     * const count = await prisma.productTouristSpot.count({
+     *   where: {
+     *     // ... the filter for the ProductTouristSpots we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductTouristSpotCountArgs>(
+      args?: Subset<T, ProductTouristSpotCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductTouristSpotCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductTouristSpot.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductTouristSpotAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductTouristSpotAggregateArgs>(args: Subset<T, ProductTouristSpotAggregateArgs>): Prisma.PrismaPromise<GetProductTouristSpotAggregateType<T>>
+
+    /**
+     * Group by ProductTouristSpot.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductTouristSpotGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductTouristSpotGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductTouristSpotGroupByArgs['orderBy'] }
+        : { orderBy?: ProductTouristSpotGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductTouristSpotGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductTouristSpotGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductTouristSpot model
+   */
+  readonly fields: ProductTouristSpotFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductTouristSpot.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductTouristSpotClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    touristSpot<T extends TouristSpotDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TouristSpotDefaultArgs<ExtArgs>>): Prisma__TouristSpotClient<$Result.GetResult<Prisma.$TouristSpotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductTouristSpot model
+   */
+  interface ProductTouristSpotFieldRefs {
+    readonly productId: FieldRef<"ProductTouristSpot", 'String'>
+    readonly touristSpotId: FieldRef<"ProductTouristSpot", 'String'>
+    readonly order: FieldRef<"ProductTouristSpot", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductTouristSpot findUnique
+   */
+  export type ProductTouristSpotFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductTouristSpot to fetch.
+     */
+    where: ProductTouristSpotWhereUniqueInput
+  }
+
+  /**
+   * ProductTouristSpot findUniqueOrThrow
+   */
+  export type ProductTouristSpotFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductTouristSpot to fetch.
+     */
+    where: ProductTouristSpotWhereUniqueInput
+  }
+
+  /**
+   * ProductTouristSpot findFirst
+   */
+  export type ProductTouristSpotFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductTouristSpot to fetch.
+     */
+    where?: ProductTouristSpotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductTouristSpots to fetch.
+     */
+    orderBy?: ProductTouristSpotOrderByWithRelationInput | ProductTouristSpotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductTouristSpots.
+     */
+    cursor?: ProductTouristSpotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductTouristSpots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductTouristSpots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductTouristSpots.
+     */
+    distinct?: ProductTouristSpotScalarFieldEnum | ProductTouristSpotScalarFieldEnum[]
+  }
+
+  /**
+   * ProductTouristSpot findFirstOrThrow
+   */
+  export type ProductTouristSpotFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductTouristSpot to fetch.
+     */
+    where?: ProductTouristSpotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductTouristSpots to fetch.
+     */
+    orderBy?: ProductTouristSpotOrderByWithRelationInput | ProductTouristSpotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductTouristSpots.
+     */
+    cursor?: ProductTouristSpotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductTouristSpots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductTouristSpots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductTouristSpots.
+     */
+    distinct?: ProductTouristSpotScalarFieldEnum | ProductTouristSpotScalarFieldEnum[]
+  }
+
+  /**
+   * ProductTouristSpot findMany
+   */
+  export type ProductTouristSpotFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductTouristSpots to fetch.
+     */
+    where?: ProductTouristSpotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductTouristSpots to fetch.
+     */
+    orderBy?: ProductTouristSpotOrderByWithRelationInput | ProductTouristSpotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductTouristSpots.
+     */
+    cursor?: ProductTouristSpotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductTouristSpots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductTouristSpots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductTouristSpots.
+     */
+    distinct?: ProductTouristSpotScalarFieldEnum | ProductTouristSpotScalarFieldEnum[]
+  }
+
+  /**
+   * ProductTouristSpot create
+   */
+  export type ProductTouristSpotCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductTouristSpot.
+     */
+    data: XOR<ProductTouristSpotCreateInput, ProductTouristSpotUncheckedCreateInput>
+  }
+
+  /**
+   * ProductTouristSpot createMany
+   */
+  export type ProductTouristSpotCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductTouristSpots.
+     */
+    data: ProductTouristSpotCreateManyInput | ProductTouristSpotCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductTouristSpot createManyAndReturn
+   */
+  export type ProductTouristSpotCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductTouristSpots.
+     */
+    data: ProductTouristSpotCreateManyInput | ProductTouristSpotCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductTouristSpot update
+   */
+  export type ProductTouristSpotUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductTouristSpot.
+     */
+    data: XOR<ProductTouristSpotUpdateInput, ProductTouristSpotUncheckedUpdateInput>
+    /**
+     * Choose, which ProductTouristSpot to update.
+     */
+    where: ProductTouristSpotWhereUniqueInput
+  }
+
+  /**
+   * ProductTouristSpot updateMany
+   */
+  export type ProductTouristSpotUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductTouristSpots.
+     */
+    data: XOR<ProductTouristSpotUpdateManyMutationInput, ProductTouristSpotUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductTouristSpots to update
+     */
+    where?: ProductTouristSpotWhereInput
+    /**
+     * Limit how many ProductTouristSpots to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductTouristSpot updateManyAndReturn
+   */
+  export type ProductTouristSpotUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductTouristSpots.
+     */
+    data: XOR<ProductTouristSpotUpdateManyMutationInput, ProductTouristSpotUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductTouristSpots to update
+     */
+    where?: ProductTouristSpotWhereInput
+    /**
+     * Limit how many ProductTouristSpots to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductTouristSpot upsert
+   */
+  export type ProductTouristSpotUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductTouristSpot to update in case it exists.
+     */
+    where: ProductTouristSpotWhereUniqueInput
+    /**
+     * In case the ProductTouristSpot found by the `where` argument doesn't exist, create a new ProductTouristSpot with this data.
+     */
+    create: XOR<ProductTouristSpotCreateInput, ProductTouristSpotUncheckedCreateInput>
+    /**
+     * In case the ProductTouristSpot was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductTouristSpotUpdateInput, ProductTouristSpotUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductTouristSpot delete
+   */
+  export type ProductTouristSpotDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+    /**
+     * Filter which ProductTouristSpot to delete.
+     */
+    where: ProductTouristSpotWhereUniqueInput
+  }
+
+  /**
+   * ProductTouristSpot deleteMany
+   */
+  export type ProductTouristSpotDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductTouristSpots to delete
+     */
+    where?: ProductTouristSpotWhereInput
+    /**
+     * Limit how many ProductTouristSpots to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductTouristSpot without action
+   */
+  export type ProductTouristSpotDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductTouristSpot
+     */
+    select?: ProductTouristSpotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductTouristSpot
+     */
+    omit?: ProductTouristSpotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductTouristSpotInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -9306,6 +16788,8 @@ export namespace Prisma {
     heroImage: 'heroImage',
     durationDays: 'durationDays',
     packagePrice: 'packagePrice',
+    offerPrice: 'offerPrice',
+    isQuickGetaway: 'isQuickGetaway',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -9359,6 +16843,76 @@ export namespace Prisma {
   };
 
   export type InclusionScalarFieldEnum = (typeof InclusionScalarFieldEnum)[keyof typeof InclusionScalarFieldEnum]
+
+
+  export const StateScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    slug: 'slug',
+    image: 'image',
+    description: 'description',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type StateScalarFieldEnum = (typeof StateScalarFieldEnum)[keyof typeof StateScalarFieldEnum]
+
+
+  export const CityScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    slug: 'slug',
+    stateId: 'stateId',
+    image: 'image',
+    description: 'description',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CityScalarFieldEnum = (typeof CityScalarFieldEnum)[keyof typeof CityScalarFieldEnum]
+
+
+  export const TouristSpotScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    slug: 'slug',
+    cityId: 'cityId',
+    image: 'image',
+    description: 'description',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TouristSpotScalarFieldEnum = (typeof TouristSpotScalarFieldEnum)[keyof typeof TouristSpotScalarFieldEnum]
+
+
+  export const ProductStateScalarFieldEnum: {
+    productId: 'productId',
+    stateId: 'stateId',
+    order: 'order',
+    isPrimary: 'isPrimary'
+  };
+
+  export type ProductStateScalarFieldEnum = (typeof ProductStateScalarFieldEnum)[keyof typeof ProductStateScalarFieldEnum]
+
+
+  export const ProductCityScalarFieldEnum: {
+    productId: 'productId',
+    cityId: 'cityId',
+    order: 'order',
+    isPrimary: 'isPrimary'
+  };
+
+  export type ProductCityScalarFieldEnum = (typeof ProductCityScalarFieldEnum)[keyof typeof ProductCityScalarFieldEnum]
+
+
+  export const ProductTouristSpotScalarFieldEnum: {
+    productId: 'productId',
+    touristSpotId: 'touristSpotId',
+    order: 'order'
+  };
+
+  export type ProductTouristSpotScalarFieldEnum = (typeof ProductTouristSpotScalarFieldEnum)[keyof typeof ProductTouristSpotScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -9645,12 +17199,17 @@ export namespace Prisma {
     heroImage?: StringFilter<"Product"> | string
     durationDays?: IntFilter<"Product"> | number
     packagePrice?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
+    offerPrice?: DecimalNullableFilter<"Product"> | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFilter<"Product"> | boolean
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
     itineraryDays?: ItineraryDayListRelationFilter
     departures?: DepartureDateListRelationFilter
     inclusions?: InclusionListRelationFilter
     gallery?: XOR<ProductPhotoNullableScalarRelationFilter, ProductPhotoWhereInput> | null
+    states?: ProductStateListRelationFilter
+    cities?: ProductCityListRelationFilter
+    touristSpots?: ProductTouristSpotListRelationFilter
   }
 
   export type ProductOrderByWithRelationInput = {
@@ -9661,12 +17220,17 @@ export namespace Prisma {
     heroImage?: SortOrder
     durationDays?: SortOrder
     packagePrice?: SortOrder
+    offerPrice?: SortOrderInput | SortOrder
+    isQuickGetaway?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     itineraryDays?: ItineraryDayOrderByRelationAggregateInput
     departures?: DepartureDateOrderByRelationAggregateInput
     inclusions?: InclusionOrderByRelationAggregateInput
     gallery?: ProductPhotoOrderByWithRelationInput
+    states?: ProductStateOrderByRelationAggregateInput
+    cities?: ProductCityOrderByRelationAggregateInput
+    touristSpots?: ProductTouristSpotOrderByRelationAggregateInput
   }
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -9680,12 +17244,17 @@ export namespace Prisma {
     heroImage?: StringFilter<"Product"> | string
     durationDays?: IntFilter<"Product"> | number
     packagePrice?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
+    offerPrice?: DecimalNullableFilter<"Product"> | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFilter<"Product"> | boolean
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
     itineraryDays?: ItineraryDayListRelationFilter
     departures?: DepartureDateListRelationFilter
     inclusions?: InclusionListRelationFilter
     gallery?: XOR<ProductPhotoNullableScalarRelationFilter, ProductPhotoWhereInput> | null
+    states?: ProductStateListRelationFilter
+    cities?: ProductCityListRelationFilter
+    touristSpots?: ProductTouristSpotListRelationFilter
   }, "id">
 
   export type ProductOrderByWithAggregationInput = {
@@ -9696,6 +17265,8 @@ export namespace Prisma {
     heroImage?: SortOrder
     durationDays?: SortOrder
     packagePrice?: SortOrder
+    offerPrice?: SortOrderInput | SortOrder
+    isQuickGetaway?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ProductCountOrderByAggregateInput
@@ -9716,6 +17287,8 @@ export namespace Prisma {
     heroImage?: StringWithAggregatesFilter<"Product"> | string
     durationDays?: IntWithAggregatesFilter<"Product"> | number
     packagePrice?: DecimalWithAggregatesFilter<"Product"> | Decimal | DecimalJsLike | number | string
+    offerPrice?: DecimalNullableWithAggregatesFilter<"Product"> | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolWithAggregatesFilter<"Product"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
   }
@@ -9964,6 +17537,388 @@ export namespace Prisma {
     productId?: StringWithAggregatesFilter<"Inclusion"> | string
   }
 
+  export type StateWhereInput = {
+    AND?: StateWhereInput | StateWhereInput[]
+    OR?: StateWhereInput[]
+    NOT?: StateWhereInput | StateWhereInput[]
+    id?: StringFilter<"State"> | string
+    name?: StringFilter<"State"> | string
+    slug?: StringFilter<"State"> | string
+    image?: StringNullableFilter<"State"> | string | null
+    description?: StringNullableFilter<"State"> | string | null
+    createdAt?: DateTimeFilter<"State"> | Date | string
+    updatedAt?: DateTimeFilter<"State"> | Date | string
+    cities?: CityListRelationFilter
+    products?: ProductStateListRelationFilter
+  }
+
+  export type StateOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    image?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    cities?: CityOrderByRelationAggregateInput
+    products?: ProductStateOrderByRelationAggregateInput
+  }
+
+  export type StateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    name?: string
+    slug?: string
+    AND?: StateWhereInput | StateWhereInput[]
+    OR?: StateWhereInput[]
+    NOT?: StateWhereInput | StateWhereInput[]
+    image?: StringNullableFilter<"State"> | string | null
+    description?: StringNullableFilter<"State"> | string | null
+    createdAt?: DateTimeFilter<"State"> | Date | string
+    updatedAt?: DateTimeFilter<"State"> | Date | string
+    cities?: CityListRelationFilter
+    products?: ProductStateListRelationFilter
+  }, "id" | "name" | "slug">
+
+  export type StateOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    image?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: StateCountOrderByAggregateInput
+    _max?: StateMaxOrderByAggregateInput
+    _min?: StateMinOrderByAggregateInput
+  }
+
+  export type StateScalarWhereWithAggregatesInput = {
+    AND?: StateScalarWhereWithAggregatesInput | StateScalarWhereWithAggregatesInput[]
+    OR?: StateScalarWhereWithAggregatesInput[]
+    NOT?: StateScalarWhereWithAggregatesInput | StateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"State"> | string
+    name?: StringWithAggregatesFilter<"State"> | string
+    slug?: StringWithAggregatesFilter<"State"> | string
+    image?: StringNullableWithAggregatesFilter<"State"> | string | null
+    description?: StringNullableWithAggregatesFilter<"State"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"State"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"State"> | Date | string
+  }
+
+  export type CityWhereInput = {
+    AND?: CityWhereInput | CityWhereInput[]
+    OR?: CityWhereInput[]
+    NOT?: CityWhereInput | CityWhereInput[]
+    id?: StringFilter<"City"> | string
+    name?: StringFilter<"City"> | string
+    slug?: StringFilter<"City"> | string
+    stateId?: StringFilter<"City"> | string
+    image?: StringNullableFilter<"City"> | string | null
+    description?: StringNullableFilter<"City"> | string | null
+    createdAt?: DateTimeFilter<"City"> | Date | string
+    updatedAt?: DateTimeFilter<"City"> | Date | string
+    state?: XOR<StateScalarRelationFilter, StateWhereInput>
+    spots?: TouristSpotListRelationFilter
+    products?: ProductCityListRelationFilter
+  }
+
+  export type CityOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    stateId?: SortOrder
+    image?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    state?: StateOrderByWithRelationInput
+    spots?: TouristSpotOrderByRelationAggregateInput
+    products?: ProductCityOrderByRelationAggregateInput
+  }
+
+  export type CityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    stateId_slug?: CityStateIdSlugCompoundUniqueInput
+    AND?: CityWhereInput | CityWhereInput[]
+    OR?: CityWhereInput[]
+    NOT?: CityWhereInput | CityWhereInput[]
+    name?: StringFilter<"City"> | string
+    slug?: StringFilter<"City"> | string
+    stateId?: StringFilter<"City"> | string
+    image?: StringNullableFilter<"City"> | string | null
+    description?: StringNullableFilter<"City"> | string | null
+    createdAt?: DateTimeFilter<"City"> | Date | string
+    updatedAt?: DateTimeFilter<"City"> | Date | string
+    state?: XOR<StateScalarRelationFilter, StateWhereInput>
+    spots?: TouristSpotListRelationFilter
+    products?: ProductCityListRelationFilter
+  }, "id" | "stateId_slug">
+
+  export type CityOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    stateId?: SortOrder
+    image?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CityCountOrderByAggregateInput
+    _max?: CityMaxOrderByAggregateInput
+    _min?: CityMinOrderByAggregateInput
+  }
+
+  export type CityScalarWhereWithAggregatesInput = {
+    AND?: CityScalarWhereWithAggregatesInput | CityScalarWhereWithAggregatesInput[]
+    OR?: CityScalarWhereWithAggregatesInput[]
+    NOT?: CityScalarWhereWithAggregatesInput | CityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"City"> | string
+    name?: StringWithAggregatesFilter<"City"> | string
+    slug?: StringWithAggregatesFilter<"City"> | string
+    stateId?: StringWithAggregatesFilter<"City"> | string
+    image?: StringNullableWithAggregatesFilter<"City"> | string | null
+    description?: StringNullableWithAggregatesFilter<"City"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"City"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"City"> | Date | string
+  }
+
+  export type TouristSpotWhereInput = {
+    AND?: TouristSpotWhereInput | TouristSpotWhereInput[]
+    OR?: TouristSpotWhereInput[]
+    NOT?: TouristSpotWhereInput | TouristSpotWhereInput[]
+    id?: StringFilter<"TouristSpot"> | string
+    name?: StringFilter<"TouristSpot"> | string
+    slug?: StringFilter<"TouristSpot"> | string
+    cityId?: StringFilter<"TouristSpot"> | string
+    image?: StringNullableFilter<"TouristSpot"> | string | null
+    description?: StringNullableFilter<"TouristSpot"> | string | null
+    createdAt?: DateTimeFilter<"TouristSpot"> | Date | string
+    updatedAt?: DateTimeFilter<"TouristSpot"> | Date | string
+    city?: XOR<CityScalarRelationFilter, CityWhereInput>
+    products?: ProductTouristSpotListRelationFilter
+  }
+
+  export type TouristSpotOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    cityId?: SortOrder
+    image?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    city?: CityOrderByWithRelationInput
+    products?: ProductTouristSpotOrderByRelationAggregateInput
+  }
+
+  export type TouristSpotWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    cityId_slug?: TouristSpotCityIdSlugCompoundUniqueInput
+    AND?: TouristSpotWhereInput | TouristSpotWhereInput[]
+    OR?: TouristSpotWhereInput[]
+    NOT?: TouristSpotWhereInput | TouristSpotWhereInput[]
+    name?: StringFilter<"TouristSpot"> | string
+    slug?: StringFilter<"TouristSpot"> | string
+    cityId?: StringFilter<"TouristSpot"> | string
+    image?: StringNullableFilter<"TouristSpot"> | string | null
+    description?: StringNullableFilter<"TouristSpot"> | string | null
+    createdAt?: DateTimeFilter<"TouristSpot"> | Date | string
+    updatedAt?: DateTimeFilter<"TouristSpot"> | Date | string
+    city?: XOR<CityScalarRelationFilter, CityWhereInput>
+    products?: ProductTouristSpotListRelationFilter
+  }, "id" | "cityId_slug">
+
+  export type TouristSpotOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    cityId?: SortOrder
+    image?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TouristSpotCountOrderByAggregateInput
+    _max?: TouristSpotMaxOrderByAggregateInput
+    _min?: TouristSpotMinOrderByAggregateInput
+  }
+
+  export type TouristSpotScalarWhereWithAggregatesInput = {
+    AND?: TouristSpotScalarWhereWithAggregatesInput | TouristSpotScalarWhereWithAggregatesInput[]
+    OR?: TouristSpotScalarWhereWithAggregatesInput[]
+    NOT?: TouristSpotScalarWhereWithAggregatesInput | TouristSpotScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TouristSpot"> | string
+    name?: StringWithAggregatesFilter<"TouristSpot"> | string
+    slug?: StringWithAggregatesFilter<"TouristSpot"> | string
+    cityId?: StringWithAggregatesFilter<"TouristSpot"> | string
+    image?: StringNullableWithAggregatesFilter<"TouristSpot"> | string | null
+    description?: StringNullableWithAggregatesFilter<"TouristSpot"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TouristSpot"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TouristSpot"> | Date | string
+  }
+
+  export type ProductStateWhereInput = {
+    AND?: ProductStateWhereInput | ProductStateWhereInput[]
+    OR?: ProductStateWhereInput[]
+    NOT?: ProductStateWhereInput | ProductStateWhereInput[]
+    productId?: StringFilter<"ProductState"> | string
+    stateId?: StringFilter<"ProductState"> | string
+    order?: IntFilter<"ProductState"> | number
+    isPrimary?: BoolFilter<"ProductState"> | boolean
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    state?: XOR<StateScalarRelationFilter, StateWhereInput>
+  }
+
+  export type ProductStateOrderByWithRelationInput = {
+    productId?: SortOrder
+    stateId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+    product?: ProductOrderByWithRelationInput
+    state?: StateOrderByWithRelationInput
+  }
+
+  export type ProductStateWhereUniqueInput = Prisma.AtLeast<{
+    productId_stateId?: ProductStateProductIdStateIdCompoundUniqueInput
+    AND?: ProductStateWhereInput | ProductStateWhereInput[]
+    OR?: ProductStateWhereInput[]
+    NOT?: ProductStateWhereInput | ProductStateWhereInput[]
+    productId?: StringFilter<"ProductState"> | string
+    stateId?: StringFilter<"ProductState"> | string
+    order?: IntFilter<"ProductState"> | number
+    isPrimary?: BoolFilter<"ProductState"> | boolean
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    state?: XOR<StateScalarRelationFilter, StateWhereInput>
+  }, "productId_stateId">
+
+  export type ProductStateOrderByWithAggregationInput = {
+    productId?: SortOrder
+    stateId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+    _count?: ProductStateCountOrderByAggregateInput
+    _avg?: ProductStateAvgOrderByAggregateInput
+    _max?: ProductStateMaxOrderByAggregateInput
+    _min?: ProductStateMinOrderByAggregateInput
+    _sum?: ProductStateSumOrderByAggregateInput
+  }
+
+  export type ProductStateScalarWhereWithAggregatesInput = {
+    AND?: ProductStateScalarWhereWithAggregatesInput | ProductStateScalarWhereWithAggregatesInput[]
+    OR?: ProductStateScalarWhereWithAggregatesInput[]
+    NOT?: ProductStateScalarWhereWithAggregatesInput | ProductStateScalarWhereWithAggregatesInput[]
+    productId?: StringWithAggregatesFilter<"ProductState"> | string
+    stateId?: StringWithAggregatesFilter<"ProductState"> | string
+    order?: IntWithAggregatesFilter<"ProductState"> | number
+    isPrimary?: BoolWithAggregatesFilter<"ProductState"> | boolean
+  }
+
+  export type ProductCityWhereInput = {
+    AND?: ProductCityWhereInput | ProductCityWhereInput[]
+    OR?: ProductCityWhereInput[]
+    NOT?: ProductCityWhereInput | ProductCityWhereInput[]
+    productId?: StringFilter<"ProductCity"> | string
+    cityId?: StringFilter<"ProductCity"> | string
+    order?: IntFilter<"ProductCity"> | number
+    isPrimary?: BoolFilter<"ProductCity"> | boolean
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    city?: XOR<CityScalarRelationFilter, CityWhereInput>
+  }
+
+  export type ProductCityOrderByWithRelationInput = {
+    productId?: SortOrder
+    cityId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+    product?: ProductOrderByWithRelationInput
+    city?: CityOrderByWithRelationInput
+  }
+
+  export type ProductCityWhereUniqueInput = Prisma.AtLeast<{
+    productId_cityId?: ProductCityProductIdCityIdCompoundUniqueInput
+    AND?: ProductCityWhereInput | ProductCityWhereInput[]
+    OR?: ProductCityWhereInput[]
+    NOT?: ProductCityWhereInput | ProductCityWhereInput[]
+    productId?: StringFilter<"ProductCity"> | string
+    cityId?: StringFilter<"ProductCity"> | string
+    order?: IntFilter<"ProductCity"> | number
+    isPrimary?: BoolFilter<"ProductCity"> | boolean
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    city?: XOR<CityScalarRelationFilter, CityWhereInput>
+  }, "productId_cityId">
+
+  export type ProductCityOrderByWithAggregationInput = {
+    productId?: SortOrder
+    cityId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+    _count?: ProductCityCountOrderByAggregateInput
+    _avg?: ProductCityAvgOrderByAggregateInput
+    _max?: ProductCityMaxOrderByAggregateInput
+    _min?: ProductCityMinOrderByAggregateInput
+    _sum?: ProductCitySumOrderByAggregateInput
+  }
+
+  export type ProductCityScalarWhereWithAggregatesInput = {
+    AND?: ProductCityScalarWhereWithAggregatesInput | ProductCityScalarWhereWithAggregatesInput[]
+    OR?: ProductCityScalarWhereWithAggregatesInput[]
+    NOT?: ProductCityScalarWhereWithAggregatesInput | ProductCityScalarWhereWithAggregatesInput[]
+    productId?: StringWithAggregatesFilter<"ProductCity"> | string
+    cityId?: StringWithAggregatesFilter<"ProductCity"> | string
+    order?: IntWithAggregatesFilter<"ProductCity"> | number
+    isPrimary?: BoolWithAggregatesFilter<"ProductCity"> | boolean
+  }
+
+  export type ProductTouristSpotWhereInput = {
+    AND?: ProductTouristSpotWhereInput | ProductTouristSpotWhereInput[]
+    OR?: ProductTouristSpotWhereInput[]
+    NOT?: ProductTouristSpotWhereInput | ProductTouristSpotWhereInput[]
+    productId?: StringFilter<"ProductTouristSpot"> | string
+    touristSpotId?: StringFilter<"ProductTouristSpot"> | string
+    order?: IntFilter<"ProductTouristSpot"> | number
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    touristSpot?: XOR<TouristSpotScalarRelationFilter, TouristSpotWhereInput>
+  }
+
+  export type ProductTouristSpotOrderByWithRelationInput = {
+    productId?: SortOrder
+    touristSpotId?: SortOrder
+    order?: SortOrder
+    product?: ProductOrderByWithRelationInput
+    touristSpot?: TouristSpotOrderByWithRelationInput
+  }
+
+  export type ProductTouristSpotWhereUniqueInput = Prisma.AtLeast<{
+    productId_touristSpotId?: ProductTouristSpotProductIdTouristSpotIdCompoundUniqueInput
+    AND?: ProductTouristSpotWhereInput | ProductTouristSpotWhereInput[]
+    OR?: ProductTouristSpotWhereInput[]
+    NOT?: ProductTouristSpotWhereInput | ProductTouristSpotWhereInput[]
+    productId?: StringFilter<"ProductTouristSpot"> | string
+    touristSpotId?: StringFilter<"ProductTouristSpot"> | string
+    order?: IntFilter<"ProductTouristSpot"> | number
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    touristSpot?: XOR<TouristSpotScalarRelationFilter, TouristSpotWhereInput>
+  }, "productId_touristSpotId">
+
+  export type ProductTouristSpotOrderByWithAggregationInput = {
+    productId?: SortOrder
+    touristSpotId?: SortOrder
+    order?: SortOrder
+    _count?: ProductTouristSpotCountOrderByAggregateInput
+    _avg?: ProductTouristSpotAvgOrderByAggregateInput
+    _max?: ProductTouristSpotMaxOrderByAggregateInput
+    _min?: ProductTouristSpotMinOrderByAggregateInput
+    _sum?: ProductTouristSpotSumOrderByAggregateInput
+  }
+
+  export type ProductTouristSpotScalarWhereWithAggregatesInput = {
+    AND?: ProductTouristSpotScalarWhereWithAggregatesInput | ProductTouristSpotScalarWhereWithAggregatesInput[]
+    OR?: ProductTouristSpotScalarWhereWithAggregatesInput[]
+    NOT?: ProductTouristSpotScalarWhereWithAggregatesInput | ProductTouristSpotScalarWhereWithAggregatesInput[]
+    productId?: StringWithAggregatesFilter<"ProductTouristSpot"> | string
+    touristSpotId?: StringWithAggregatesFilter<"ProductTouristSpot"> | string
+    order?: IntWithAggregatesFilter<"ProductTouristSpot"> | number
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -10126,12 +18081,17 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     itineraryDays?: ItineraryDayCreateNestedManyWithoutProductInput
     departures?: DepartureDateCreateNestedManyWithoutProductInput
     inclusions?: InclusionCreateNestedManyWithoutProductInput
     gallery?: ProductPhotoCreateNestedOneWithoutProductInput
+    states?: ProductStateCreateNestedManyWithoutProductInput
+    cities?: ProductCityCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateInput = {
@@ -10142,12 +18102,17 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     itineraryDays?: ItineraryDayUncheckedCreateNestedManyWithoutProductInput
     departures?: DepartureDateUncheckedCreateNestedManyWithoutProductInput
     inclusions?: InclusionUncheckedCreateNestedManyWithoutProductInput
     gallery?: ProductPhotoUncheckedCreateNestedOneWithoutProductInput
+    states?: ProductStateUncheckedCreateNestedManyWithoutProductInput
+    cities?: ProductCityUncheckedCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductUpdateInput = {
@@ -10158,12 +18123,17 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     itineraryDays?: ItineraryDayUpdateManyWithoutProductNestedInput
     departures?: DepartureDateUpdateManyWithoutProductNestedInput
     inclusions?: InclusionUpdateManyWithoutProductNestedInput
     gallery?: ProductPhotoUpdateOneWithoutProductNestedInput
+    states?: ProductStateUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateInput = {
@@ -10174,12 +18144,17 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     itineraryDays?: ItineraryDayUncheckedUpdateManyWithoutProductNestedInput
     departures?: DepartureDateUncheckedUpdateManyWithoutProductNestedInput
     inclusions?: InclusionUncheckedUpdateManyWithoutProductNestedInput
     gallery?: ProductPhotoUncheckedUpdateOneWithoutProductNestedInput
+    states?: ProductStateUncheckedUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUncheckedUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateManyInput = {
@@ -10190,6 +18165,8 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -10202,6 +18179,8 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -10214,6 +18193,8 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -10466,6 +18447,382 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type StateCreateInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cities?: CityCreateNestedManyWithoutStateInput
+    products?: ProductStateCreateNestedManyWithoutStateInput
+  }
+
+  export type StateUncheckedCreateInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cities?: CityUncheckedCreateNestedManyWithoutStateInput
+    products?: ProductStateUncheckedCreateNestedManyWithoutStateInput
+  }
+
+  export type StateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cities?: CityUpdateManyWithoutStateNestedInput
+    products?: ProductStateUpdateManyWithoutStateNestedInput
+  }
+
+  export type StateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cities?: CityUncheckedUpdateManyWithoutStateNestedInput
+    products?: ProductStateUncheckedUpdateManyWithoutStateNestedInput
+  }
+
+  export type StateCreateManyInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type StateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CityCreateInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    state: StateCreateNestedOneWithoutCitiesInput
+    spots?: TouristSpotCreateNestedManyWithoutCityInput
+    products?: ProductCityCreateNestedManyWithoutCityInput
+  }
+
+  export type CityUncheckedCreateInput = {
+    id?: string
+    name: string
+    slug: string
+    stateId: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    spots?: TouristSpotUncheckedCreateNestedManyWithoutCityInput
+    products?: ProductCityUncheckedCreateNestedManyWithoutCityInput
+  }
+
+  export type CityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    state?: StateUpdateOneRequiredWithoutCitiesNestedInput
+    spots?: TouristSpotUpdateManyWithoutCityNestedInput
+    products?: ProductCityUpdateManyWithoutCityNestedInput
+  }
+
+  export type CityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    stateId?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spots?: TouristSpotUncheckedUpdateManyWithoutCityNestedInput
+    products?: ProductCityUncheckedUpdateManyWithoutCityNestedInput
+  }
+
+  export type CityCreateManyInput = {
+    id?: string
+    name: string
+    slug: string
+    stateId: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    stateId?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TouristSpotCreateInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    city: CityCreateNestedOneWithoutSpotsInput
+    products?: ProductTouristSpotCreateNestedManyWithoutTouristSpotInput
+  }
+
+  export type TouristSpotUncheckedCreateInput = {
+    id?: string
+    name: string
+    slug: string
+    cityId: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: ProductTouristSpotUncheckedCreateNestedManyWithoutTouristSpotInput
+  }
+
+  export type TouristSpotUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    city?: CityUpdateOneRequiredWithoutSpotsNestedInput
+    products?: ProductTouristSpotUpdateManyWithoutTouristSpotNestedInput
+  }
+
+  export type TouristSpotUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cityId?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: ProductTouristSpotUncheckedUpdateManyWithoutTouristSpotNestedInput
+  }
+
+  export type TouristSpotCreateManyInput = {
+    id?: string
+    name: string
+    slug: string
+    cityId: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TouristSpotUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TouristSpotUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cityId?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStateCreateInput = {
+    order?: number
+    isPrimary?: boolean
+    product: ProductCreateNestedOneWithoutStatesInput
+    state: StateCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductStateUncheckedCreateInput = {
+    productId: string
+    stateId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductStateUpdateInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    product?: ProductUpdateOneRequiredWithoutStatesNestedInput
+    state?: StateUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type ProductStateUncheckedUpdateInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    stateId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductStateCreateManyInput = {
+    productId: string
+    stateId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductStateUpdateManyMutationInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductStateUncheckedUpdateManyInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    stateId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductCityCreateInput = {
+    order?: number
+    isPrimary?: boolean
+    product: ProductCreateNestedOneWithoutCitiesInput
+    city: CityCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductCityUncheckedCreateInput = {
+    productId: string
+    cityId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductCityUpdateInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    product?: ProductUpdateOneRequiredWithoutCitiesNestedInput
+    city?: CityUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type ProductCityUncheckedUpdateInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    cityId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductCityCreateManyInput = {
+    productId: string
+    cityId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductCityUpdateManyMutationInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductCityUncheckedUpdateManyInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    cityId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductTouristSpotCreateInput = {
+    order?: number
+    product: ProductCreateNestedOneWithoutTouristSpotsInput
+    touristSpot: TouristSpotCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductTouristSpotUncheckedCreateInput = {
+    productId: string
+    touristSpotId: string
+    order?: number
+  }
+
+  export type ProductTouristSpotUpdateInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    product?: ProductUpdateOneRequiredWithoutTouristSpotsNestedInput
+    touristSpot?: TouristSpotUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type ProductTouristSpotUncheckedUpdateInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    touristSpotId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductTouristSpotCreateManyInput = {
+    productId: string
+    touristSpotId: string
+    order?: number
+  }
+
+  export type ProductTouristSpotUpdateManyMutationInput = {
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductTouristSpotUncheckedUpdateManyInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    touristSpotId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -10706,6 +19063,17 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type ItineraryDayListRelationFilter = {
     every?: ItineraryDayWhereInput
     some?: ItineraryDayWhereInput
@@ -10729,6 +19097,24 @@ export namespace Prisma {
     isNot?: ProductPhotoWhereInput | null
   }
 
+  export type ProductStateListRelationFilter = {
+    every?: ProductStateWhereInput
+    some?: ProductStateWhereInput
+    none?: ProductStateWhereInput
+  }
+
+  export type ProductCityListRelationFilter = {
+    every?: ProductCityWhereInput
+    some?: ProductCityWhereInput
+    none?: ProductCityWhereInput
+  }
+
+  export type ProductTouristSpotListRelationFilter = {
+    every?: ProductTouristSpotWhereInput
+    some?: ProductTouristSpotWhereInput
+    none?: ProductTouristSpotWhereInput
+  }
+
   export type ItineraryDayOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -10741,6 +19127,18 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type ProductStateOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductCityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductTouristSpotOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ProductCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
@@ -10749,6 +19147,8 @@ export namespace Prisma {
     heroImage?: SortOrder
     durationDays?: SortOrder
     packagePrice?: SortOrder
+    offerPrice?: SortOrder
+    isQuickGetaway?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -10756,6 +19156,7 @@ export namespace Prisma {
   export type ProductAvgOrderByAggregateInput = {
     durationDays?: SortOrder
     packagePrice?: SortOrder
+    offerPrice?: SortOrder
   }
 
   export type ProductMaxOrderByAggregateInput = {
@@ -10766,6 +19167,8 @@ export namespace Prisma {
     heroImage?: SortOrder
     durationDays?: SortOrder
     packagePrice?: SortOrder
+    offerPrice?: SortOrder
+    isQuickGetaway?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -10778,6 +19181,8 @@ export namespace Prisma {
     heroImage?: SortOrder
     durationDays?: SortOrder
     packagePrice?: SortOrder
+    offerPrice?: SortOrder
+    isQuickGetaway?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -10785,6 +19190,7 @@ export namespace Prisma {
   export type ProductSumOrderByAggregateInput = {
     durationDays?: SortOrder
     packagePrice?: SortOrder
+    offerPrice?: SortOrder
   }
 
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -10801,6 +19207,22 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type ProductScalarRelationFilter = {
@@ -10951,6 +19373,246 @@ export namespace Prisma {
     _max?: NestedEnumInclusionTypeFilter<$PrismaModel>
   }
 
+  export type CityListRelationFilter = {
+    every?: CityWhereInput
+    some?: CityWhereInput
+    none?: CityWhereInput
+  }
+
+  export type CityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StateCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type StateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type StateMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type StateScalarRelationFilter = {
+    is?: StateWhereInput
+    isNot?: StateWhereInput
+  }
+
+  export type TouristSpotListRelationFilter = {
+    every?: TouristSpotWhereInput
+    some?: TouristSpotWhereInput
+    none?: TouristSpotWhereInput
+  }
+
+  export type TouristSpotOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CityStateIdSlugCompoundUniqueInput = {
+    stateId: string
+    slug: string
+  }
+
+  export type CityCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    stateId?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    stateId?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CityMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    stateId?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CityScalarRelationFilter = {
+    is?: CityWhereInput
+    isNot?: CityWhereInput
+  }
+
+  export type TouristSpotCityIdSlugCompoundUniqueInput = {
+    cityId: string
+    slug: string
+  }
+
+  export type TouristSpotCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    cityId?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TouristSpotMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    cityId?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TouristSpotMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    cityId?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductStateProductIdStateIdCompoundUniqueInput = {
+    productId: string
+    stateId: string
+  }
+
+  export type ProductStateCountOrderByAggregateInput = {
+    productId?: SortOrder
+    stateId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type ProductStateAvgOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
+  export type ProductStateMaxOrderByAggregateInput = {
+    productId?: SortOrder
+    stateId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type ProductStateMinOrderByAggregateInput = {
+    productId?: SortOrder
+    stateId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type ProductStateSumOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
+  export type ProductCityProductIdCityIdCompoundUniqueInput = {
+    productId: string
+    cityId: string
+  }
+
+  export type ProductCityCountOrderByAggregateInput = {
+    productId?: SortOrder
+    cityId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type ProductCityAvgOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
+  export type ProductCityMaxOrderByAggregateInput = {
+    productId?: SortOrder
+    cityId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type ProductCityMinOrderByAggregateInput = {
+    productId?: SortOrder
+    cityId?: SortOrder
+    order?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type ProductCitySumOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
+  export type TouristSpotScalarRelationFilter = {
+    is?: TouristSpotWhereInput
+    isNot?: TouristSpotWhereInput
+  }
+
+  export type ProductTouristSpotProductIdTouristSpotIdCompoundUniqueInput = {
+    productId: string
+    touristSpotId: string
+  }
+
+  export type ProductTouristSpotCountOrderByAggregateInput = {
+    productId?: SortOrder
+    touristSpotId?: SortOrder
+    order?: SortOrder
+  }
+
+  export type ProductTouristSpotAvgOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
+  export type ProductTouristSpotMaxOrderByAggregateInput = {
+    productId?: SortOrder
+    touristSpotId?: SortOrder
+    order?: SortOrder
+  }
+
+  export type ProductTouristSpotMinOrderByAggregateInput = {
+    productId?: SortOrder
+    touristSpotId?: SortOrder
+    order?: SortOrder
+  }
+
+  export type ProductTouristSpotSumOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -11006,6 +19668,27 @@ export namespace Prisma {
     connect?: ProductPhotoWhereUniqueInput
   }
 
+  export type ProductStateCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductStateCreateWithoutProductInput, ProductStateUncheckedCreateWithoutProductInput> | ProductStateCreateWithoutProductInput[] | ProductStateUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStateCreateOrConnectWithoutProductInput | ProductStateCreateOrConnectWithoutProductInput[]
+    createMany?: ProductStateCreateManyProductInputEnvelope
+    connect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+  }
+
+  export type ProductCityCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductCityCreateWithoutProductInput, ProductCityUncheckedCreateWithoutProductInput> | ProductCityCreateWithoutProductInput[] | ProductCityUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductCityCreateOrConnectWithoutProductInput | ProductCityCreateOrConnectWithoutProductInput[]
+    createMany?: ProductCityCreateManyProductInputEnvelope
+    connect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+  }
+
+  export type ProductTouristSpotCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductTouristSpotCreateWithoutProductInput, ProductTouristSpotUncheckedCreateWithoutProductInput> | ProductTouristSpotCreateWithoutProductInput[] | ProductTouristSpotUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductTouristSpotCreateOrConnectWithoutProductInput | ProductTouristSpotCreateOrConnectWithoutProductInput[]
+    createMany?: ProductTouristSpotCreateManyProductInputEnvelope
+    connect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+  }
+
   export type ItineraryDayUncheckedCreateNestedManyWithoutProductInput = {
     create?: XOR<ItineraryDayCreateWithoutProductInput, ItineraryDayUncheckedCreateWithoutProductInput> | ItineraryDayCreateWithoutProductInput[] | ItineraryDayUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ItineraryDayCreateOrConnectWithoutProductInput | ItineraryDayCreateOrConnectWithoutProductInput[]
@@ -11033,8 +19716,37 @@ export namespace Prisma {
     connect?: ProductPhotoWhereUniqueInput
   }
 
+  export type ProductStateUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductStateCreateWithoutProductInput, ProductStateUncheckedCreateWithoutProductInput> | ProductStateCreateWithoutProductInput[] | ProductStateUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStateCreateOrConnectWithoutProductInput | ProductStateCreateOrConnectWithoutProductInput[]
+    createMany?: ProductStateCreateManyProductInputEnvelope
+    connect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+  }
+
+  export type ProductCityUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductCityCreateWithoutProductInput, ProductCityUncheckedCreateWithoutProductInput> | ProductCityCreateWithoutProductInput[] | ProductCityUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductCityCreateOrConnectWithoutProductInput | ProductCityCreateOrConnectWithoutProductInput[]
+    createMany?: ProductCityCreateManyProductInputEnvelope
+    connect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+  }
+
+  export type ProductTouristSpotUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductTouristSpotCreateWithoutProductInput, ProductTouristSpotUncheckedCreateWithoutProductInput> | ProductTouristSpotCreateWithoutProductInput[] | ProductTouristSpotUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductTouristSpotCreateOrConnectWithoutProductInput | ProductTouristSpotCreateOrConnectWithoutProductInput[]
+    createMany?: ProductTouristSpotCreateManyProductInputEnvelope
+    connect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+  }
+
   export type DecimalFieldUpdateOperationsInput = {
     set?: Decimal | DecimalJsLike | number | string
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
     increment?: Decimal | DecimalJsLike | number | string
     decrement?: Decimal | DecimalJsLike | number | string
     multiply?: Decimal | DecimalJsLike | number | string
@@ -11093,6 +19805,48 @@ export namespace Prisma {
     update?: XOR<XOR<ProductPhotoUpdateToOneWithWhereWithoutProductInput, ProductPhotoUpdateWithoutProductInput>, ProductPhotoUncheckedUpdateWithoutProductInput>
   }
 
+  export type ProductStateUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductStateCreateWithoutProductInput, ProductStateUncheckedCreateWithoutProductInput> | ProductStateCreateWithoutProductInput[] | ProductStateUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStateCreateOrConnectWithoutProductInput | ProductStateCreateOrConnectWithoutProductInput[]
+    upsert?: ProductStateUpsertWithWhereUniqueWithoutProductInput | ProductStateUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductStateCreateManyProductInputEnvelope
+    set?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    disconnect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    delete?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    connect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    update?: ProductStateUpdateWithWhereUniqueWithoutProductInput | ProductStateUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductStateUpdateManyWithWhereWithoutProductInput | ProductStateUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductStateScalarWhereInput | ProductStateScalarWhereInput[]
+  }
+
+  export type ProductCityUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductCityCreateWithoutProductInput, ProductCityUncheckedCreateWithoutProductInput> | ProductCityCreateWithoutProductInput[] | ProductCityUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductCityCreateOrConnectWithoutProductInput | ProductCityCreateOrConnectWithoutProductInput[]
+    upsert?: ProductCityUpsertWithWhereUniqueWithoutProductInput | ProductCityUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductCityCreateManyProductInputEnvelope
+    set?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    disconnect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    delete?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    connect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    update?: ProductCityUpdateWithWhereUniqueWithoutProductInput | ProductCityUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductCityUpdateManyWithWhereWithoutProductInput | ProductCityUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductCityScalarWhereInput | ProductCityScalarWhereInput[]
+  }
+
+  export type ProductTouristSpotUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductTouristSpotCreateWithoutProductInput, ProductTouristSpotUncheckedCreateWithoutProductInput> | ProductTouristSpotCreateWithoutProductInput[] | ProductTouristSpotUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductTouristSpotCreateOrConnectWithoutProductInput | ProductTouristSpotCreateOrConnectWithoutProductInput[]
+    upsert?: ProductTouristSpotUpsertWithWhereUniqueWithoutProductInput | ProductTouristSpotUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductTouristSpotCreateManyProductInputEnvelope
+    set?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    disconnect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    delete?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    connect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    update?: ProductTouristSpotUpdateWithWhereUniqueWithoutProductInput | ProductTouristSpotUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductTouristSpotUpdateManyWithWhereWithoutProductInput | ProductTouristSpotUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductTouristSpotScalarWhereInput | ProductTouristSpotScalarWhereInput[]
+  }
+
   export type ItineraryDayUncheckedUpdateManyWithoutProductNestedInput = {
     create?: XOR<ItineraryDayCreateWithoutProductInput, ItineraryDayUncheckedCreateWithoutProductInput> | ItineraryDayCreateWithoutProductInput[] | ItineraryDayUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ItineraryDayCreateOrConnectWithoutProductInput | ItineraryDayCreateOrConnectWithoutProductInput[]
@@ -11143,6 +19897,48 @@ export namespace Prisma {
     delete?: ProductPhotoWhereInput | boolean
     connect?: ProductPhotoWhereUniqueInput
     update?: XOR<XOR<ProductPhotoUpdateToOneWithWhereWithoutProductInput, ProductPhotoUpdateWithoutProductInput>, ProductPhotoUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductStateUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductStateCreateWithoutProductInput, ProductStateUncheckedCreateWithoutProductInput> | ProductStateCreateWithoutProductInput[] | ProductStateUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStateCreateOrConnectWithoutProductInput | ProductStateCreateOrConnectWithoutProductInput[]
+    upsert?: ProductStateUpsertWithWhereUniqueWithoutProductInput | ProductStateUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductStateCreateManyProductInputEnvelope
+    set?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    disconnect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    delete?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    connect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    update?: ProductStateUpdateWithWhereUniqueWithoutProductInput | ProductStateUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductStateUpdateManyWithWhereWithoutProductInput | ProductStateUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductStateScalarWhereInput | ProductStateScalarWhereInput[]
+  }
+
+  export type ProductCityUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductCityCreateWithoutProductInput, ProductCityUncheckedCreateWithoutProductInput> | ProductCityCreateWithoutProductInput[] | ProductCityUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductCityCreateOrConnectWithoutProductInput | ProductCityCreateOrConnectWithoutProductInput[]
+    upsert?: ProductCityUpsertWithWhereUniqueWithoutProductInput | ProductCityUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductCityCreateManyProductInputEnvelope
+    set?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    disconnect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    delete?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    connect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    update?: ProductCityUpdateWithWhereUniqueWithoutProductInput | ProductCityUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductCityUpdateManyWithWhereWithoutProductInput | ProductCityUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductCityScalarWhereInput | ProductCityScalarWhereInput[]
+  }
+
+  export type ProductTouristSpotUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductTouristSpotCreateWithoutProductInput, ProductTouristSpotUncheckedCreateWithoutProductInput> | ProductTouristSpotCreateWithoutProductInput[] | ProductTouristSpotUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductTouristSpotCreateOrConnectWithoutProductInput | ProductTouristSpotCreateOrConnectWithoutProductInput[]
+    upsert?: ProductTouristSpotUpsertWithWhereUniqueWithoutProductInput | ProductTouristSpotUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductTouristSpotCreateManyProductInputEnvelope
+    set?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    disconnect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    delete?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    connect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    update?: ProductTouristSpotUpdateWithWhereUniqueWithoutProductInput | ProductTouristSpotUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductTouristSpotUpdateManyWithWhereWithoutProductInput | ProductTouristSpotUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductTouristSpotScalarWhereInput | ProductTouristSpotScalarWhereInput[]
   }
 
   export type ProductCreateNestedOneWithoutGalleryInput = {
@@ -11203,6 +19999,328 @@ export namespace Prisma {
     upsert?: ProductUpsertWithoutInclusionsInput
     connect?: ProductWhereUniqueInput
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutInclusionsInput, ProductUpdateWithoutInclusionsInput>, ProductUncheckedUpdateWithoutInclusionsInput>
+  }
+
+  export type CityCreateNestedManyWithoutStateInput = {
+    create?: XOR<CityCreateWithoutStateInput, CityUncheckedCreateWithoutStateInput> | CityCreateWithoutStateInput[] | CityUncheckedCreateWithoutStateInput[]
+    connectOrCreate?: CityCreateOrConnectWithoutStateInput | CityCreateOrConnectWithoutStateInput[]
+    createMany?: CityCreateManyStateInputEnvelope
+    connect?: CityWhereUniqueInput | CityWhereUniqueInput[]
+  }
+
+  export type ProductStateCreateNestedManyWithoutStateInput = {
+    create?: XOR<ProductStateCreateWithoutStateInput, ProductStateUncheckedCreateWithoutStateInput> | ProductStateCreateWithoutStateInput[] | ProductStateUncheckedCreateWithoutStateInput[]
+    connectOrCreate?: ProductStateCreateOrConnectWithoutStateInput | ProductStateCreateOrConnectWithoutStateInput[]
+    createMany?: ProductStateCreateManyStateInputEnvelope
+    connect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+  }
+
+  export type CityUncheckedCreateNestedManyWithoutStateInput = {
+    create?: XOR<CityCreateWithoutStateInput, CityUncheckedCreateWithoutStateInput> | CityCreateWithoutStateInput[] | CityUncheckedCreateWithoutStateInput[]
+    connectOrCreate?: CityCreateOrConnectWithoutStateInput | CityCreateOrConnectWithoutStateInput[]
+    createMany?: CityCreateManyStateInputEnvelope
+    connect?: CityWhereUniqueInput | CityWhereUniqueInput[]
+  }
+
+  export type ProductStateUncheckedCreateNestedManyWithoutStateInput = {
+    create?: XOR<ProductStateCreateWithoutStateInput, ProductStateUncheckedCreateWithoutStateInput> | ProductStateCreateWithoutStateInput[] | ProductStateUncheckedCreateWithoutStateInput[]
+    connectOrCreate?: ProductStateCreateOrConnectWithoutStateInput | ProductStateCreateOrConnectWithoutStateInput[]
+    createMany?: ProductStateCreateManyStateInputEnvelope
+    connect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+  }
+
+  export type CityUpdateManyWithoutStateNestedInput = {
+    create?: XOR<CityCreateWithoutStateInput, CityUncheckedCreateWithoutStateInput> | CityCreateWithoutStateInput[] | CityUncheckedCreateWithoutStateInput[]
+    connectOrCreate?: CityCreateOrConnectWithoutStateInput | CityCreateOrConnectWithoutStateInput[]
+    upsert?: CityUpsertWithWhereUniqueWithoutStateInput | CityUpsertWithWhereUniqueWithoutStateInput[]
+    createMany?: CityCreateManyStateInputEnvelope
+    set?: CityWhereUniqueInput | CityWhereUniqueInput[]
+    disconnect?: CityWhereUniqueInput | CityWhereUniqueInput[]
+    delete?: CityWhereUniqueInput | CityWhereUniqueInput[]
+    connect?: CityWhereUniqueInput | CityWhereUniqueInput[]
+    update?: CityUpdateWithWhereUniqueWithoutStateInput | CityUpdateWithWhereUniqueWithoutStateInput[]
+    updateMany?: CityUpdateManyWithWhereWithoutStateInput | CityUpdateManyWithWhereWithoutStateInput[]
+    deleteMany?: CityScalarWhereInput | CityScalarWhereInput[]
+  }
+
+  export type ProductStateUpdateManyWithoutStateNestedInput = {
+    create?: XOR<ProductStateCreateWithoutStateInput, ProductStateUncheckedCreateWithoutStateInput> | ProductStateCreateWithoutStateInput[] | ProductStateUncheckedCreateWithoutStateInput[]
+    connectOrCreate?: ProductStateCreateOrConnectWithoutStateInput | ProductStateCreateOrConnectWithoutStateInput[]
+    upsert?: ProductStateUpsertWithWhereUniqueWithoutStateInput | ProductStateUpsertWithWhereUniqueWithoutStateInput[]
+    createMany?: ProductStateCreateManyStateInputEnvelope
+    set?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    disconnect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    delete?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    connect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    update?: ProductStateUpdateWithWhereUniqueWithoutStateInput | ProductStateUpdateWithWhereUniqueWithoutStateInput[]
+    updateMany?: ProductStateUpdateManyWithWhereWithoutStateInput | ProductStateUpdateManyWithWhereWithoutStateInput[]
+    deleteMany?: ProductStateScalarWhereInput | ProductStateScalarWhereInput[]
+  }
+
+  export type CityUncheckedUpdateManyWithoutStateNestedInput = {
+    create?: XOR<CityCreateWithoutStateInput, CityUncheckedCreateWithoutStateInput> | CityCreateWithoutStateInput[] | CityUncheckedCreateWithoutStateInput[]
+    connectOrCreate?: CityCreateOrConnectWithoutStateInput | CityCreateOrConnectWithoutStateInput[]
+    upsert?: CityUpsertWithWhereUniqueWithoutStateInput | CityUpsertWithWhereUniqueWithoutStateInput[]
+    createMany?: CityCreateManyStateInputEnvelope
+    set?: CityWhereUniqueInput | CityWhereUniqueInput[]
+    disconnect?: CityWhereUniqueInput | CityWhereUniqueInput[]
+    delete?: CityWhereUniqueInput | CityWhereUniqueInput[]
+    connect?: CityWhereUniqueInput | CityWhereUniqueInput[]
+    update?: CityUpdateWithWhereUniqueWithoutStateInput | CityUpdateWithWhereUniqueWithoutStateInput[]
+    updateMany?: CityUpdateManyWithWhereWithoutStateInput | CityUpdateManyWithWhereWithoutStateInput[]
+    deleteMany?: CityScalarWhereInput | CityScalarWhereInput[]
+  }
+
+  export type ProductStateUncheckedUpdateManyWithoutStateNestedInput = {
+    create?: XOR<ProductStateCreateWithoutStateInput, ProductStateUncheckedCreateWithoutStateInput> | ProductStateCreateWithoutStateInput[] | ProductStateUncheckedCreateWithoutStateInput[]
+    connectOrCreate?: ProductStateCreateOrConnectWithoutStateInput | ProductStateCreateOrConnectWithoutStateInput[]
+    upsert?: ProductStateUpsertWithWhereUniqueWithoutStateInput | ProductStateUpsertWithWhereUniqueWithoutStateInput[]
+    createMany?: ProductStateCreateManyStateInputEnvelope
+    set?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    disconnect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    delete?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    connect?: ProductStateWhereUniqueInput | ProductStateWhereUniqueInput[]
+    update?: ProductStateUpdateWithWhereUniqueWithoutStateInput | ProductStateUpdateWithWhereUniqueWithoutStateInput[]
+    updateMany?: ProductStateUpdateManyWithWhereWithoutStateInput | ProductStateUpdateManyWithWhereWithoutStateInput[]
+    deleteMany?: ProductStateScalarWhereInput | ProductStateScalarWhereInput[]
+  }
+
+  export type StateCreateNestedOneWithoutCitiesInput = {
+    create?: XOR<StateCreateWithoutCitiesInput, StateUncheckedCreateWithoutCitiesInput>
+    connectOrCreate?: StateCreateOrConnectWithoutCitiesInput
+    connect?: StateWhereUniqueInput
+  }
+
+  export type TouristSpotCreateNestedManyWithoutCityInput = {
+    create?: XOR<TouristSpotCreateWithoutCityInput, TouristSpotUncheckedCreateWithoutCityInput> | TouristSpotCreateWithoutCityInput[] | TouristSpotUncheckedCreateWithoutCityInput[]
+    connectOrCreate?: TouristSpotCreateOrConnectWithoutCityInput | TouristSpotCreateOrConnectWithoutCityInput[]
+    createMany?: TouristSpotCreateManyCityInputEnvelope
+    connect?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+  }
+
+  export type ProductCityCreateNestedManyWithoutCityInput = {
+    create?: XOR<ProductCityCreateWithoutCityInput, ProductCityUncheckedCreateWithoutCityInput> | ProductCityCreateWithoutCityInput[] | ProductCityUncheckedCreateWithoutCityInput[]
+    connectOrCreate?: ProductCityCreateOrConnectWithoutCityInput | ProductCityCreateOrConnectWithoutCityInput[]
+    createMany?: ProductCityCreateManyCityInputEnvelope
+    connect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+  }
+
+  export type TouristSpotUncheckedCreateNestedManyWithoutCityInput = {
+    create?: XOR<TouristSpotCreateWithoutCityInput, TouristSpotUncheckedCreateWithoutCityInput> | TouristSpotCreateWithoutCityInput[] | TouristSpotUncheckedCreateWithoutCityInput[]
+    connectOrCreate?: TouristSpotCreateOrConnectWithoutCityInput | TouristSpotCreateOrConnectWithoutCityInput[]
+    createMany?: TouristSpotCreateManyCityInputEnvelope
+    connect?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+  }
+
+  export type ProductCityUncheckedCreateNestedManyWithoutCityInput = {
+    create?: XOR<ProductCityCreateWithoutCityInput, ProductCityUncheckedCreateWithoutCityInput> | ProductCityCreateWithoutCityInput[] | ProductCityUncheckedCreateWithoutCityInput[]
+    connectOrCreate?: ProductCityCreateOrConnectWithoutCityInput | ProductCityCreateOrConnectWithoutCityInput[]
+    createMany?: ProductCityCreateManyCityInputEnvelope
+    connect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+  }
+
+  export type StateUpdateOneRequiredWithoutCitiesNestedInput = {
+    create?: XOR<StateCreateWithoutCitiesInput, StateUncheckedCreateWithoutCitiesInput>
+    connectOrCreate?: StateCreateOrConnectWithoutCitiesInput
+    upsert?: StateUpsertWithoutCitiesInput
+    connect?: StateWhereUniqueInput
+    update?: XOR<XOR<StateUpdateToOneWithWhereWithoutCitiesInput, StateUpdateWithoutCitiesInput>, StateUncheckedUpdateWithoutCitiesInput>
+  }
+
+  export type TouristSpotUpdateManyWithoutCityNestedInput = {
+    create?: XOR<TouristSpotCreateWithoutCityInput, TouristSpotUncheckedCreateWithoutCityInput> | TouristSpotCreateWithoutCityInput[] | TouristSpotUncheckedCreateWithoutCityInput[]
+    connectOrCreate?: TouristSpotCreateOrConnectWithoutCityInput | TouristSpotCreateOrConnectWithoutCityInput[]
+    upsert?: TouristSpotUpsertWithWhereUniqueWithoutCityInput | TouristSpotUpsertWithWhereUniqueWithoutCityInput[]
+    createMany?: TouristSpotCreateManyCityInputEnvelope
+    set?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+    disconnect?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+    delete?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+    connect?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+    update?: TouristSpotUpdateWithWhereUniqueWithoutCityInput | TouristSpotUpdateWithWhereUniqueWithoutCityInput[]
+    updateMany?: TouristSpotUpdateManyWithWhereWithoutCityInput | TouristSpotUpdateManyWithWhereWithoutCityInput[]
+    deleteMany?: TouristSpotScalarWhereInput | TouristSpotScalarWhereInput[]
+  }
+
+  export type ProductCityUpdateManyWithoutCityNestedInput = {
+    create?: XOR<ProductCityCreateWithoutCityInput, ProductCityUncheckedCreateWithoutCityInput> | ProductCityCreateWithoutCityInput[] | ProductCityUncheckedCreateWithoutCityInput[]
+    connectOrCreate?: ProductCityCreateOrConnectWithoutCityInput | ProductCityCreateOrConnectWithoutCityInput[]
+    upsert?: ProductCityUpsertWithWhereUniqueWithoutCityInput | ProductCityUpsertWithWhereUniqueWithoutCityInput[]
+    createMany?: ProductCityCreateManyCityInputEnvelope
+    set?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    disconnect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    delete?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    connect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    update?: ProductCityUpdateWithWhereUniqueWithoutCityInput | ProductCityUpdateWithWhereUniqueWithoutCityInput[]
+    updateMany?: ProductCityUpdateManyWithWhereWithoutCityInput | ProductCityUpdateManyWithWhereWithoutCityInput[]
+    deleteMany?: ProductCityScalarWhereInput | ProductCityScalarWhereInput[]
+  }
+
+  export type TouristSpotUncheckedUpdateManyWithoutCityNestedInput = {
+    create?: XOR<TouristSpotCreateWithoutCityInput, TouristSpotUncheckedCreateWithoutCityInput> | TouristSpotCreateWithoutCityInput[] | TouristSpotUncheckedCreateWithoutCityInput[]
+    connectOrCreate?: TouristSpotCreateOrConnectWithoutCityInput | TouristSpotCreateOrConnectWithoutCityInput[]
+    upsert?: TouristSpotUpsertWithWhereUniqueWithoutCityInput | TouristSpotUpsertWithWhereUniqueWithoutCityInput[]
+    createMany?: TouristSpotCreateManyCityInputEnvelope
+    set?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+    disconnect?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+    delete?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+    connect?: TouristSpotWhereUniqueInput | TouristSpotWhereUniqueInput[]
+    update?: TouristSpotUpdateWithWhereUniqueWithoutCityInput | TouristSpotUpdateWithWhereUniqueWithoutCityInput[]
+    updateMany?: TouristSpotUpdateManyWithWhereWithoutCityInput | TouristSpotUpdateManyWithWhereWithoutCityInput[]
+    deleteMany?: TouristSpotScalarWhereInput | TouristSpotScalarWhereInput[]
+  }
+
+  export type ProductCityUncheckedUpdateManyWithoutCityNestedInput = {
+    create?: XOR<ProductCityCreateWithoutCityInput, ProductCityUncheckedCreateWithoutCityInput> | ProductCityCreateWithoutCityInput[] | ProductCityUncheckedCreateWithoutCityInput[]
+    connectOrCreate?: ProductCityCreateOrConnectWithoutCityInput | ProductCityCreateOrConnectWithoutCityInput[]
+    upsert?: ProductCityUpsertWithWhereUniqueWithoutCityInput | ProductCityUpsertWithWhereUniqueWithoutCityInput[]
+    createMany?: ProductCityCreateManyCityInputEnvelope
+    set?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    disconnect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    delete?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    connect?: ProductCityWhereUniqueInput | ProductCityWhereUniqueInput[]
+    update?: ProductCityUpdateWithWhereUniqueWithoutCityInput | ProductCityUpdateWithWhereUniqueWithoutCityInput[]
+    updateMany?: ProductCityUpdateManyWithWhereWithoutCityInput | ProductCityUpdateManyWithWhereWithoutCityInput[]
+    deleteMany?: ProductCityScalarWhereInput | ProductCityScalarWhereInput[]
+  }
+
+  export type CityCreateNestedOneWithoutSpotsInput = {
+    create?: XOR<CityCreateWithoutSpotsInput, CityUncheckedCreateWithoutSpotsInput>
+    connectOrCreate?: CityCreateOrConnectWithoutSpotsInput
+    connect?: CityWhereUniqueInput
+  }
+
+  export type ProductTouristSpotCreateNestedManyWithoutTouristSpotInput = {
+    create?: XOR<ProductTouristSpotCreateWithoutTouristSpotInput, ProductTouristSpotUncheckedCreateWithoutTouristSpotInput> | ProductTouristSpotCreateWithoutTouristSpotInput[] | ProductTouristSpotUncheckedCreateWithoutTouristSpotInput[]
+    connectOrCreate?: ProductTouristSpotCreateOrConnectWithoutTouristSpotInput | ProductTouristSpotCreateOrConnectWithoutTouristSpotInput[]
+    createMany?: ProductTouristSpotCreateManyTouristSpotInputEnvelope
+    connect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+  }
+
+  export type ProductTouristSpotUncheckedCreateNestedManyWithoutTouristSpotInput = {
+    create?: XOR<ProductTouristSpotCreateWithoutTouristSpotInput, ProductTouristSpotUncheckedCreateWithoutTouristSpotInput> | ProductTouristSpotCreateWithoutTouristSpotInput[] | ProductTouristSpotUncheckedCreateWithoutTouristSpotInput[]
+    connectOrCreate?: ProductTouristSpotCreateOrConnectWithoutTouristSpotInput | ProductTouristSpotCreateOrConnectWithoutTouristSpotInput[]
+    createMany?: ProductTouristSpotCreateManyTouristSpotInputEnvelope
+    connect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+  }
+
+  export type CityUpdateOneRequiredWithoutSpotsNestedInput = {
+    create?: XOR<CityCreateWithoutSpotsInput, CityUncheckedCreateWithoutSpotsInput>
+    connectOrCreate?: CityCreateOrConnectWithoutSpotsInput
+    upsert?: CityUpsertWithoutSpotsInput
+    connect?: CityWhereUniqueInput
+    update?: XOR<XOR<CityUpdateToOneWithWhereWithoutSpotsInput, CityUpdateWithoutSpotsInput>, CityUncheckedUpdateWithoutSpotsInput>
+  }
+
+  export type ProductTouristSpotUpdateManyWithoutTouristSpotNestedInput = {
+    create?: XOR<ProductTouristSpotCreateWithoutTouristSpotInput, ProductTouristSpotUncheckedCreateWithoutTouristSpotInput> | ProductTouristSpotCreateWithoutTouristSpotInput[] | ProductTouristSpotUncheckedCreateWithoutTouristSpotInput[]
+    connectOrCreate?: ProductTouristSpotCreateOrConnectWithoutTouristSpotInput | ProductTouristSpotCreateOrConnectWithoutTouristSpotInput[]
+    upsert?: ProductTouristSpotUpsertWithWhereUniqueWithoutTouristSpotInput | ProductTouristSpotUpsertWithWhereUniqueWithoutTouristSpotInput[]
+    createMany?: ProductTouristSpotCreateManyTouristSpotInputEnvelope
+    set?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    disconnect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    delete?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    connect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    update?: ProductTouristSpotUpdateWithWhereUniqueWithoutTouristSpotInput | ProductTouristSpotUpdateWithWhereUniqueWithoutTouristSpotInput[]
+    updateMany?: ProductTouristSpotUpdateManyWithWhereWithoutTouristSpotInput | ProductTouristSpotUpdateManyWithWhereWithoutTouristSpotInput[]
+    deleteMany?: ProductTouristSpotScalarWhereInput | ProductTouristSpotScalarWhereInput[]
+  }
+
+  export type ProductTouristSpotUncheckedUpdateManyWithoutTouristSpotNestedInput = {
+    create?: XOR<ProductTouristSpotCreateWithoutTouristSpotInput, ProductTouristSpotUncheckedCreateWithoutTouristSpotInput> | ProductTouristSpotCreateWithoutTouristSpotInput[] | ProductTouristSpotUncheckedCreateWithoutTouristSpotInput[]
+    connectOrCreate?: ProductTouristSpotCreateOrConnectWithoutTouristSpotInput | ProductTouristSpotCreateOrConnectWithoutTouristSpotInput[]
+    upsert?: ProductTouristSpotUpsertWithWhereUniqueWithoutTouristSpotInput | ProductTouristSpotUpsertWithWhereUniqueWithoutTouristSpotInput[]
+    createMany?: ProductTouristSpotCreateManyTouristSpotInputEnvelope
+    set?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    disconnect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    delete?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    connect?: ProductTouristSpotWhereUniqueInput | ProductTouristSpotWhereUniqueInput[]
+    update?: ProductTouristSpotUpdateWithWhereUniqueWithoutTouristSpotInput | ProductTouristSpotUpdateWithWhereUniqueWithoutTouristSpotInput[]
+    updateMany?: ProductTouristSpotUpdateManyWithWhereWithoutTouristSpotInput | ProductTouristSpotUpdateManyWithWhereWithoutTouristSpotInput[]
+    deleteMany?: ProductTouristSpotScalarWhereInput | ProductTouristSpotScalarWhereInput[]
+  }
+
+  export type ProductCreateNestedOneWithoutStatesInput = {
+    create?: XOR<ProductCreateWithoutStatesInput, ProductUncheckedCreateWithoutStatesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutStatesInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type StateCreateNestedOneWithoutProductsInput = {
+    create?: XOR<StateCreateWithoutProductsInput, StateUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: StateCreateOrConnectWithoutProductsInput
+    connect?: StateWhereUniqueInput
+  }
+
+  export type ProductUpdateOneRequiredWithoutStatesNestedInput = {
+    create?: XOR<ProductCreateWithoutStatesInput, ProductUncheckedCreateWithoutStatesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutStatesInput
+    upsert?: ProductUpsertWithoutStatesInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutStatesInput, ProductUpdateWithoutStatesInput>, ProductUncheckedUpdateWithoutStatesInput>
+  }
+
+  export type StateUpdateOneRequiredWithoutProductsNestedInput = {
+    create?: XOR<StateCreateWithoutProductsInput, StateUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: StateCreateOrConnectWithoutProductsInput
+    upsert?: StateUpsertWithoutProductsInput
+    connect?: StateWhereUniqueInput
+    update?: XOR<XOR<StateUpdateToOneWithWhereWithoutProductsInput, StateUpdateWithoutProductsInput>, StateUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type ProductCreateNestedOneWithoutCitiesInput = {
+    create?: XOR<ProductCreateWithoutCitiesInput, ProductUncheckedCreateWithoutCitiesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutCitiesInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type CityCreateNestedOneWithoutProductsInput = {
+    create?: XOR<CityCreateWithoutProductsInput, CityUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: CityCreateOrConnectWithoutProductsInput
+    connect?: CityWhereUniqueInput
+  }
+
+  export type ProductUpdateOneRequiredWithoutCitiesNestedInput = {
+    create?: XOR<ProductCreateWithoutCitiesInput, ProductUncheckedCreateWithoutCitiesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutCitiesInput
+    upsert?: ProductUpsertWithoutCitiesInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutCitiesInput, ProductUpdateWithoutCitiesInput>, ProductUncheckedUpdateWithoutCitiesInput>
+  }
+
+  export type CityUpdateOneRequiredWithoutProductsNestedInput = {
+    create?: XOR<CityCreateWithoutProductsInput, CityUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: CityCreateOrConnectWithoutProductsInput
+    upsert?: CityUpsertWithoutProductsInput
+    connect?: CityWhereUniqueInput
+    update?: XOR<XOR<CityUpdateToOneWithWhereWithoutProductsInput, CityUpdateWithoutProductsInput>, CityUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type ProductCreateNestedOneWithoutTouristSpotsInput = {
+    create?: XOR<ProductCreateWithoutTouristSpotsInput, ProductUncheckedCreateWithoutTouristSpotsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutTouristSpotsInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type TouristSpotCreateNestedOneWithoutProductsInput = {
+    create?: XOR<TouristSpotCreateWithoutProductsInput, TouristSpotUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: TouristSpotCreateOrConnectWithoutProductsInput
+    connect?: TouristSpotWhereUniqueInput
+  }
+
+  export type ProductUpdateOneRequiredWithoutTouristSpotsNestedInput = {
+    create?: XOR<ProductCreateWithoutTouristSpotsInput, ProductUncheckedCreateWithoutTouristSpotsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutTouristSpotsInput
+    upsert?: ProductUpsertWithoutTouristSpotsInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutTouristSpotsInput, ProductUpdateWithoutTouristSpotsInput>, ProductUncheckedUpdateWithoutTouristSpotsInput>
+  }
+
+  export type TouristSpotUpdateOneRequiredWithoutProductsNestedInput = {
+    create?: XOR<TouristSpotCreateWithoutProductsInput, TouristSpotUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: TouristSpotCreateOrConnectWithoutProductsInput
+    upsert?: TouristSpotUpsertWithoutProductsInput
+    connect?: TouristSpotWhereUniqueInput
+    update?: XOR<XOR<TouristSpotUpdateToOneWithWhereWithoutProductsInput, TouristSpotUpdateWithoutProductsInput>, TouristSpotUncheckedUpdateWithoutProductsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -11382,6 +20500,17 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
@@ -11396,6 +20525,22 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumInclusionTypeFilter<$PrismaModel = never> = {
@@ -11514,6 +20659,70 @@ export namespace Prisma {
     create: XOR<ProductPhotoCreateWithoutProductInput, ProductPhotoUncheckedCreateWithoutProductInput>
   }
 
+  export type ProductStateCreateWithoutProductInput = {
+    order?: number
+    isPrimary?: boolean
+    state: StateCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductStateUncheckedCreateWithoutProductInput = {
+    stateId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductStateCreateOrConnectWithoutProductInput = {
+    where: ProductStateWhereUniqueInput
+    create: XOR<ProductStateCreateWithoutProductInput, ProductStateUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductStateCreateManyProductInputEnvelope = {
+    data: ProductStateCreateManyProductInput | ProductStateCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductCityCreateWithoutProductInput = {
+    order?: number
+    isPrimary?: boolean
+    city: CityCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductCityUncheckedCreateWithoutProductInput = {
+    cityId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductCityCreateOrConnectWithoutProductInput = {
+    where: ProductCityWhereUniqueInput
+    create: XOR<ProductCityCreateWithoutProductInput, ProductCityUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductCityCreateManyProductInputEnvelope = {
+    data: ProductCityCreateManyProductInput | ProductCityCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductTouristSpotCreateWithoutProductInput = {
+    order?: number
+    touristSpot: TouristSpotCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductTouristSpotUncheckedCreateWithoutProductInput = {
+    touristSpotId: string
+    order?: number
+  }
+
+  export type ProductTouristSpotCreateOrConnectWithoutProductInput = {
+    where: ProductTouristSpotWhereUniqueInput
+    create: XOR<ProductTouristSpotCreateWithoutProductInput, ProductTouristSpotUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductTouristSpotCreateManyProductInputEnvelope = {
+    data: ProductTouristSpotCreateManyProductInput | ProductTouristSpotCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ItineraryDayUpsertWithWhereUniqueWithoutProductInput = {
     where: ItineraryDayWhereUniqueInput
     update: XOR<ItineraryDayUpdateWithoutProductInput, ItineraryDayUncheckedUpdateWithoutProductInput>
@@ -11627,6 +20836,83 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProductStateUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductStateWhereUniqueInput
+    update: XOR<ProductStateUpdateWithoutProductInput, ProductStateUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductStateCreateWithoutProductInput, ProductStateUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductStateUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductStateWhereUniqueInput
+    data: XOR<ProductStateUpdateWithoutProductInput, ProductStateUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductStateUpdateManyWithWhereWithoutProductInput = {
+    where: ProductStateScalarWhereInput
+    data: XOR<ProductStateUpdateManyMutationInput, ProductStateUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductStateScalarWhereInput = {
+    AND?: ProductStateScalarWhereInput | ProductStateScalarWhereInput[]
+    OR?: ProductStateScalarWhereInput[]
+    NOT?: ProductStateScalarWhereInput | ProductStateScalarWhereInput[]
+    productId?: StringFilter<"ProductState"> | string
+    stateId?: StringFilter<"ProductState"> | string
+    order?: IntFilter<"ProductState"> | number
+    isPrimary?: BoolFilter<"ProductState"> | boolean
+  }
+
+  export type ProductCityUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductCityWhereUniqueInput
+    update: XOR<ProductCityUpdateWithoutProductInput, ProductCityUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductCityCreateWithoutProductInput, ProductCityUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductCityUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductCityWhereUniqueInput
+    data: XOR<ProductCityUpdateWithoutProductInput, ProductCityUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductCityUpdateManyWithWhereWithoutProductInput = {
+    where: ProductCityScalarWhereInput
+    data: XOR<ProductCityUpdateManyMutationInput, ProductCityUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductCityScalarWhereInput = {
+    AND?: ProductCityScalarWhereInput | ProductCityScalarWhereInput[]
+    OR?: ProductCityScalarWhereInput[]
+    NOT?: ProductCityScalarWhereInput | ProductCityScalarWhereInput[]
+    productId?: StringFilter<"ProductCity"> | string
+    cityId?: StringFilter<"ProductCity"> | string
+    order?: IntFilter<"ProductCity"> | number
+    isPrimary?: BoolFilter<"ProductCity"> | boolean
+  }
+
+  export type ProductTouristSpotUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductTouristSpotWhereUniqueInput
+    update: XOR<ProductTouristSpotUpdateWithoutProductInput, ProductTouristSpotUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductTouristSpotCreateWithoutProductInput, ProductTouristSpotUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductTouristSpotUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductTouristSpotWhereUniqueInput
+    data: XOR<ProductTouristSpotUpdateWithoutProductInput, ProductTouristSpotUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductTouristSpotUpdateManyWithWhereWithoutProductInput = {
+    where: ProductTouristSpotScalarWhereInput
+    data: XOR<ProductTouristSpotUpdateManyMutationInput, ProductTouristSpotUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductTouristSpotScalarWhereInput = {
+    AND?: ProductTouristSpotScalarWhereInput | ProductTouristSpotScalarWhereInput[]
+    OR?: ProductTouristSpotScalarWhereInput[]
+    NOT?: ProductTouristSpotScalarWhereInput | ProductTouristSpotScalarWhereInput[]
+    productId?: StringFilter<"ProductTouristSpot"> | string
+    touristSpotId?: StringFilter<"ProductTouristSpot"> | string
+    order?: IntFilter<"ProductTouristSpot"> | number
+  }
+
   export type ProductCreateWithoutGalleryInput = {
     id?: string
     title: string
@@ -11635,11 +20921,16 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     itineraryDays?: ItineraryDayCreateNestedManyWithoutProductInput
     departures?: DepartureDateCreateNestedManyWithoutProductInput
     inclusions?: InclusionCreateNestedManyWithoutProductInput
+    states?: ProductStateCreateNestedManyWithoutProductInput
+    cities?: ProductCityCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutGalleryInput = {
@@ -11650,11 +20941,16 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     itineraryDays?: ItineraryDayUncheckedCreateNestedManyWithoutProductInput
     departures?: DepartureDateUncheckedCreateNestedManyWithoutProductInput
     inclusions?: InclusionUncheckedCreateNestedManyWithoutProductInput
+    states?: ProductStateUncheckedCreateNestedManyWithoutProductInput
+    cities?: ProductCityUncheckedCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutGalleryInput = {
@@ -11681,11 +20977,16 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     itineraryDays?: ItineraryDayUpdateManyWithoutProductNestedInput
     departures?: DepartureDateUpdateManyWithoutProductNestedInput
     inclusions?: InclusionUpdateManyWithoutProductNestedInput
+    states?: ProductStateUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutGalleryInput = {
@@ -11696,11 +20997,16 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     itineraryDays?: ItineraryDayUncheckedUpdateManyWithoutProductNestedInput
     departures?: DepartureDateUncheckedUpdateManyWithoutProductNestedInput
     inclusions?: InclusionUncheckedUpdateManyWithoutProductNestedInput
+    states?: ProductStateUncheckedUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUncheckedUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateWithoutItineraryDaysInput = {
@@ -11711,11 +21017,16 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     departures?: DepartureDateCreateNestedManyWithoutProductInput
     inclusions?: InclusionCreateNestedManyWithoutProductInput
     gallery?: ProductPhotoCreateNestedOneWithoutProductInput
+    states?: ProductStateCreateNestedManyWithoutProductInput
+    cities?: ProductCityCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutItineraryDaysInput = {
@@ -11726,11 +21037,16 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     departures?: DepartureDateUncheckedCreateNestedManyWithoutProductInput
     inclusions?: InclusionUncheckedCreateNestedManyWithoutProductInput
     gallery?: ProductPhotoUncheckedCreateNestedOneWithoutProductInput
+    states?: ProductStateUncheckedCreateNestedManyWithoutProductInput
+    cities?: ProductCityUncheckedCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutItineraryDaysInput = {
@@ -11757,11 +21073,16 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     departures?: DepartureDateUpdateManyWithoutProductNestedInput
     inclusions?: InclusionUpdateManyWithoutProductNestedInput
     gallery?: ProductPhotoUpdateOneWithoutProductNestedInput
+    states?: ProductStateUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutItineraryDaysInput = {
@@ -11772,11 +21093,16 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     departures?: DepartureDateUncheckedUpdateManyWithoutProductNestedInput
     inclusions?: InclusionUncheckedUpdateManyWithoutProductNestedInput
     gallery?: ProductPhotoUncheckedUpdateOneWithoutProductNestedInput
+    states?: ProductStateUncheckedUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUncheckedUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateWithoutDeparturesInput = {
@@ -11787,11 +21113,16 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     itineraryDays?: ItineraryDayCreateNestedManyWithoutProductInput
     inclusions?: InclusionCreateNestedManyWithoutProductInput
     gallery?: ProductPhotoCreateNestedOneWithoutProductInput
+    states?: ProductStateCreateNestedManyWithoutProductInput
+    cities?: ProductCityCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutDeparturesInput = {
@@ -11802,11 +21133,16 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     itineraryDays?: ItineraryDayUncheckedCreateNestedManyWithoutProductInput
     inclusions?: InclusionUncheckedCreateNestedManyWithoutProductInput
     gallery?: ProductPhotoUncheckedCreateNestedOneWithoutProductInput
+    states?: ProductStateUncheckedCreateNestedManyWithoutProductInput
+    cities?: ProductCityUncheckedCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutDeparturesInput = {
@@ -11833,11 +21169,16 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     itineraryDays?: ItineraryDayUpdateManyWithoutProductNestedInput
     inclusions?: InclusionUpdateManyWithoutProductNestedInput
     gallery?: ProductPhotoUpdateOneWithoutProductNestedInput
+    states?: ProductStateUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutDeparturesInput = {
@@ -11848,11 +21189,16 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     itineraryDays?: ItineraryDayUncheckedUpdateManyWithoutProductNestedInput
     inclusions?: InclusionUncheckedUpdateManyWithoutProductNestedInput
     gallery?: ProductPhotoUncheckedUpdateOneWithoutProductNestedInput
+    states?: ProductStateUncheckedUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUncheckedUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateWithoutInclusionsInput = {
@@ -11863,11 +21209,16 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     itineraryDays?: ItineraryDayCreateNestedManyWithoutProductInput
     departures?: DepartureDateCreateNestedManyWithoutProductInput
     gallery?: ProductPhotoCreateNestedOneWithoutProductInput
+    states?: ProductStateCreateNestedManyWithoutProductInput
+    cities?: ProductCityCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutInclusionsInput = {
@@ -11878,11 +21229,16 @@ export namespace Prisma {
     heroImage: string
     durationDays: number
     packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     itineraryDays?: ItineraryDayUncheckedCreateNestedManyWithoutProductInput
     departures?: DepartureDateUncheckedCreateNestedManyWithoutProductInput
     gallery?: ProductPhotoUncheckedCreateNestedOneWithoutProductInput
+    states?: ProductStateUncheckedCreateNestedManyWithoutProductInput
+    cities?: ProductCityUncheckedCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutInclusionsInput = {
@@ -11909,11 +21265,16 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     itineraryDays?: ItineraryDayUpdateManyWithoutProductNestedInput
     departures?: DepartureDateUpdateManyWithoutProductNestedInput
     gallery?: ProductPhotoUpdateOneWithoutProductNestedInput
+    states?: ProductStateUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutInclusionsInput = {
@@ -11924,11 +21285,850 @@ export namespace Prisma {
     heroImage?: StringFieldUpdateOperationsInput | string
     durationDays?: IntFieldUpdateOperationsInput | number
     packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     itineraryDays?: ItineraryDayUncheckedUpdateManyWithoutProductNestedInput
     departures?: DepartureDateUncheckedUpdateManyWithoutProductNestedInput
     gallery?: ProductPhotoUncheckedUpdateOneWithoutProductNestedInput
+    states?: ProductStateUncheckedUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUncheckedUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type CityCreateWithoutStateInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    spots?: TouristSpotCreateNestedManyWithoutCityInput
+    products?: ProductCityCreateNestedManyWithoutCityInput
+  }
+
+  export type CityUncheckedCreateWithoutStateInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    spots?: TouristSpotUncheckedCreateNestedManyWithoutCityInput
+    products?: ProductCityUncheckedCreateNestedManyWithoutCityInput
+  }
+
+  export type CityCreateOrConnectWithoutStateInput = {
+    where: CityWhereUniqueInput
+    create: XOR<CityCreateWithoutStateInput, CityUncheckedCreateWithoutStateInput>
+  }
+
+  export type CityCreateManyStateInputEnvelope = {
+    data: CityCreateManyStateInput | CityCreateManyStateInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductStateCreateWithoutStateInput = {
+    order?: number
+    isPrimary?: boolean
+    product: ProductCreateNestedOneWithoutStatesInput
+  }
+
+  export type ProductStateUncheckedCreateWithoutStateInput = {
+    productId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductStateCreateOrConnectWithoutStateInput = {
+    where: ProductStateWhereUniqueInput
+    create: XOR<ProductStateCreateWithoutStateInput, ProductStateUncheckedCreateWithoutStateInput>
+  }
+
+  export type ProductStateCreateManyStateInputEnvelope = {
+    data: ProductStateCreateManyStateInput | ProductStateCreateManyStateInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CityUpsertWithWhereUniqueWithoutStateInput = {
+    where: CityWhereUniqueInput
+    update: XOR<CityUpdateWithoutStateInput, CityUncheckedUpdateWithoutStateInput>
+    create: XOR<CityCreateWithoutStateInput, CityUncheckedCreateWithoutStateInput>
+  }
+
+  export type CityUpdateWithWhereUniqueWithoutStateInput = {
+    where: CityWhereUniqueInput
+    data: XOR<CityUpdateWithoutStateInput, CityUncheckedUpdateWithoutStateInput>
+  }
+
+  export type CityUpdateManyWithWhereWithoutStateInput = {
+    where: CityScalarWhereInput
+    data: XOR<CityUpdateManyMutationInput, CityUncheckedUpdateManyWithoutStateInput>
+  }
+
+  export type CityScalarWhereInput = {
+    AND?: CityScalarWhereInput | CityScalarWhereInput[]
+    OR?: CityScalarWhereInput[]
+    NOT?: CityScalarWhereInput | CityScalarWhereInput[]
+    id?: StringFilter<"City"> | string
+    name?: StringFilter<"City"> | string
+    slug?: StringFilter<"City"> | string
+    stateId?: StringFilter<"City"> | string
+    image?: StringNullableFilter<"City"> | string | null
+    description?: StringNullableFilter<"City"> | string | null
+    createdAt?: DateTimeFilter<"City"> | Date | string
+    updatedAt?: DateTimeFilter<"City"> | Date | string
+  }
+
+  export type ProductStateUpsertWithWhereUniqueWithoutStateInput = {
+    where: ProductStateWhereUniqueInput
+    update: XOR<ProductStateUpdateWithoutStateInput, ProductStateUncheckedUpdateWithoutStateInput>
+    create: XOR<ProductStateCreateWithoutStateInput, ProductStateUncheckedCreateWithoutStateInput>
+  }
+
+  export type ProductStateUpdateWithWhereUniqueWithoutStateInput = {
+    where: ProductStateWhereUniqueInput
+    data: XOR<ProductStateUpdateWithoutStateInput, ProductStateUncheckedUpdateWithoutStateInput>
+  }
+
+  export type ProductStateUpdateManyWithWhereWithoutStateInput = {
+    where: ProductStateScalarWhereInput
+    data: XOR<ProductStateUpdateManyMutationInput, ProductStateUncheckedUpdateManyWithoutStateInput>
+  }
+
+  export type StateCreateWithoutCitiesInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: ProductStateCreateNestedManyWithoutStateInput
+  }
+
+  export type StateUncheckedCreateWithoutCitiesInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: ProductStateUncheckedCreateNestedManyWithoutStateInput
+  }
+
+  export type StateCreateOrConnectWithoutCitiesInput = {
+    where: StateWhereUniqueInput
+    create: XOR<StateCreateWithoutCitiesInput, StateUncheckedCreateWithoutCitiesInput>
+  }
+
+  export type TouristSpotCreateWithoutCityInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: ProductTouristSpotCreateNestedManyWithoutTouristSpotInput
+  }
+
+  export type TouristSpotUncheckedCreateWithoutCityInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: ProductTouristSpotUncheckedCreateNestedManyWithoutTouristSpotInput
+  }
+
+  export type TouristSpotCreateOrConnectWithoutCityInput = {
+    where: TouristSpotWhereUniqueInput
+    create: XOR<TouristSpotCreateWithoutCityInput, TouristSpotUncheckedCreateWithoutCityInput>
+  }
+
+  export type TouristSpotCreateManyCityInputEnvelope = {
+    data: TouristSpotCreateManyCityInput | TouristSpotCreateManyCityInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductCityCreateWithoutCityInput = {
+    order?: number
+    isPrimary?: boolean
+    product: ProductCreateNestedOneWithoutCitiesInput
+  }
+
+  export type ProductCityUncheckedCreateWithoutCityInput = {
+    productId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductCityCreateOrConnectWithoutCityInput = {
+    where: ProductCityWhereUniqueInput
+    create: XOR<ProductCityCreateWithoutCityInput, ProductCityUncheckedCreateWithoutCityInput>
+  }
+
+  export type ProductCityCreateManyCityInputEnvelope = {
+    data: ProductCityCreateManyCityInput | ProductCityCreateManyCityInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StateUpsertWithoutCitiesInput = {
+    update: XOR<StateUpdateWithoutCitiesInput, StateUncheckedUpdateWithoutCitiesInput>
+    create: XOR<StateCreateWithoutCitiesInput, StateUncheckedCreateWithoutCitiesInput>
+    where?: StateWhereInput
+  }
+
+  export type StateUpdateToOneWithWhereWithoutCitiesInput = {
+    where?: StateWhereInput
+    data: XOR<StateUpdateWithoutCitiesInput, StateUncheckedUpdateWithoutCitiesInput>
+  }
+
+  export type StateUpdateWithoutCitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: ProductStateUpdateManyWithoutStateNestedInput
+  }
+
+  export type StateUncheckedUpdateWithoutCitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: ProductStateUncheckedUpdateManyWithoutStateNestedInput
+  }
+
+  export type TouristSpotUpsertWithWhereUniqueWithoutCityInput = {
+    where: TouristSpotWhereUniqueInput
+    update: XOR<TouristSpotUpdateWithoutCityInput, TouristSpotUncheckedUpdateWithoutCityInput>
+    create: XOR<TouristSpotCreateWithoutCityInput, TouristSpotUncheckedCreateWithoutCityInput>
+  }
+
+  export type TouristSpotUpdateWithWhereUniqueWithoutCityInput = {
+    where: TouristSpotWhereUniqueInput
+    data: XOR<TouristSpotUpdateWithoutCityInput, TouristSpotUncheckedUpdateWithoutCityInput>
+  }
+
+  export type TouristSpotUpdateManyWithWhereWithoutCityInput = {
+    where: TouristSpotScalarWhereInput
+    data: XOR<TouristSpotUpdateManyMutationInput, TouristSpotUncheckedUpdateManyWithoutCityInput>
+  }
+
+  export type TouristSpotScalarWhereInput = {
+    AND?: TouristSpotScalarWhereInput | TouristSpotScalarWhereInput[]
+    OR?: TouristSpotScalarWhereInput[]
+    NOT?: TouristSpotScalarWhereInput | TouristSpotScalarWhereInput[]
+    id?: StringFilter<"TouristSpot"> | string
+    name?: StringFilter<"TouristSpot"> | string
+    slug?: StringFilter<"TouristSpot"> | string
+    cityId?: StringFilter<"TouristSpot"> | string
+    image?: StringNullableFilter<"TouristSpot"> | string | null
+    description?: StringNullableFilter<"TouristSpot"> | string | null
+    createdAt?: DateTimeFilter<"TouristSpot"> | Date | string
+    updatedAt?: DateTimeFilter<"TouristSpot"> | Date | string
+  }
+
+  export type ProductCityUpsertWithWhereUniqueWithoutCityInput = {
+    where: ProductCityWhereUniqueInput
+    update: XOR<ProductCityUpdateWithoutCityInput, ProductCityUncheckedUpdateWithoutCityInput>
+    create: XOR<ProductCityCreateWithoutCityInput, ProductCityUncheckedCreateWithoutCityInput>
+  }
+
+  export type ProductCityUpdateWithWhereUniqueWithoutCityInput = {
+    where: ProductCityWhereUniqueInput
+    data: XOR<ProductCityUpdateWithoutCityInput, ProductCityUncheckedUpdateWithoutCityInput>
+  }
+
+  export type ProductCityUpdateManyWithWhereWithoutCityInput = {
+    where: ProductCityScalarWhereInput
+    data: XOR<ProductCityUpdateManyMutationInput, ProductCityUncheckedUpdateManyWithoutCityInput>
+  }
+
+  export type CityCreateWithoutSpotsInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    state: StateCreateNestedOneWithoutCitiesInput
+    products?: ProductCityCreateNestedManyWithoutCityInput
+  }
+
+  export type CityUncheckedCreateWithoutSpotsInput = {
+    id?: string
+    name: string
+    slug: string
+    stateId: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: ProductCityUncheckedCreateNestedManyWithoutCityInput
+  }
+
+  export type CityCreateOrConnectWithoutSpotsInput = {
+    where: CityWhereUniqueInput
+    create: XOR<CityCreateWithoutSpotsInput, CityUncheckedCreateWithoutSpotsInput>
+  }
+
+  export type ProductTouristSpotCreateWithoutTouristSpotInput = {
+    order?: number
+    product: ProductCreateNestedOneWithoutTouristSpotsInput
+  }
+
+  export type ProductTouristSpotUncheckedCreateWithoutTouristSpotInput = {
+    productId: string
+    order?: number
+  }
+
+  export type ProductTouristSpotCreateOrConnectWithoutTouristSpotInput = {
+    where: ProductTouristSpotWhereUniqueInput
+    create: XOR<ProductTouristSpotCreateWithoutTouristSpotInput, ProductTouristSpotUncheckedCreateWithoutTouristSpotInput>
+  }
+
+  export type ProductTouristSpotCreateManyTouristSpotInputEnvelope = {
+    data: ProductTouristSpotCreateManyTouristSpotInput | ProductTouristSpotCreateManyTouristSpotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CityUpsertWithoutSpotsInput = {
+    update: XOR<CityUpdateWithoutSpotsInput, CityUncheckedUpdateWithoutSpotsInput>
+    create: XOR<CityCreateWithoutSpotsInput, CityUncheckedCreateWithoutSpotsInput>
+    where?: CityWhereInput
+  }
+
+  export type CityUpdateToOneWithWhereWithoutSpotsInput = {
+    where?: CityWhereInput
+    data: XOR<CityUpdateWithoutSpotsInput, CityUncheckedUpdateWithoutSpotsInput>
+  }
+
+  export type CityUpdateWithoutSpotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    state?: StateUpdateOneRequiredWithoutCitiesNestedInput
+    products?: ProductCityUpdateManyWithoutCityNestedInput
+  }
+
+  export type CityUncheckedUpdateWithoutSpotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    stateId?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: ProductCityUncheckedUpdateManyWithoutCityNestedInput
+  }
+
+  export type ProductTouristSpotUpsertWithWhereUniqueWithoutTouristSpotInput = {
+    where: ProductTouristSpotWhereUniqueInput
+    update: XOR<ProductTouristSpotUpdateWithoutTouristSpotInput, ProductTouristSpotUncheckedUpdateWithoutTouristSpotInput>
+    create: XOR<ProductTouristSpotCreateWithoutTouristSpotInput, ProductTouristSpotUncheckedCreateWithoutTouristSpotInput>
+  }
+
+  export type ProductTouristSpotUpdateWithWhereUniqueWithoutTouristSpotInput = {
+    where: ProductTouristSpotWhereUniqueInput
+    data: XOR<ProductTouristSpotUpdateWithoutTouristSpotInput, ProductTouristSpotUncheckedUpdateWithoutTouristSpotInput>
+  }
+
+  export type ProductTouristSpotUpdateManyWithWhereWithoutTouristSpotInput = {
+    where: ProductTouristSpotScalarWhereInput
+    data: XOR<ProductTouristSpotUpdateManyMutationInput, ProductTouristSpotUncheckedUpdateManyWithoutTouristSpotInput>
+  }
+
+  export type ProductCreateWithoutStatesInput = {
+    id?: string
+    title: string
+    subtitle?: string | null
+    description: string
+    heroImage: string
+    durationDays: number
+    packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itineraryDays?: ItineraryDayCreateNestedManyWithoutProductInput
+    departures?: DepartureDateCreateNestedManyWithoutProductInput
+    inclusions?: InclusionCreateNestedManyWithoutProductInput
+    gallery?: ProductPhotoCreateNestedOneWithoutProductInput
+    cities?: ProductCityCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutStatesInput = {
+    id?: string
+    title: string
+    subtitle?: string | null
+    description: string
+    heroImage: string
+    durationDays: number
+    packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itineraryDays?: ItineraryDayUncheckedCreateNestedManyWithoutProductInput
+    departures?: DepartureDateUncheckedCreateNestedManyWithoutProductInput
+    inclusions?: InclusionUncheckedCreateNestedManyWithoutProductInput
+    gallery?: ProductPhotoUncheckedCreateNestedOneWithoutProductInput
+    cities?: ProductCityUncheckedCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutStatesInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutStatesInput, ProductUncheckedCreateWithoutStatesInput>
+  }
+
+  export type StateCreateWithoutProductsInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cities?: CityCreateNestedManyWithoutStateInput
+  }
+
+  export type StateUncheckedCreateWithoutProductsInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cities?: CityUncheckedCreateNestedManyWithoutStateInput
+  }
+
+  export type StateCreateOrConnectWithoutProductsInput = {
+    where: StateWhereUniqueInput
+    create: XOR<StateCreateWithoutProductsInput, StateUncheckedCreateWithoutProductsInput>
+  }
+
+  export type ProductUpsertWithoutStatesInput = {
+    update: XOR<ProductUpdateWithoutStatesInput, ProductUncheckedUpdateWithoutStatesInput>
+    create: XOR<ProductCreateWithoutStatesInput, ProductUncheckedCreateWithoutStatesInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutStatesInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutStatesInput, ProductUncheckedUpdateWithoutStatesInput>
+  }
+
+  export type ProductUpdateWithoutStatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    heroImage?: StringFieldUpdateOperationsInput | string
+    durationDays?: IntFieldUpdateOperationsInput | number
+    packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itineraryDays?: ItineraryDayUpdateManyWithoutProductNestedInput
+    departures?: DepartureDateUpdateManyWithoutProductNestedInput
+    inclusions?: InclusionUpdateManyWithoutProductNestedInput
+    gallery?: ProductPhotoUpdateOneWithoutProductNestedInput
+    cities?: ProductCityUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutStatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    heroImage?: StringFieldUpdateOperationsInput | string
+    durationDays?: IntFieldUpdateOperationsInput | number
+    packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itineraryDays?: ItineraryDayUncheckedUpdateManyWithoutProductNestedInput
+    departures?: DepartureDateUncheckedUpdateManyWithoutProductNestedInput
+    inclusions?: InclusionUncheckedUpdateManyWithoutProductNestedInput
+    gallery?: ProductPhotoUncheckedUpdateOneWithoutProductNestedInput
+    cities?: ProductCityUncheckedUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type StateUpsertWithoutProductsInput = {
+    update: XOR<StateUpdateWithoutProductsInput, StateUncheckedUpdateWithoutProductsInput>
+    create: XOR<StateCreateWithoutProductsInput, StateUncheckedCreateWithoutProductsInput>
+    where?: StateWhereInput
+  }
+
+  export type StateUpdateToOneWithWhereWithoutProductsInput = {
+    where?: StateWhereInput
+    data: XOR<StateUpdateWithoutProductsInput, StateUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type StateUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cities?: CityUpdateManyWithoutStateNestedInput
+  }
+
+  export type StateUncheckedUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cities?: CityUncheckedUpdateManyWithoutStateNestedInput
+  }
+
+  export type ProductCreateWithoutCitiesInput = {
+    id?: string
+    title: string
+    subtitle?: string | null
+    description: string
+    heroImage: string
+    durationDays: number
+    packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itineraryDays?: ItineraryDayCreateNestedManyWithoutProductInput
+    departures?: DepartureDateCreateNestedManyWithoutProductInput
+    inclusions?: InclusionCreateNestedManyWithoutProductInput
+    gallery?: ProductPhotoCreateNestedOneWithoutProductInput
+    states?: ProductStateCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutCitiesInput = {
+    id?: string
+    title: string
+    subtitle?: string | null
+    description: string
+    heroImage: string
+    durationDays: number
+    packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itineraryDays?: ItineraryDayUncheckedCreateNestedManyWithoutProductInput
+    departures?: DepartureDateUncheckedCreateNestedManyWithoutProductInput
+    inclusions?: InclusionUncheckedCreateNestedManyWithoutProductInput
+    gallery?: ProductPhotoUncheckedCreateNestedOneWithoutProductInput
+    states?: ProductStateUncheckedCreateNestedManyWithoutProductInput
+    touristSpots?: ProductTouristSpotUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutCitiesInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutCitiesInput, ProductUncheckedCreateWithoutCitiesInput>
+  }
+
+  export type CityCreateWithoutProductsInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    state: StateCreateNestedOneWithoutCitiesInput
+    spots?: TouristSpotCreateNestedManyWithoutCityInput
+  }
+
+  export type CityUncheckedCreateWithoutProductsInput = {
+    id?: string
+    name: string
+    slug: string
+    stateId: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    spots?: TouristSpotUncheckedCreateNestedManyWithoutCityInput
+  }
+
+  export type CityCreateOrConnectWithoutProductsInput = {
+    where: CityWhereUniqueInput
+    create: XOR<CityCreateWithoutProductsInput, CityUncheckedCreateWithoutProductsInput>
+  }
+
+  export type ProductUpsertWithoutCitiesInput = {
+    update: XOR<ProductUpdateWithoutCitiesInput, ProductUncheckedUpdateWithoutCitiesInput>
+    create: XOR<ProductCreateWithoutCitiesInput, ProductUncheckedCreateWithoutCitiesInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutCitiesInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutCitiesInput, ProductUncheckedUpdateWithoutCitiesInput>
+  }
+
+  export type ProductUpdateWithoutCitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    heroImage?: StringFieldUpdateOperationsInput | string
+    durationDays?: IntFieldUpdateOperationsInput | number
+    packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itineraryDays?: ItineraryDayUpdateManyWithoutProductNestedInput
+    departures?: DepartureDateUpdateManyWithoutProductNestedInput
+    inclusions?: InclusionUpdateManyWithoutProductNestedInput
+    gallery?: ProductPhotoUpdateOneWithoutProductNestedInput
+    states?: ProductStateUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutCitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    heroImage?: StringFieldUpdateOperationsInput | string
+    durationDays?: IntFieldUpdateOperationsInput | number
+    packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itineraryDays?: ItineraryDayUncheckedUpdateManyWithoutProductNestedInput
+    departures?: DepartureDateUncheckedUpdateManyWithoutProductNestedInput
+    inclusions?: InclusionUncheckedUpdateManyWithoutProductNestedInput
+    gallery?: ProductPhotoUncheckedUpdateOneWithoutProductNestedInput
+    states?: ProductStateUncheckedUpdateManyWithoutProductNestedInput
+    touristSpots?: ProductTouristSpotUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type CityUpsertWithoutProductsInput = {
+    update: XOR<CityUpdateWithoutProductsInput, CityUncheckedUpdateWithoutProductsInput>
+    create: XOR<CityCreateWithoutProductsInput, CityUncheckedCreateWithoutProductsInput>
+    where?: CityWhereInput
+  }
+
+  export type CityUpdateToOneWithWhereWithoutProductsInput = {
+    where?: CityWhereInput
+    data: XOR<CityUpdateWithoutProductsInput, CityUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type CityUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    state?: StateUpdateOneRequiredWithoutCitiesNestedInput
+    spots?: TouristSpotUpdateManyWithoutCityNestedInput
+  }
+
+  export type CityUncheckedUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    stateId?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spots?: TouristSpotUncheckedUpdateManyWithoutCityNestedInput
+  }
+
+  export type ProductCreateWithoutTouristSpotsInput = {
+    id?: string
+    title: string
+    subtitle?: string | null
+    description: string
+    heroImage: string
+    durationDays: number
+    packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itineraryDays?: ItineraryDayCreateNestedManyWithoutProductInput
+    departures?: DepartureDateCreateNestedManyWithoutProductInput
+    inclusions?: InclusionCreateNestedManyWithoutProductInput
+    gallery?: ProductPhotoCreateNestedOneWithoutProductInput
+    states?: ProductStateCreateNestedManyWithoutProductInput
+    cities?: ProductCityCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutTouristSpotsInput = {
+    id?: string
+    title: string
+    subtitle?: string | null
+    description: string
+    heroImage: string
+    durationDays: number
+    packagePrice: Decimal | DecimalJsLike | number | string
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itineraryDays?: ItineraryDayUncheckedCreateNestedManyWithoutProductInput
+    departures?: DepartureDateUncheckedCreateNestedManyWithoutProductInput
+    inclusions?: InclusionUncheckedCreateNestedManyWithoutProductInput
+    gallery?: ProductPhotoUncheckedCreateNestedOneWithoutProductInput
+    states?: ProductStateUncheckedCreateNestedManyWithoutProductInput
+    cities?: ProductCityUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutTouristSpotsInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutTouristSpotsInput, ProductUncheckedCreateWithoutTouristSpotsInput>
+  }
+
+  export type TouristSpotCreateWithoutProductsInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    city: CityCreateNestedOneWithoutSpotsInput
+  }
+
+  export type TouristSpotUncheckedCreateWithoutProductsInput = {
+    id?: string
+    name: string
+    slug: string
+    cityId: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TouristSpotCreateOrConnectWithoutProductsInput = {
+    where: TouristSpotWhereUniqueInput
+    create: XOR<TouristSpotCreateWithoutProductsInput, TouristSpotUncheckedCreateWithoutProductsInput>
+  }
+
+  export type ProductUpsertWithoutTouristSpotsInput = {
+    update: XOR<ProductUpdateWithoutTouristSpotsInput, ProductUncheckedUpdateWithoutTouristSpotsInput>
+    create: XOR<ProductCreateWithoutTouristSpotsInput, ProductUncheckedCreateWithoutTouristSpotsInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutTouristSpotsInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutTouristSpotsInput, ProductUncheckedUpdateWithoutTouristSpotsInput>
+  }
+
+  export type ProductUpdateWithoutTouristSpotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    heroImage?: StringFieldUpdateOperationsInput | string
+    durationDays?: IntFieldUpdateOperationsInput | number
+    packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itineraryDays?: ItineraryDayUpdateManyWithoutProductNestedInput
+    departures?: DepartureDateUpdateManyWithoutProductNestedInput
+    inclusions?: InclusionUpdateManyWithoutProductNestedInput
+    gallery?: ProductPhotoUpdateOneWithoutProductNestedInput
+    states?: ProductStateUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutTouristSpotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    heroImage?: StringFieldUpdateOperationsInput | string
+    durationDays?: IntFieldUpdateOperationsInput | number
+    packagePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isQuickGetaway?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itineraryDays?: ItineraryDayUncheckedUpdateManyWithoutProductNestedInput
+    departures?: DepartureDateUncheckedUpdateManyWithoutProductNestedInput
+    inclusions?: InclusionUncheckedUpdateManyWithoutProductNestedInput
+    gallery?: ProductPhotoUncheckedUpdateOneWithoutProductNestedInput
+    states?: ProductStateUncheckedUpdateManyWithoutProductNestedInput
+    cities?: ProductCityUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type TouristSpotUpsertWithoutProductsInput = {
+    update: XOR<TouristSpotUpdateWithoutProductsInput, TouristSpotUncheckedUpdateWithoutProductsInput>
+    create: XOR<TouristSpotCreateWithoutProductsInput, TouristSpotUncheckedCreateWithoutProductsInput>
+    where?: TouristSpotWhereInput
+  }
+
+  export type TouristSpotUpdateToOneWithWhereWithoutProductsInput = {
+    where?: TouristSpotWhereInput
+    data: XOR<TouristSpotUpdateWithoutProductsInput, TouristSpotUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type TouristSpotUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    city?: CityUpdateOneRequiredWithoutSpotsNestedInput
+  }
+
+  export type TouristSpotUncheckedUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cityId?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ItineraryDayCreateManyProductInput = {
@@ -11951,6 +22151,23 @@ export namespace Prisma {
     category: $Enums.InclusionType
     title: string
     description: string
+  }
+
+  export type ProductStateCreateManyProductInput = {
+    stateId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductCityCreateManyProductInput = {
+    cityId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type ProductTouristSpotCreateManyProductInput = {
+    touristSpotId: string
+    order?: number
   }
 
   export type ItineraryDayUpdateWithoutProductInput = {
@@ -12017,6 +22234,211 @@ export namespace Prisma {
     category?: EnumInclusionTypeFieldUpdateOperationsInput | $Enums.InclusionType
     title?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ProductStateUpdateWithoutProductInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    state?: StateUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type ProductStateUncheckedUpdateWithoutProductInput = {
+    stateId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductStateUncheckedUpdateManyWithoutProductInput = {
+    stateId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductCityUpdateWithoutProductInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    city?: CityUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type ProductCityUncheckedUpdateWithoutProductInput = {
+    cityId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductCityUncheckedUpdateManyWithoutProductInput = {
+    cityId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductTouristSpotUpdateWithoutProductInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    touristSpot?: TouristSpotUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type ProductTouristSpotUncheckedUpdateWithoutProductInput = {
+    touristSpotId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductTouristSpotUncheckedUpdateManyWithoutProductInput = {
+    touristSpotId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CityCreateManyStateInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStateCreateManyStateInput = {
+    productId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type CityUpdateWithoutStateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spots?: TouristSpotUpdateManyWithoutCityNestedInput
+    products?: ProductCityUpdateManyWithoutCityNestedInput
+  }
+
+  export type CityUncheckedUpdateWithoutStateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spots?: TouristSpotUncheckedUpdateManyWithoutCityNestedInput
+    products?: ProductCityUncheckedUpdateManyWithoutCityNestedInput
+  }
+
+  export type CityUncheckedUpdateManyWithoutStateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStateUpdateWithoutStateInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    product?: ProductUpdateOneRequiredWithoutStatesNestedInput
+  }
+
+  export type ProductStateUncheckedUpdateWithoutStateInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductStateUncheckedUpdateManyWithoutStateInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type TouristSpotCreateManyCityInput = {
+    id?: string
+    name: string
+    slug: string
+    image?: string | null
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductCityCreateManyCityInput = {
+    productId: string
+    order?: number
+    isPrimary?: boolean
+  }
+
+  export type TouristSpotUpdateWithoutCityInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: ProductTouristSpotUpdateManyWithoutTouristSpotNestedInput
+  }
+
+  export type TouristSpotUncheckedUpdateWithoutCityInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: ProductTouristSpotUncheckedUpdateManyWithoutTouristSpotNestedInput
+  }
+
+  export type TouristSpotUncheckedUpdateManyWithoutCityInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductCityUpdateWithoutCityInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    product?: ProductUpdateOneRequiredWithoutCitiesNestedInput
+  }
+
+  export type ProductCityUncheckedUpdateWithoutCityInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductCityUncheckedUpdateManyWithoutCityInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductTouristSpotCreateManyTouristSpotInput = {
+    productId: string
+    order?: number
+  }
+
+  export type ProductTouristSpotUpdateWithoutTouristSpotInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    product?: ProductUpdateOneRequiredWithoutTouristSpotsNestedInput
+  }
+
+  export type ProductTouristSpotUncheckedUpdateWithoutTouristSpotInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductTouristSpotUncheckedUpdateManyWithoutTouristSpotInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
   }
 
 

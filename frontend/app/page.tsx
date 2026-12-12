@@ -1,3 +1,4 @@
+// app/page.tsx
 import Hero from "@/components/home/Hero";
 import CardSection from "@/components/home/CardSection";
 import DestinationExplorer from "@/components/home/DestinationExplorer";
@@ -8,13 +9,16 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      {/* Only products flagged isQuickGetaway = true */}
       <CardSection
         id="quick-plans"
         title="Quick getaways"
         subtitle="Short group departures that fit into a long weekend."
         variant="dark"
-        source="products"
+        source="quick-getaways"
       />
+
       <CardSection
         id="stays"
         title="Stay with locals"
@@ -23,6 +27,7 @@ export default function Home() {
         items={homestays}
         unit="Nights"
       />
+
       <DestinationExplorer />
       <TrustSection />
     </>

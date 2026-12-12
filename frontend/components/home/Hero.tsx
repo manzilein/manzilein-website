@@ -8,6 +8,7 @@ import { CalendarIcon, MapPinIcon, SearchIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import heroImage from "@/public/hero.png";
 
 const QUICK = ["Ladakh", "Meghalaya", "Rajasthan", "Hampi", "Spiti"];
 
@@ -31,7 +32,7 @@ export default function Hero() {
     <section className="relative isolate">
       <div className="relative h-[clamp(560px,78vh,760px)]">
         <Image
-          src="https://picsum.photos/seed/ladakh-hero/1800/1000"
+          src={heroImage}
           alt="Mountain town view with a monastery"
           fill
           priority
