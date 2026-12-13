@@ -1,19 +1,26 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, Mountain, PackagePlus, Boxes, MapPin } from "lucide-react";
+import { LayoutDashboard, LogOut, Mountain, PackagePlus, Boxes, MapPin, MapPinned } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/products/create", label: "Create product", icon: PackagePlus },
-  { href: "/admin/products", label: "Manage products", icon: Boxes }
+  { href: "/admin/products", label: "Manage products", icon: Boxes },
+  { href: "/admin/locations/create", label: "Create location", icon: MapPinned },
+  { href: "/admin/locations", label: "Manage locations", icon: MapPin },
 ];
 
 export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
   const router = useRouter();
-  const active = (h: string) => (h === "/admin" ? path === h : h === "/admin/products" ? path === h || /\/edit$/.test(path) : path.startsWith(h));
+  const active = (h: string) => {
+    if (h === "/admin") return path === h;
+    if (h === "/admin/products") return path === h || /^\/admin\/products\/[^/]+\/edit$/.test(path);
+    if (h === "/admin/locations") return path === h || /^\/admin\/locations\/[^/]+\/[^/]+\/edit$/.test(path);
+    return path.startsWith(h);
+  };
   return (
     <div className="flex h-full flex-col bg-card p-4">
       <Link href="/admin" className="mb-8 flex items-center gap-2 px-2 text-lg font-semibold text-primary">
@@ -26,7 +33,7 @@ export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {
             <Icon className="size-4" />{label}
           </Link>
         ))}
-        <p className="px-3 pt-4 text-xs text-muted-foreground">Edit and delete are available on each row in Manage products.</p>
+        <p className="px-3 pt-4 text-xs text-muted-foreground">Edit and delete are available on each row in Manage products and Manage locations.</p>
       </nav>
     </div>
   );

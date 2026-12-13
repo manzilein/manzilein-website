@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PackagePlus, Boxes, MapPin } from "lucide-react";
+import { PackagePlus, Boxes, MapPin, MapPinned } from "lucide-react";
 
 import { DashboardStats } from "@/components/admin/DashboardStats";
 import { ProductTable } from "@/components/admin/ProductTable";
@@ -36,6 +36,24 @@ export default function AdminHome() {
         >
           <Boxes className="size-4" />
           Manage products
+        </Link>
+
+        {/* Create Location */}
+        <Link
+          href="/admin/locations/create"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          <MapPinned className="size-4" />
+          Create location
+        </Link>
+
+        {/* Manage Locations */}
+        <Link
+          href="/admin/locations"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          <MapPin className="size-4" />
+          Manage locations
         </Link>
       </div>
 

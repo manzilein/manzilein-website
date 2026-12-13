@@ -2,15 +2,15 @@ import type { Request, Response } from "express";
 import prisma from "../../config/sqlConnect.js";
 import { slugify } from "../../services/slugify.js";
 import { handleError, getPagination} from "../../services/haandleError.js";
+import { uploadLocationImage, removeCloudinaryImage, cleanupTemp } from "../../services/locationImage.js";
 
 // POST /cities
 export const createCity = async (req: Request, res: Response) => {
+    let uploaded: string | undefined;
     try {
-        const { name, slug, stateId, image, description } = req.body;
+        const { name, slug, stateId, description } = req.body ?? {};
         if (!name?.trim() || !stateId) {
-            return res
-                .status(400)
-                .json({ success: false, message: "name and stateId are required" });
+            return res.status(400).json({ success: false, message: "name and stateId are required" });
         }
 
         const state = await prisma.state.findUnique({ where: { id: stateId } });
@@ -18,19 +18,24 @@ export const createCity = async (req: Request, res: Response) => {
             return res.status(404).json({ success: false, message: "State not found" });
         }
 
+        if (req.file) uploaded = await uploadLocationImage(req.file, "cities");
+
         const city = await prisma.city.create({
             data: {
                 name: name.trim(),
-                slug: slugify(slug || name),
+                slug: slugify(slug?.trim() || name),
                 stateId,
-                image,
-                description,
+                image: uploaded ?? null,
+                description: description?.trim() || null,
             },
             include: { state: { select: { id: true, name: true, slug: true } } },
         });
         return res.status(201).json({ success: true, data: city });
     } catch (err) {
+        await removeCloudinaryImage(uploaded); // DB write failed: don't leave an orphan upload
         return handleError(res, err, "City");
+    } finally {
+        await cleanupTemp(req.file);
     }
 };
 
@@ -117,9 +122,14 @@ export const getCityBySlug = async (req: Request, res: Response) => {
 
 // PATCH /cities/:id
 export const updateCity = async (req: Request, res: Response) => {
+    let uploaded: string | undefined;
     try {
         const { id } = req.params as { id: string };
-        const { name, slug, stateId, image, description } = req.body;
+        const { name, slug, stateId, description } = req.body ?? {};
+
+        if (name !== undefined && !name.trim()) {
+            return res.status(400).json({ success: false, message: "name cannot be empty" });
+        }
 
         if (stateId) {
             const state = await prisma.state.findUnique({ where: { id: stateId } });
@@ -128,19 +138,31 @@ export const updateCity = async (req: Request, res: Response) => {
             }
         }
 
+        const existing = await prisma.city.findUnique({ where: { id }, select: { image: true } });
+        if (!existing) {
+            return res.status(404).json({ success: false, message: "City not found" });
+        }
+
+        if (req.file) uploaded = await uploadLocationImage(req.file, "cities");
+
         const city = await prisma.city.update({
             where: { id },
             data: {
                 ...(name !== undefined && { name: name.trim() }),
-                ...(slug !== undefined && { slug: slugify(slug) }),
+                ...(slug?.trim() && { slug: slugify(slug) }),
                 ...(stateId !== undefined && { stateId }),
-                ...(image !== undefined && { image }),
-                ...(description !== undefined && { description }),
+                ...(uploaded && { image: uploaded }),
+                ...(description !== undefined && { description: description.trim() || null }),
             },
         });
+
+        if (uploaded) await removeCloudinaryImage(existing.image); // replaced: delete the old file
         return res.json({ success: true, data: city });
     } catch (err) {
+        await removeCloudinaryImage(uploaded); // DB write failed: don't leave an orphan upload
         return handleError(res, err, "City");
+    } finally {
+        await cleanupTemp(req.file);
     }
 };
 
@@ -149,7 +171,6 @@ export const updateCity = async (req: Request, res: Response) => {
 export const deleteCity = async (req: Request, res: Response) => {
     try {
         const { id } = req.params as { id: string };
-
         const spotCount = await prisma.touristSpot.count({ where: { cityId: id } });
         if (spotCount > 0) {
             return res.status(409).json({
@@ -158,7 +179,9 @@ export const deleteCity = async (req: Request, res: Response) => {
             });
         }
 
+        const existing = await prisma.city.findUnique({ where: { id }, select: { image: true } });
         await prisma.city.delete({ where: { id } });
+        await removeCloudinaryImage(existing?.image);
         return res.json({ success: true, message: "City deleted" });
     } catch (err) {
         return handleError(res, err, "City");
