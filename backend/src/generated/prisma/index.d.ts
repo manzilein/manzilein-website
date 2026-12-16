@@ -2220,6 +2220,8 @@ export namespace Prisma {
     firstName: string | null
     lastName: string | null
     password: string | null
+    googleId: string | null
+    avatar: string | null
     is_verified: boolean | null
     role: $Enums.Role | null
     createdAt: Date | null
@@ -2232,6 +2234,8 @@ export namespace Prisma {
     firstName: string | null
     lastName: string | null
     password: string | null
+    googleId: string | null
+    avatar: string | null
     is_verified: boolean | null
     role: $Enums.Role | null
     createdAt: Date | null
@@ -2244,6 +2248,8 @@ export namespace Prisma {
     firstName: number
     lastName: number
     password: number
+    googleId: number
+    avatar: number
     is_verified: number
     role: number
     createdAt: number
@@ -2258,6 +2264,8 @@ export namespace Prisma {
     firstName?: true
     lastName?: true
     password?: true
+    googleId?: true
+    avatar?: true
     is_verified?: true
     role?: true
     createdAt?: true
@@ -2270,6 +2278,8 @@ export namespace Prisma {
     firstName?: true
     lastName?: true
     password?: true
+    googleId?: true
+    avatar?: true
     is_verified?: true
     role?: true
     createdAt?: true
@@ -2282,6 +2292,8 @@ export namespace Prisma {
     firstName?: true
     lastName?: true
     password?: true
+    googleId?: true
+    avatar?: true
     is_verified?: true
     role?: true
     createdAt?: true
@@ -2366,7 +2378,9 @@ export namespace Prisma {
     email: string
     firstName: string | null
     lastName: string | null
-    password: string
+    password: string | null
+    googleId: string | null
+    avatar: string | null
     is_verified: boolean
     role: $Enums.Role
     createdAt: Date
@@ -2396,6 +2410,8 @@ export namespace Prisma {
     firstName?: boolean
     lastName?: boolean
     password?: boolean
+    googleId?: boolean
+    avatar?: boolean
     is_verified?: boolean
     role?: boolean
     createdAt?: boolean
@@ -2408,6 +2424,8 @@ export namespace Prisma {
     firstName?: boolean
     lastName?: boolean
     password?: boolean
+    googleId?: boolean
+    avatar?: boolean
     is_verified?: boolean
     role?: boolean
     createdAt?: boolean
@@ -2420,6 +2438,8 @@ export namespace Prisma {
     firstName?: boolean
     lastName?: boolean
     password?: boolean
+    googleId?: boolean
+    avatar?: boolean
     is_verified?: boolean
     role?: boolean
     createdAt?: boolean
@@ -2432,13 +2452,15 @@ export namespace Prisma {
     firstName?: boolean
     lastName?: boolean
     password?: boolean
+    googleId?: boolean
+    avatar?: boolean
     is_verified?: boolean
     role?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "firstName" | "lastName" | "password" | "is_verified" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "firstName" | "lastName" | "password" | "googleId" | "avatar" | "is_verified" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
@@ -2448,7 +2470,9 @@ export namespace Prisma {
       email: string
       firstName: string | null
       lastName: string | null
-      password: string
+      password: string | null
+      googleId: string | null
+      avatar: string | null
       is_verified: boolean
       role: $Enums.Role
       createdAt: Date
@@ -2881,6 +2905,8 @@ export namespace Prisma {
     readonly firstName: FieldRef<"User", 'String'>
     readonly lastName: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
+    readonly googleId: FieldRef<"User", 'String'>
+    readonly avatar: FieldRef<"User", 'String'>
     readonly is_verified: FieldRef<"User", 'Boolean'>
     readonly role: FieldRef<"User", 'Role'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
@@ -16758,6 +16784,8 @@ export namespace Prisma {
     firstName: 'firstName',
     lastName: 'lastName',
     password: 'password',
+    googleId: 'googleId',
+    avatar: 'avatar',
     is_verified: 'is_verified',
     role: 'role',
     createdAt: 'createdAt',
@@ -17060,7 +17088,9 @@ export namespace Prisma {
     email?: StringFilter<"User"> | string
     firstName?: StringNullableFilter<"User"> | string | null
     lastName?: StringNullableFilter<"User"> | string | null
-    password?: StringFilter<"User"> | string
+    password?: StringNullableFilter<"User"> | string | null
+    googleId?: StringNullableFilter<"User"> | string | null
+    avatar?: StringNullableFilter<"User"> | string | null
     is_verified?: BoolFilter<"User"> | boolean
     role?: EnumRoleFilter<"User"> | $Enums.Role
     createdAt?: DateTimeFilter<"User"> | Date | string
@@ -17072,7 +17102,9 @@ export namespace Prisma {
     email?: SortOrder
     firstName?: SortOrderInput | SortOrder
     lastName?: SortOrderInput | SortOrder
-    password?: SortOrder
+    password?: SortOrderInput | SortOrder
+    googleId?: SortOrderInput | SortOrder
+    avatar?: SortOrderInput | SortOrder
     is_verified?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -17082,24 +17114,28 @@ export namespace Prisma {
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     email?: string
+    googleId?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     firstName?: StringNullableFilter<"User"> | string | null
     lastName?: StringNullableFilter<"User"> | string | null
-    password?: StringFilter<"User"> | string
+    password?: StringNullableFilter<"User"> | string | null
+    avatar?: StringNullableFilter<"User"> | string | null
     is_verified?: BoolFilter<"User"> | boolean
     role?: EnumRoleFilter<"User"> | $Enums.Role
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
-  }, "id" | "email">
+  }, "id" | "email" | "googleId">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
     email?: SortOrder
     firstName?: SortOrderInput | SortOrder
     lastName?: SortOrderInput | SortOrder
-    password?: SortOrder
+    password?: SortOrderInput | SortOrder
+    googleId?: SortOrderInput | SortOrder
+    avatar?: SortOrderInput | SortOrder
     is_verified?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -17117,7 +17153,9 @@ export namespace Prisma {
     email?: StringWithAggregatesFilter<"User"> | string
     firstName?: StringNullableWithAggregatesFilter<"User"> | string | null
     lastName?: StringNullableWithAggregatesFilter<"User"> | string | null
-    password?: StringWithAggregatesFilter<"User"> | string
+    password?: StringNullableWithAggregatesFilter<"User"> | string | null
+    googleId?: StringNullableWithAggregatesFilter<"User"> | string | null
+    avatar?: StringNullableWithAggregatesFilter<"User"> | string | null
     is_verified?: BoolWithAggregatesFilter<"User"> | boolean
     role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -17924,7 +17962,9 @@ export namespace Prisma {
     email: string
     firstName?: string | null
     lastName?: string | null
-    password: string
+    password?: string | null
+    googleId?: string | null
+    avatar?: string | null
     is_verified?: boolean
     role?: $Enums.Role
     createdAt?: Date | string
@@ -17936,7 +17976,9 @@ export namespace Prisma {
     email: string
     firstName?: string | null
     lastName?: string | null
-    password: string
+    password?: string | null
+    googleId?: string | null
+    avatar?: string | null
     is_verified?: boolean
     role?: $Enums.Role
     createdAt?: Date | string
@@ -17948,7 +17990,9 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    password?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    googleId?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     is_verified?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -17960,7 +18004,9 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    password?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    googleId?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     is_verified?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -17972,7 +18018,9 @@ export namespace Prisma {
     email: string
     firstName?: string | null
     lastName?: string | null
-    password: string
+    password?: string | null
+    googleId?: string | null
+    avatar?: string | null
     is_verified?: boolean
     role?: $Enums.Role
     createdAt?: Date | string
@@ -17984,7 +18032,9 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    password?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    googleId?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     is_verified?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -17996,7 +18046,9 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    password?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    googleId?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     is_verified?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -18887,6 +18939,8 @@ export namespace Prisma {
     firstName?: SortOrder
     lastName?: SortOrder
     password?: SortOrder
+    googleId?: SortOrder
+    avatar?: SortOrder
     is_verified?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -18899,6 +18953,8 @@ export namespace Prisma {
     firstName?: SortOrder
     lastName?: SortOrder
     password?: SortOrder
+    googleId?: SortOrder
+    avatar?: SortOrder
     is_verified?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -18911,6 +18967,8 @@ export namespace Prisma {
     firstName?: SortOrder
     lastName?: SortOrder
     password?: SortOrder
+    googleId?: SortOrder
+    avatar?: SortOrder
     is_verified?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder

@@ -7,6 +7,7 @@ import Header from "@/components/home/Header";
 import Footer from "@/components/home/Footer";
 import { QueryProvider } from "@/components/admin/providers/queryProvider";
 import { Toaster } from "sonner";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
@@ -32,14 +33,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-[#f5f7f4] font-sans text-[#14201c]">
         <Suspense fallback={null}>
-          <StoreProvider>
-            <QueryProvider>
-              <Toaster richColors position="top-right" />
-              <Header />
-              {children}
-              <Footer />
-            </QueryProvider>
-          </StoreProvider>
+          <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}>
+            <StoreProvider>
+              <QueryProvider>
+                <Toaster richColors position="top-right" />
+                <Header />
+                {children}
+                <Footer />
+              </QueryProvider>
+            </StoreProvider>
+          </GoogleOAuthProvider>
         </Suspense>
       </body>
     </html>

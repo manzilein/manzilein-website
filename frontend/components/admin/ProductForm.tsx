@@ -1,11 +1,14 @@
 "use client";
+import { useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery } from "@tanstack/react-query";
 import { Loader2, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { isAxiosError } from "axios";
 import {
@@ -17,6 +20,11 @@ import {
 
 import { ImageDrop } from "./ImageDrop";
 import {
+  LocationPicker,
+  ensurePrimary,
+  type SelectedLocation,
+} from "./locationPeaker";
+import {
   productSchema,
   type ProductFormInput,
   type ProductFormValues,
@@ -27,6 +35,36 @@ import type { Product } from "@/types/product";
 // Gallery slider photos: 3 required + 1 optional
 const GALLERY_SLOTS = [0, 1, 2, 3];
 const MIN_GALLERY_PHOTOS = 3;
+
+// Location list endpoints (mounted under /location). Rows used here:
+//   states: { id, name }   cities: { id, name, stateId }   spots: { id, name, cityId }
+const LOCATION_ENDPOINTS = {
+  states: "/location/states",
+  cities: "/location/cities",
+  touristSpots: "/location/tourist-spots",
+} as const;
+
+interface StateRow { id: string; name: string }
+interface CityRow { id: string; name: string; stateId: string }
+interface SpotRow { id: string; name: string; cityId: string }
+
+// The list endpoints are paginated ({ data, meta: { page, totalPages } }),
+// so keep requesting pages until everything is loaded for the pickers.
+const fetchList = async <T,>(url: string): Promise<T[]> => {
+  const all: T[] = [];
+  let page = 1;
+  let totalPages = 1;
+
+  do {
+    const res = await apiClient.get(url, { params: { page, limit: 100 } });
+    const body = res.data;
+    all.push(...((Array.isArray(body) ? body : body?.data ?? []) as T[]));
+    totalPages = body?.meta?.totalPages ?? 1;
+    page += 1;
+  } while (page <= totalPages);
+
+  return all;
+};
 
 // Convert database date into datetime-local input format
 const toDateTimeLocal = (date: Date | string) => {
@@ -45,7 +83,7 @@ const empty: ProductFormValues = {
   description: "",
   durationDays: 1,
   packagePrice: 0,
-  offerPrice: undefined,   // add
+  offerPrice: undefined,
 
   gallery: GALLERY_SLOTS.map(() => ({ image: "" })),
 
@@ -55,11 +93,12 @@ const empty: ProductFormValues = {
 };
 
 // Turn any error into a readable message.
-// Backend (createProduct) responds with { error: "..." } on 400/500.
+// Backend responds with { error } (create / validation) or { message } (update).
 const getErrorMessage = (error: unknown): string => {
   if (isAxiosError(error)) {
     // Server replied with an error (validation 400, server 500, ...)
-    const serverMessage = error.response?.data?.error;
+    const serverMessage =
+      error.response?.data?.error ?? error.response?.data?.message;
     if (serverMessage) return serverMessage;
 
     // Request was sent but no response came back (server down / no internet)
@@ -80,6 +119,8 @@ const getErrorMessage = (error: unknown): string => {
 };
 
 export function ProductForm({ product }: { product?: Product }) {
+  const isEdit = !!product;
+
   // Existing gallery URLs (edit mode)
   const existingGallery = [
     product?.gallery?.photo1,
@@ -96,7 +137,7 @@ export function ProductForm({ product }: { product?: Product }) {
       description: product.description,
       durationDays: product.durationDays,
       packagePrice: Number(product.packagePrice),
-      offerPrice: product.offerPrice != null ? Number(product.offerPrice) : undefined,  // add
+      offerPrice: product.offerPrice != null ? Number(product.offerPrice) : undefined,
       heroUrl: product.heroImage,
 
       gallery: GALLERY_SLOTS.map((i) => ({
@@ -125,6 +166,97 @@ export function ProductForm({ product }: { product?: Product }) {
         })) ?? [],
     }
     : empty;
+
+  // ---------- Quick getaway + locations (kept outside the zod form) ----------
+  // Backend sends flat lists already sorted by `order`:
+  //   product.states / cities = { id, name, ..., isPrimary }, touristSpots = { id, name, ... }
+  const initialQuickGetaway = product?.isQuickGetaway ?? false;
+  const initialStates: SelectedLocation[] = (product?.states ?? []).map((s) => ({
+    id: s.id,
+    isPrimary: s.isPrimary,
+  }));
+  const initialCities: SelectedLocation[] = (product?.cities ?? []).map((c) => ({
+    id: c.id,
+    isPrimary: c.isPrimary,
+  }));
+  const initialSpots: SelectedLocation[] = (product?.touristSpots ?? []).map((t) => ({
+    id: t.id,
+    isPrimary: false,
+  }));
+
+  const [isQuickGetaway, setIsQuickGetaway] = useState(initialQuickGetaway);
+  const [states, setStates] = useState<SelectedLocation[]>(initialStates);
+  const [cities, setCities] = useState<SelectedLocation[]>(initialCities);
+  const [spots, setSpots] = useState<SelectedLocation[]>(initialSpots);
+
+  const statesQuery = useQuery({
+    queryKey: ["locations", "states"],
+    queryFn: () => fetchList<StateRow>(LOCATION_ENDPOINTS.states),
+  });
+  const citiesQuery = useQuery({
+    queryKey: ["locations", "cities"],
+    queryFn: () => fetchList<CityRow>(LOCATION_ENDPOINTS.cities),
+  });
+  const spotsQuery = useQuery({
+    queryKey: ["locations", "touristSpots"],
+    queryFn: () => fetchList<SpotRow>(LOCATION_ENDPOINTS.touristSpots),
+  });
+
+  const allStates = statesQuery.data ?? [];
+  const allCities = citiesQuery.data ?? [];
+  const allSpots = spotsQuery.data ?? [];
+  const locationsLoading =
+    statesQuery.isLoading || citiesQuery.isLoading || spotsQuery.isLoading;
+
+  const stateName = new Map(allStates.map((s) => [s.id, s.name]));
+  const cityById = new Map(allCities.map((c) => [c.id, c]));
+  const spotById = new Map(allSpots.map((s) => [s.id, s]));
+
+  // Backend rule: every city must belong to a selected state and every
+  // tourist spot to a selected city, so options narrow down step by step.
+  const selectedStateIds = new Set(states.map((s) => s.id));
+  const selectedCityIds = new Set(cities.map((c) => c.id));
+
+  const stateOptions = allStates.map((s) => ({ id: s.id, name: s.name }));
+  const cityOptions = allCities
+    .filter((c) => selectedStateIds.has(c.stateId))
+    .map((c) => ({ id: c.id, name: c.name, hint: stateName.get(c.stateId) }));
+  const spotOptions = allSpots
+    .filter((s) => selectedCityIds.has(s.cityId))
+    .map((s) => ({
+      id: s.id,
+      name: s.name,
+      hint: cityById.get(s.cityId)?.name,
+    }));
+
+  // Removing a state also drops its cities, and removing a city drops its spots
+  const changeStates = (next: SelectedLocation[]) => {
+    const stateIds = new Set(next.map((s) => s.id));
+    const nextCities = ensurePrimary(
+      cities.filter((c) => {
+        const row = cityById.get(c.id);
+        return !!row && stateIds.has(row.stateId);
+      })
+    );
+    setStates(next);
+    setCities(nextCities);
+    changeSpotsFor(nextCities);
+  };
+
+  const changeCities = (next: SelectedLocation[]) => {
+    setCities(next);
+    changeSpotsFor(next);
+  };
+
+  const changeSpotsFor = (cityList: SelectedLocation[]) => {
+    const cityIds = new Set(cityList.map((c) => c.id));
+    setSpots((prev) =>
+      prev.filter((s) => {
+        const row = spotById.get(s.id);
+        return !!row && cityIds.has(row.cityId);
+      })
+    );
+  };
 
   const {
     register,
@@ -168,14 +300,12 @@ export function ProductForm({ product }: { product?: Product }) {
     name: "inclusions",
   });
 
-  // Temporary submit handler.
-  // Backend service integration will be added later.
   const onSubmit = async (data: ProductFormValues) => {
-    console.log("Product form values:", data);
     try {
       const formData = new FormData();
 
-      if (!data.heroFile) {
+      // Hero is only mandatory when creating; on edit the old one is kept
+      if (!isEdit && !data.heroFile) {
         throw new Error("Please upload a hero image.");
       }
 
@@ -184,8 +314,14 @@ export function ProductForm({ product }: { product?: Product }) {
         .map((g) => g.file)
         .filter((f): f is File => f instanceof File);
 
-      if (galleryFiles.length < MIN_GALLERY_PHOTOS) {
+      if (!isEdit && galleryFiles.length < MIN_GALLERY_PHOTOS) {
         throw new Error("Please upload at least 3 gallery photos.");
+      }
+      // On edit, new gallery files REPLACE the whole gallery, so a partial set is not allowed
+      if (isEdit && galleryFiles.length > 0 && galleryFiles.length < MIN_GALLERY_PHOTOS) {
+        throw new Error(
+          "To change the gallery, upload at least 3 new photos (they replace all existing ones)."
+        );
       }
 
       formData.append("title", data.title);
@@ -193,12 +329,17 @@ export function ProductForm({ product }: { product?: Product }) {
       formData.append("description", data.description);
       formData.append("durationDays", String(data.durationDays));
       formData.append("packagePrice", String(data.packagePrice));
-      if (data.offerPrice != null) {
-        formData.append("offerPrice", String(data.offerPrice));
-      }
+      // Empty string tells the update endpoint to clear the offer
+      formData.append(
+        "offerPrice",
+        data.offerPrice != null ? String(data.offerPrice) : ""
+      );
+      formData.append("isQuickGetaway", String(isQuickGetaway));
 
       // Hero image
-      formData.append("heroImage", data.heroFile);
+      if (data.heroFile) {
+        formData.append("heroImage", data.heroFile);
+      }
 
       // Gallery images (field name must match backend: galleryImages)
       galleryFiles.forEach((file) => {
@@ -220,41 +361,45 @@ export function ProductForm({ product }: { product?: Product }) {
           dayNumber: d.dayNumber,
           description: d.description,
           imageIndex,
+          // update only: keep this already-uploaded image when no new file was picked
+          ...(isEdit && !d.file ? { existingImage: d.image || null } : {}),
         };
       });
 
       // JSON fields
       formData.append("days", JSON.stringify(days));
+      formData.append("departureDates", JSON.stringify(data.departureDates));
+      formData.append("inclusions", JSON.stringify(data.inclusions));
+
+      // Locations: array position = display order. Always sent, so on edit
+      // an empty list clears that location type.
       formData.append(
-        "departureDates",
-        JSON.stringify(data.departureDates)
+        "states",
+        JSON.stringify(ensurePrimary(states).map(({ id, isPrimary }) => ({ id, isPrimary })))
       );
       formData.append(
-        "inclusions",
-        JSON.stringify(data.inclusions)
+        "cities",
+        JSON.stringify(ensurePrimary(cities).map(({ id, isPrimary }) => ({ id, isPrimary })))
+      );
+      formData.append(
+        "touristSpots",
+        JSON.stringify(spots.map(({ id }) => ({ id })))
       );
 
-      const response = await apiClient.post(
-        "/product/addProduct",
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        }
-      );
+      const config = { headers: { "Content-Type": "multipart/form-data" } };
 
-      if (!response) {
-        throw new Error("Product creation failed");
+      // TODO: adjust the update URL/method to match your router
+      if (isEdit) {
+        await apiClient.patch(`/product/${product.id}`, formData, config);
+      } else {
+        await apiClient.post("/product/", formData, config);
       }
 
-      toast.success(product ? "Product updated" : "Product created");
+      toast.success(isEdit ? "Product updated" : "Product created");
     } catch (error) {
-      console.error("Create product error:", error);
+      console.error("Save product error:", error);
       toast.error(getErrorMessage(error));
     }
-
-
   };
 
   // Called when zod validation fails (before any API request)
@@ -266,6 +411,14 @@ export function ProductForm({ product }: { product?: Product }) {
     message ? (
       <p className="mt-1 text-sm text-destructive">{message}</p>
     ) : null;
+
+  const handleReset = () => {
+    reset(initial);
+    setIsQuickGetaway(initialQuickGetaway);
+    setStates(initialStates);
+    setCities(initialCities);
+    setSpots(initialSpots);
+  };
 
   return (
     <form
@@ -314,7 +467,7 @@ export function ProductForm({ product }: { product?: Product }) {
             {err(errors.description?.message)}
           </div>
 
-          {/* PACKAGE PRICE MOVED HERE */}
+          {/* PACKAGE PRICE */}
           <div className="space-y-2">
             <Label htmlFor="packagePrice">
               Package Price (₹)
@@ -330,36 +483,100 @@ export function ProductForm({ product }: { product?: Product }) {
                 valueAsNumber: true,
               })}
             />
-            {/* OFFER PRICE */}
-            <div className="space-y-2">
-              <Label htmlFor="offerPrice">Offer Price (₹) — optional</Label>
-
-              <Input
-                id="offerPrice"
-                type="number"
-                min={0}
-                step="0.01"
-                placeholder="Discounted price"
-                {...register("offerPrice", {
-                  // empty box = no offer (instead of NaN)
-                  setValueAs: (v) => (v === "" || v == null ? undefined : Number(v)),
-                })}
-              />
-
-              {watch("offerPrice") != null &&
-                Number(watch("packagePrice")) > Number(watch("offerPrice")) && (
-                  <p className="text-xs text-muted-foreground">
-                    {Math.round(
-                      (1 - Number(watch("offerPrice")) / Number(watch("packagePrice"))) * 100
-                    )}
-                    % off
-                  </p>
-                )}
-
-              {err(errors.offerPrice?.message)}
-            </div>
-
             {err(errors.packagePrice?.message)}
+          </div>
+
+          {/* OFFER PRICE */}
+          <div className="space-y-2">
+            <Label htmlFor="offerPrice">Offer Price (₹) — optional</Label>
+
+            <Input
+              id="offerPrice"
+              type="number"
+              min={0}
+              step="0.01"
+              placeholder="Discounted price"
+              {...register("offerPrice", {
+                // empty box = no offer (instead of NaN)
+                setValueAs: (v) => (v === "" || v == null ? undefined : Number(v)),
+              })}
+            />
+
+            {watch("offerPrice") != null &&
+              Number(watch("packagePrice")) > Number(watch("offerPrice")) && (
+                <p className="text-xs text-muted-foreground">
+                  {Math.round(
+                    (1 - Number(watch("offerPrice")) / Number(watch("packagePrice"))) * 100
+                  )}
+                  % off
+                </p>
+              )}
+
+            {err(errors.offerPrice?.message)}
+          </div>
+
+          {/* QUICK GETAWAY */}
+          <div className="flex items-center justify-between rounded-lg border p-3 sm:col-span-2">
+            <div>
+              <Label htmlFor="isQuickGetaway">Quick getaway</Label>
+              <p className="text-sm text-muted-foreground">
+                Show this product in the &quot;Quick getaways&quot; section.
+              </p>
+            </div>
+            <Switch
+              id="isQuickGetaway"
+              checked={isQuickGetaway}
+              onCheckedChange={setIsQuickGetaway}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* LOCATIONS */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Locations</CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Pick states first, then cities in those states, then tourist spots in
+            those cities. The order you select them is the display order; mark one
+            state and one city as primary.
+          </p>
+        </CardHeader>
+
+        <CardContent className="space-y-6">
+          <div className="space-y-2">
+            <Label>States</Label>
+            <LocationPicker
+              allowPrimary
+              loading={locationsLoading}
+              options={stateOptions}
+              value={states}
+              onChange={changeStates}
+              emptyText="No states found."
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Cities</Label>
+            <LocationPicker
+              allowPrimary
+              loading={locationsLoading}
+              options={cityOptions}
+              value={cities}
+              onChange={changeCities}
+              emptyText="Select a state to see its cities."
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Tourist spots</Label>
+            <LocationPicker
+              loading={locationsLoading}
+              options={spotOptions}
+              value={spots}
+              onChange={setSpots}
+              emptyText="Select a city to see its tourist spots."
+            />
           </div>
         </CardContent>
       </Card>
@@ -395,6 +612,8 @@ export function ProductForm({ product }: { product?: Product }) {
           <p className="text-sm text-muted-foreground">
             These slide automatically on the product card. Upload 3
             photos (4th is optional).
+            {isEdit &&
+              " Existing photos are kept unless you upload new ones — then upload at least 3, as they replace the whole gallery."}
           </p>
         </CardHeader>
 
@@ -705,11 +924,7 @@ export function ProductForm({ product }: { product?: Product }) {
 
       {/* FORM ACTIONS */}
       <div className="flex justify-end gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => reset(initial)}
-        >
+        <Button type="button" variant="outline" onClick={handleReset}>
           Reset Form
         </Button>
 
@@ -718,7 +933,7 @@ export function ProductForm({ product }: { product?: Product }) {
             <Loader2 className="size-4 animate-spin" />
           )}
 
-          {product ? "Save Changes" : "Create Product"}
+          {isEdit ? "Save Changes" : "Create Product"}
         </Button>
       </div>
     </form>

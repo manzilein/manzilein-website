@@ -23,7 +23,9 @@ model User {
   email       String   @unique
   firstName   String?
   lastName    String?
-  password    String // Store the hashed password here
+  password    String?  // null for users who only sign in with Google
+  googleId    String?  @unique
+  avatar      String?
   is_verified Boolean  @default(false)
   role        Role     @default(USER)
   createdAt   DateTime @default(now())

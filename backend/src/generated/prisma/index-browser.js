@@ -126,6 +126,8 @@ exports.Prisma.UserScalarFieldEnum = {
   firstName: 'firstName',
   lastName: 'lastName',
   password: 'password',
+  googleId: 'googleId',
+  avatar: 'avatar',
   is_verified: 'is_verified',
   role: 'role',
   createdAt: 'createdAt',

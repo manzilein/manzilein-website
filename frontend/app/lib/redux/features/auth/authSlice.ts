@@ -80,7 +80,7 @@ export const googleLogin = createAsyncThunk<
     { rejectValue: string }
 >("auth/googleLogin", async (credential, { rejectWithValue }) => {
     try {
-        const response = await apiClient.post("/user/googleRegister", {
+        const response = await apiClient.post("/user/googleLogin", {
             credential,
         });
         return response.data.user;

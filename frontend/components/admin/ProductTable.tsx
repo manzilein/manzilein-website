@@ -12,7 +12,12 @@ import type { ProductListItem } from "@/types/product";
 const fmt = (d: string) =>
   new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
-const fmtPrice = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+// Prisma Decimal columns arrive as strings ("1500.00"), so always convert first
+const fmtPrice = (n: number | string) => `₹${Number(n).toLocaleString("en-IN")}`;
+
+// primary location first, then the rest in the saved order
+const sortPrimaryFirst = <T extends { isPrimary: boolean }>(list: T[]) =>
+  [...list].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
 
 interface Props {
   products: ProductListItem[];
@@ -41,6 +46,7 @@ export function ProductTable({ products, onChanged, showUpdated }: Props) {
             <TableRow>
               <TableHead className="w-20">Image</TableHead>
               <TableHead>Product</TableHead>
+              <TableHead>Location</TableHead>
               <TableHead>Duration</TableHead>
               <TableHead>Price</TableHead>
               <TableHead>Quick getaway</TableHead>
@@ -52,12 +58,33 @@ export function ProductTable({ products, onChanged, showUpdated }: Props) {
             {products.map((p) => {
               // only this row's switch is disabled while its request is running
               const saving = toggle.isPending && toggle.variables?.id === p.id;
-              const hasOffer = p.offerPrice != null && p.offerPrice < p.packagePrice;
+              const hasOffer = p.offerPrice != null && Number(p.offerPrice) < Number(p.packagePrice);
+
+              const states = sortPrimaryFirst(p.states ?? []);
+              const cities = sortPrimaryFirst(p.cities ?? []);
 
               return (
                 <TableRow key={p.id}>
                   <TableCell>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={p.heroImage} alt={p.title} className="size-14 rounded-md object-cover" /></TableCell>
                   <TableCell><p className="font-medium">{p.title}</p><p className="text-sm text-muted-foreground">{p.subtitle}</p></TableCell>
+                  <TableCell className="max-w-56">
+                    {states.length === 0 && cities.length === 0 ? (
+                      <span className="text-sm text-muted-foreground">—</span>
+                    ) : (
+                      <>
+                        {states.length > 0 && (
+                          <p className="text-sm font-medium">
+                            {states.map((s) => s.name).join(", ")}
+                          </p>
+                        )}
+                        {cities.length > 0 && (
+                          <p className="text-xs text-muted-foreground">
+                            {cities.map((c) => c.name).join(", ")}
+                          </p>
+                        )}
+                      </>
+                    )}
+                  </TableCell>
                   <TableCell>{p.durationDays} days</TableCell>
                   <TableCell>
                     {hasOffer ? (

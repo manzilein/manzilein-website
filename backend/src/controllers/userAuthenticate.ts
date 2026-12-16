@@ -7,6 +7,97 @@ import { randomUUID } from "crypto";
 import { requestEmailOtp, verifyEmailOtp } from "../services/otpService.js";
 import { sendOtpEmail } from "../lib/mail.js";
 import { redisClient } from "../config/redis.js";
+import { OAuth2Client } from 'google-auth-library';
+
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+// POST /auth/google   body: { credential }
+export const googleLogin = async (req: Request, res: Response) => {
+    const credential = req.body?.credential;
+    console.log("Hii");
+    if (typeof credential !== 'string' || !credential) {
+        return res.status(400).json({ message: 'Google credential is required.' });
+    }
+
+    try {
+        // 1. Verify the ID token with Google (checks signature, expiry and audience)
+        const ticket = await googleClient.verifyIdToken({
+            idToken: credential,
+            audience: process.env.GOOGLE_CLIENT_ID,
+        });
+        const payload = ticket.getPayload();
+
+        if (!payload?.email || !payload.email_verified) {
+            return res.status(401).json({ message: 'Google account email is not verified.' });
+        }
+
+        const { sub: googleId, name, picture, given_name, family_name } = payload;
+        const email = payload.email.toLowerCase();
+        const firstName = given_name || name?.split(' ')[0] || 'User';
+        const lastName = family_name || name?.split(' ').slice(1).join(' ') || '';
+
+        // 2. Find the user: by googleId first, then by email (links older email/password accounts)
+        let user = await prisma.user.findUnique({ where: { googleId } });
+
+        if (!user) {
+            const byEmail = await prisma.user.findUnique({ where: { email } });
+
+            if (byEmail) {
+                user = await prisma.user.update({
+                    where: { id: byEmail.id },
+                    data: {
+                        googleId,
+                        is_verified: true, // Google already verified this email
+                        avatar: byEmail.avatar ?? picture ?? null,
+                    },
+                });
+            } else {
+                user = await prisma.user.create({
+                    data: {
+                        email,
+                        firstName,
+                        lastName,
+                        googleId,
+                        avatar: picture ?? null,
+                        is_verified: true,
+                        // password stays null
+                    },
+                });
+            }
+        }
+
+        // 3. Issue your normal session token (same shape as your email/password login)
+        const maxAgeMs = 7 * 24 * 60 * 60 * 1000;
+        const jwtSecret = process.env.JWT_SECRET;
+        const token = jwt.sign(
+            { id: user.id, email: user.email, role: user.role },
+            jwtSecret,
+            { expiresIn: Math.floor(maxAgeMs / 1000) },
+        );
+
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: maxAgeMs,
+        });
+
+        return res.status(200).json({
+            message: 'Logged in successfully',
+            user: {
+                id: user.id,
+                email: user.email,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                avatar: user.avatar,
+                role: user.role,
+            },
+        });
+    } catch (err) {
+        console.error('Google login failed:', err);
+        return res.status(401).json({ message: 'Invalid Google token.' });
+    }
+};
 
 // ---------------------------------------------------------
 // 1. REGISTER: Create account & trigger 6-digit OTP
@@ -186,6 +277,10 @@ export async function login(req: Request, resp: Response): Promise<void> {
 
         if (!user) {
             resp.status(401).json({ error: "Invalid email or password." });
+            return;
+        }
+        if (!user.password) {
+            resp.status(400).json({ message: 'This account uses Google sign-in.' });
             return;
         }
 

@@ -9,6 +9,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
+import { googleLogin } from "@/app/lib/redux/features/auth/authSlice";
+import { GoogleLogin } from "@react-oauth/google";
+import { toast } from "sonner";
 
 // Validation schema matching the "Email Address / Phone Number" label
 const signInSchema = z.object({
@@ -201,12 +204,23 @@ export default function Page() {
 
                     {/* Social Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3">
-                        <button
-                            type="button"
-                            className="flex-1 bg-[#F2FAF2] border border-[#FFC1C1] text-gray-700 font-medium text-xs sm:text-sm py-2.5 px-3 rounded-xl hover:bg-gray-50 transition text-center whitespace-nowrap"
-                        >
-                            Sign In with Google
-                        </button>
+                        <GoogleLogin
+                            onSuccess={async (res) => {
+                                if (!res.credential) {
+                                    toast.error("Google sign-in failed");
+                                    return;
+                                }
+
+                                const result = await dispatch(googleLogin(res.credential));
+
+                                if (googleLogin.fulfilled.match(result)) {
+                                    router.push("/");
+                                } else {
+                                    toast.error(result.payload ?? "Google sign-in failed");
+                                }
+                            }}
+                            onError={() => toast.error("Google sign-in failed")}
+                        />
                         <button
                             type="button"
                             className="flex-1 bg-[#F2FAF2] border border-[#FFC1C1] text-gray-700 font-medium text-xs sm:text-sm py-2.5 px-3 rounded-xl hover:bg-gray-50 transition text-center whitespace-nowrap"
