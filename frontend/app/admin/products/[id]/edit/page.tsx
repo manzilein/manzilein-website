@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { ProductForm } from "@/components/admin/ProductForm";
+import { ProductForm } from "@/components/admin/CreateProductPage";
 import { ProductsState } from "@/components/admin/ProductsState";
 // import { getProduct } from "@/services/productService";
 // import { errorMessage } from "@/services/api";

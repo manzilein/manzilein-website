@@ -939,3 +939,4 @@ export const deleteProduct = async (req: Request, res: Response) => {
         return res.status(500).json({ success: false, message: 'Failed to delete product.' });
     }
 };
+

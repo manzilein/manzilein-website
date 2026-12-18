@@ -1,2 +1,2 @@
-import { ProductForm } from "@/components/admin/ProductForm";
-export default function CreateProductPage() { return <ProductForm />; }
+import { ProductCreateForm } from "@/components/admin/CreateProductPage";
+export default function CreateProductPage() { return <ProductCreateForm />; }

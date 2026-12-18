@@ -187,3 +187,110 @@ export const deleteCity = async (req: Request, res: Response) => {
         return handleError(res, err, "City");
     }
 };
+
+export const getCitiesByStateSlug = async (
+    req: Request<{ stateSlug: string }>,
+    res: Response,
+) => {
+    try {
+        const stateSlug = req.params.stateSlug.trim().toLowerCase();
+        console.log("Hii");
+
+        const state = await prisma.state.findUnique({
+            where: { slug: stateSlug },
+            select: {
+                id: true,
+                name: true,
+                slug: true,
+                image: true,
+                cities: {
+                    select: {
+                        id: true,
+                        name: true,
+                        slug: true,
+                        image: true,
+                        description: true,
+                    },
+                    orderBy: { name: "asc" },
+                },
+            },
+        });
+
+        console.log(state);
+
+        if (!state) {
+            return res.status(404).json({ success: false, message: "State not found" });
+        }
+
+        const { cities, ...stateInfo } = state;
+
+        return res.status(200).json({
+            success: true,
+            data: { state: stateInfo, cities },
+        });
+    } catch (error) {
+        console.error("getCitiesByStateSlug failed:", error);
+        return res.status(500).json({ success: false, message: "Failed to fetch cities" });
+    }
+};
+
+export const getProductsByCity = async (
+    req: Request<{ stateSlug: string; citySlug: string }>,
+    res: Response,
+) => {
+    try {
+        const stateSlug = req.params.stateSlug.trim().toLowerCase();
+        const citySlug = req.params.citySlug.trim().toLowerCase();
+        console.log("Hello city");
+
+        const city = await prisma.city.findFirst({
+            where: { slug: citySlug, state: { slug: stateSlug } },
+            select: {
+                id: true,
+                name: true,
+                slug: true,
+                image: true,
+                description: true,
+                state: { select: { name: true, slug: true } },
+                products: {
+                    orderBy: [{ isPrimary: "desc" }, { order: "asc" }],
+                    select: {
+                        product: {
+                            select: {
+                                id: true,
+                                title: true,
+                                subtitle: true,
+                                heroImage: true,
+                                durationDays: true,
+                                packagePrice: true,
+                                offerPrice: true,
+                                isQuickGetaway: true,
+                                gallery: { select: { photo1: true, photo2: true, photo3: true, photo4: true } },
+                            },
+                        },
+                    },
+                },
+            },
+        });
+
+        if (!city) {
+            return res.status(404).json({ success: false, message: "City not found" });
+        }
+
+        const { products: links, ...cityInfo } = city;
+
+        const products = links.map(({ product: { gallery, packagePrice, offerPrice, ...rest } }) => ({
+            ...rest,
+            packagePrice: Number(packagePrice), // Decimal -> number
+            offerPrice: offerPrice == null ? null : Number(offerPrice),
+            images: gallery
+                ? [gallery.photo1, gallery.photo2, gallery.photo3, gallery.photo4].filter(Boolean)
+                : [],
+        }));
+
+        return res.status(200).json({ success: true, data: { city: cityInfo, products } });
+    } catch (error) {
+        console.error("getProductsByCity failed:", error);
+        return res.status(500).json({ success: false, message: "Failed to fetch trips" });
+    }
+};

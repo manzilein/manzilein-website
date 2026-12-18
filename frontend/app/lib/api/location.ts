@@ -9,6 +9,7 @@ const BASE = "/location";
 const multipart = { headers: { "Content-Type": "multipart/form-data" } };
 
 export type ListParams = Record<string, string | number | undefined>;
+export type CitySummary = { id: string; name: string; slug: string; image: string | null };
 
 export const locationApi = {
     list: (kind: LocationKind, params: ListParams = {}) =>
@@ -29,6 +30,20 @@ export const locationApi = {
 
     remove: (kind: LocationKind, id: string) =>
         apiClient.delete(`${BASE}/${kind}/${id}`),
+
+    citiesByState: (stateSlug: string) =>
+        apiClient
+            .get<ItemResponse<{ cities: CitySummary[] }>>(
+                `${BASE}/states/${encodeURIComponent(stateSlug)}/cities`,
+            )
+            .then((r) => r.data.data.cities),
+
+    cityProducts: (stateSlug: string, citySlug: string) =>
+        apiClient
+            .get<ItemResponse<CityTrips>>(
+                `${BASE}/states/${encodeURIComponent(stateSlug)}/cities/${encodeURIComponent(citySlug)}/products`,
+            )
+            .then((r) => r.data.data),
 };
 
 // Same idea as the helper in ProductForm, but reads both { message } and { error }.
@@ -48,4 +63,11 @@ export const getErrorMessage = (error: unknown): string => {
     }
     if (error instanceof Error) return error.message;
     return "Something went wrong. Please try again.";
+};
+
+import type { ProductListItem } from "@/types/product";
+
+export type CityTrips = {
+    city: { id: string; name: string; slug: string; image: string | null; description: string | null; state: { name: string; slug: string } };
+    products: ProductListItem[];
 };

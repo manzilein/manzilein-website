@@ -49,7 +49,7 @@ export default function Hero() {
             Small-group departures and verified homestays, planned end to end. Pick a place, pick a month, pack a bag.
           </p>
 
-          <div className="mt-7 flex flex-wrap gap-2">
+          {/* <div className="mt-7 flex flex-wrap gap-2">
             {QUICK.map((q) => (
               <Link
                 key={q}
@@ -59,7 +59,7 @@ export default function Hero() {
                 {q}
               </Link>
             ))}
-          </div>
+          </div> */}
         </div>
       </div>
 

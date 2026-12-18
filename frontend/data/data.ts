@@ -57,16 +57,7 @@ export const domesticDestinations = [
   { id: "kerala", name: "Kerala", emoji: "🛶" },
 ];
 
-export const internationalDestinations = [
-  { id: "bali", name: "Bali", emoji: "🌴" },
-  { id: "thailand", name: "Thailand", emoji: "🏝️" },
-  { id: "vietnam", name: "Vietnam", emoji: "🍜" },
-  { id: "dubai", name: "Dubai", emoji: "🏙️" },
-  { id: "sri-lanka", name: "Sri Lanka", emoji: "🐘" },
-  { id: "nepal", name: "Nepal", emoji: "🕉️" },
-  { id: "bhutan", name: "Bhutan", emoji: "🐉" },
-  { id: "maldives", name: "Maldives", emoji: "🐠" },
-];
+
 
 // Map embed bounding boxes (lon/lat) so the map recentres per destination.
 export const destinationMap: Record<string, string> = {

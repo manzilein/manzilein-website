@@ -7,7 +7,7 @@ import { createProduct,
     setQuickGetaway, 
     getQuickGetaways, 
     updateProduct,
-    deleteProduct
+    deleteProduct,
  } from "../controllers/productController.js";
 
 const productRouter = express.Router();

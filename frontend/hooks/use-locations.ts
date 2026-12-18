@@ -7,6 +7,7 @@ import {
 import { getErrorMessage, locationApi, type ListParams } from "@/app/lib/api/location";
 import type { LocationKind } from "@/app/lib/locationConfig";
 import type { LocationItem, Option } from "@/types/location";
+import { isAxiosError } from "axios";
 
 // Every location query starts with "locations", so one invalidate refreshes lists,
 // counts and dropdown options after any create / edit / delete.
@@ -76,4 +77,37 @@ export function useDeleteLocation(kind: LocationKind) {
         mutationFn: (id: string) => locationApi.remove(kind, id),
         onSuccess: () => qc.invalidateQueries({ queryKey: ALL }),
     });
+}
+
+
+export function useStateCities(stateSlug: string) {
+    const q = useQuery({
+        queryKey: [...ALL, "states", stateSlug, "cities"],
+        queryFn: () => locationApi.citiesByState(stateSlug),
+    });
+
+    return {
+        items: q.data ?? [],
+        loading: q.isPending,
+        error: q.error ? getErrorMessage(q.error) : undefined,
+        reload: () => void q.refetch(),
+    };
+}
+
+export function useCityProducts(stateSlug: string, citySlug: string) {
+    const q = useQuery({
+        queryKey: [...ALL, "states", stateSlug, "cities", citySlug, "products"],
+        queryFn: () => locationApi.cityProducts(stateSlug, citySlug),
+        // A 404 won't fix itself, so don't retry it
+        retry: (count, err) => !(isAxiosError(err) && err.response?.status === 404) && count < 3,
+    });
+
+    return {
+        city: q.data?.city,
+        products: q.data?.products ?? [],
+        loading: q.isPending,
+        notFound: isAxiosError(q.error) && q.error.response?.status === 404,
+        error: q.error && !(isAxiosError(q.error) && q.error.response?.status === 404) ? getErrorMessage(q.error) : undefined,
+        reload: () => void q.refetch(),
+    };
 }

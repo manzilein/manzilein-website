@@ -1,7 +1,7 @@
 // app/page.tsx
 import Hero from "@/components/home/Hero";
 import CardSection from "@/components/home/CardSection";
-import DestinationExplorer from "@/components/home/DestinationExplorer";
+import WhyManzilen from "@/components/home/WhyManzilen";
 import TrustSection from "@/components/home/TrustSection";
 import { homestays } from "@/data/data";
 
@@ -28,7 +28,7 @@ export default function Home() {
         unit="Nights"
       />
 
-      <DestinationExplorer />
+      <WhyManzilen />
       <TrustSection />
     </>
   );
