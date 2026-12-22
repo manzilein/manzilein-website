@@ -70,7 +70,7 @@ export const googleLogin = async (req: Request, res: Response) => {
         const maxAgeMs = 7 * 24 * 60 * 60 * 1000;
         const jwtSecret = process.env.JWT_SECRET;
         const token = jwt.sign(
-            { id: user.id, email: user.email, role: user.role },
+            { userId: user.id, email: user.email, role: user.role },
             jwtSecret,
             { expiresIn: Math.floor(maxAgeMs / 1000) },
         );
@@ -347,7 +347,7 @@ export async function checkAuth(req: Request, resp: Response): Promise<void> {
         const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
         const user = await prisma.user.findUnique({
             where: { id: decoded.userId },
-            select: { id: true, email: true, firstName: true, lastName: true, role: true },
+            select: { id: true, email: true, firstName: true, lastName: true, role: true, avatar: true },
         });
         if (!user) {
             resp.status(401).json({ error: "User not found" });

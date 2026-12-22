@@ -9,6 +9,7 @@ import { createProduct,
     updateProduct,
     deleteProduct,
  } from "../controllers/productController.js";
+ import { searchProducts } from "../controllers/productSearchController.js";
 
 const productRouter = express.Router();
 
@@ -28,4 +29,6 @@ productRouter.get("/getProductById/:id", getProductById);
 productRouter.patch('/quickGetaway/:id', adminMiddleware, setQuickGetaway);  // admin only
 productRouter.patch('/updateProduct/:id', adminMiddleware, productUploads, updateProduct);
 productRouter.delete('/deleteProduct/:id', adminMiddleware, deleteProduct);   
+productRouter.get("/search", searchProducts);
+
 export default productRouter;

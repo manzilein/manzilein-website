@@ -4,6 +4,7 @@ import CardSection from "@/components/home/CardSection";
 import WhyManzilen from "@/components/home/WhyManzilen";
 import TrustSection from "@/components/home/TrustSection";
 import { homestays } from "@/data/data";
+import AboutUs from "@/components/home/AboutUs";
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
       />
 
       <WhyManzilen />
+      <AboutUs />
       <TrustSection />
     </>
   );

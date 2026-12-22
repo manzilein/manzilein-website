@@ -12,7 +12,6 @@ import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/app/lib/redux/hooks";
 
 const NAV = [
-  { href: "/departures", label: "Departures", icon: CompassIcon },
   { href: "/stays", label: "Stays", icon: TentIcon },
   { href: "/locations", label: "Locations", icon: MapPinIcon },
 ];

@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LayoutDashboardIcon, LogOutIcon, MailIcon, UserIcon } from "lucide-react";
+import { LayoutDashboardIcon, LogOutIcon, MailIcon } from "lucide-react";
 // import { useAppDispatch, useAppSelector } from "@/app/lib/redux/hooks";
 import { useAppDispatch, useAppSelector } from "@/app/lib/redux/hooks";
 import apiClient from "@/app/lib/api/axios";
 import { logoutUser } from "@/app/lib/redux/features/auth/authSlice";
+import UserAvatar from "./UserAvatar";
 // TODO: point at the reducer that resets auth state (see the snippet in authSlice-logout.md)
 
 // 1. Add the name fields to your interface based on what your API returns
@@ -18,6 +19,7 @@ interface User {
     surname?: string; // Sometimes backends use "surname" instead of "lastName"
     email?: string;
     role?: string; // "ADMIN" | "USER" ...
+    avatar?: string | null; // Google profile photo URL
 }
 
 
@@ -77,8 +79,8 @@ export default function UserMenu() {
     // Fallback to fullName or name if firstName is empty
     const displayName = user.name || user.fullName || `${firstName} ${lastName}`.trim() || "User";
 
-    // For the circle avatar, use the first letter of the first name
-    const initial = (firstName || displayName).charAt(0).toUpperCase();
+    // Photo if there is one (Google), otherwise the first letter of the name
+    const avatarUser = { firstName: firstName || displayName, lastName, email: user.email, avatar: user.avatar };
     const email = user.email;
     const isAdmin = user.role?.toUpperCase() === "ADMIN";
 
@@ -92,9 +94,9 @@ export default function UserMenu() {
                 aria-label="Account menu"
                 aria-haspopup="menu"
                 aria-expanded={open}
-                className="flex size-9 items-center justify-center rounded-full border-2 border-[#f5b82e] bg-[#10302a] text-white transition-colors hover:bg-[#1f5a4a]"
+                className="flex size-9 items-center justify-center overflow-hidden rounded-full border-2 border-[#f5b82e] bg-[#10302a] transition-opacity hover:opacity-90"
             >
-                <UserIcon className="size-5" />
+                <UserAvatar user={avatarUser} className="size-full" />
             </button>
 
             {open && (
@@ -104,9 +106,7 @@ export default function UserMenu() {
                 >
                     <div className="flex items-center gap-3 border-b px-4 py-3">
                         {/* Avatar Circle */}
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#10302a] font-bold text-white">
-                            {initial}
-                        </div>
+                        <UserAvatar user={avatarUser} className="size-10" />
 
                         {/* Name and Email Area */}
                         <div className="min-w-0">

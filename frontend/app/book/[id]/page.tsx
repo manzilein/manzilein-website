@@ -17,9 +17,12 @@ export default function BookPage({
     params: Promise<{ id: string }>;
 }) {
     return (
-        <Suspense fallback={<DetailFallback />}>
-            <ProductContent params={params} />
-        </Suspense>
+        // The header is fixed (h-16), so push the page content below it
+        <div className="pt-16">
+            <Suspense fallback={<DetailFallback />}>
+                <ProductContent params={params} />
+            </Suspense>
+        </div>
     );
 }
 

@@ -4,6 +4,7 @@ import { upload } from "../middleware/multer.js";
 import { getStates, getStateBySlug, getStateById, createState, updateState, deleteState } from "../controllers/location/stateController.js";
 import { getCities, updateCity, deleteCity, getCityById, getCityBySlug, createCity, getCitiesByStateSlug, getProductsByCity } from "../controllers/location/cityController.js";
 import { getTouristSpotById, createTouristSpot, deleteTouristSpot, getTouristSpots,updateTouristSpot } from "../controllers/location/touristSpotController.js";
+import { searchLocations } from "../controllers/location/locationSearchController.js";
 const locationRouter = express.Router();
 
 locationRouter.get("/states", getStates);
@@ -32,5 +33,6 @@ locationRouter.delete("/tourist-spots/:id", adminMiddleware, deleteTouristSpot);
 
 
 locationRouter.get("/states/:stateSlug/cities/:citySlug/products", getProductsByCity);
+locationRouter.get("/search", searchLocations);
 
 export default locationRouter;
